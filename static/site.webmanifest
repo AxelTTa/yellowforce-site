@@ -1,7 +1,7 @@
 {
   "name": "YellowForce",
   "short_name": "YellowForce",
-  "description": "We run your entire cybersecurity. Our AI and our experts stop every threat. 24/7.",
+  "description": "YellowForce provides penetration testing for websites, web applications, APIs, cloud environments and networks.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#071B3E",

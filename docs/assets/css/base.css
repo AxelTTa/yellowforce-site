@@ -165,7 +165,6 @@ h6, .t-h6 { font-size: var(--h6); line-height: var(--lh-112); }
 }
 
 .motion [data-reveal] { opacity: 0; }
-.motion [data-reveal="statement"] { opacity: 1; }
 
 .motion.fonts-in [data-intro] {
   opacity: 1;

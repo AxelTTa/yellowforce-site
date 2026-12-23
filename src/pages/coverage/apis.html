@@ -1,0 +1,46 @@
+---
+title: API penetration testing
+description: YellowForce API penetration testing. Does the API recognize which person or service is making a request?
+bodyclass: page-coverage page-domain
+css: /assets/css/pages/coverage.css
+---
+<section class="domain on-dark gutter" aria-labelledby="domain-title">
+  <div class="frame domain__grid">
+    <div class="summary">
+      <a class="t-label" href="/coverage/">( Penetration testing )</a>
+      <h1 id="domain-title" data-reveal="lines">APIs.</h1>
+      <p data-reveal="fade" data-delay=".3">An API lets systems exchange information and request actions. We test whether it applies the right permissions to each request, even when there’s no screen in front of it.</p>
+    </div>
+    <div class="domain__map" data-reveal="fade" data-delay=".4"><!-- include:diagrams/apis --></div>
+  </div>
+</section>
+<section class="block gutter" aria-labelledby="areas">
+  <div class="frame split">
+    <h2 id="areas" data-reveal="lines">What we check.</h2>
+    <dl class="details-list" data-reveal="stagger">
+      <div><dt>Identity</dt><dd>Does the API recognize which person or service is making a request? What happens when that access should expire?</dd></div>
+      <div><dt>Data boundaries</dt><dd>Can one customer see another customer’s records? Does a response include private fields that the caller has no reason to see?</dd></div>
+      <div><dt>Allowed actions</dt><dd>Do the same approval and ownership rules apply across the website, mobile client and partner connections that use the API?</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="block gutter" aria-labelledby="example">
+  <div class="frame example split">
+    <div class="summary">
+      <p class="t-label">( Example scenario )</p>
+      <h2 id="example">A shared invoice service.</h2>
+    </div>
+    <p class="t-lead">Consider a customer who belongs to two workspaces. They manage billing in one and have read-only access in the other. The API should honor the role in the current workspace for every billing action.</p>
+  </div>
+</section>
+<section class="block gutter" aria-labelledby="prepare">
+  <div class="frame split">
+    <h2 id="prepare" data-reveal="lines">Planning your test.</h2>
+    <div class="summary">
+      <p>Identify the APIs, environments and clients in scope. Describe the types of callers, which records each owns and the actions reserved for administrators.</p>
+      <p>Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.</p>
+      <div class="related"><a class="text-link" href="/services/">Our testing approach</a><a class="text-link" href="/coverage/cloud/">Cloud testing</a></div>
+    </div>
+  </div>
+</section>
+<!-- include:cta -->

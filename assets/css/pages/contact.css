@@ -1,99 +1,3 @@
-/* Contact (/contact/). Scoped under .page-contact. No form: every email is a copy button.
-   Rhythm measured on the reference contact page: head 12em top, strip 5em under the title,
-   10.5em to the image + text block. */
-
-/* ---------- 01 head + direct strip ---------- */
-.page-contact .ct-head { padding-bottom: 0; }
-.page-contact .ct-direct {
-  width: 100%;
-  margin-top: var(--sp-25);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-block: 1px solid var(--line);
-  text-align: center;
-}
-.page-contact .ct-direct__cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-05);
-  min-width: 0;
-  padding: var(--sp-25) var(--gutter);
-  text-align: center;
-  container-type: inline-size;
-}
-.page-contact .ct-direct__cell + .ct-direct__cell { border-left: 1px solid var(--line); }
-/* the strip values stay on one line (the address wrapped at its hyphen at 480-512px): design size --val-fs, capped to
-   the cell (100cqi) over --val-k (address 10.3em + gap and icon 1em, plus 4% spare; the icon is hidden on phones) */
-.page-contact .ct-direct__value {
-  --val-fs: var(--fs-3xl);
-  --val-k: 11.8;
-  display: inline-flex;
-  align-items: center;
-  gap: .4em;
-  font-size: var(--val-fs);
-  line-height: var(--lh-155);
-  letter-spacing: var(--tr-1);
-  color: var(--text);
-  white-space: nowrap;
-}
-@supports (width: 1cqi) {
-  .page-contact .ct-direct__value { font-size: min(var(--val-fs), calc(100cqi / var(--val-k))); }
-}
-@supports not (width: 1cqi) {
-  @media (min-width: 480px) and (max-width: 539px) { .page-contact .ct-direct__value { font-size: 3.4vw; } }
-}
-.page-contact .ct-direct__value .dot { width: .3em; height: .3em; }
-.page-contact .ct-direct__value .icon { width: .6em; height: .6em; opacity: .55; transition: opacity var(--t-fast) var(--ease), transform var(--t) var(--ease-out-quint); }
-.page-contact button.ct-direct__cell { cursor: copy; transition: background-color var(--t-fast) var(--ease); }
-.page-contact button.ct-direct__cell [data-email-text] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
-  text-decoration-color: transparent;
-  transition: text-decoration-color var(--t-fast) var(--ease);
-}
-@media (hover: hover) {
-  .page-contact button.ct-direct__cell:hover { background: var(--card); }
-  .page-contact button.ct-direct__cell:hover [data-email-text] { text-decoration-color: currentColor; }
-  .page-contact button.ct-direct__cell:hover .icon { opacity: 1; transform: translateY(-.08em); }
-}
-.page-contact button.ct-direct__cell:focus-visible { outline-offset: -2px; border-radius: 0; }
-
-/* ---------- 02 write to us: 4:5 image | title top, big email + next steps bottom ---------- */
-.page-contact .ct-write { padding-top: var(--sp-105); padding-bottom: var(--sp-6); }
-.page-contact .ct-write__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--sp-3);
-  row-gap: var(--sp-3);
-}
-.page-contact .ct-write__media {
-  align-self: start;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--r-ml);
-}
-/* the photo is 4:5 like the frame (its own crop keeps the lit hand centred, no flat black top);
-   phones show a 3:2 band of it, set below so the fingertips stay in */
-.page-contact .ct-write__col {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  row-gap: var(--sp-6);
-}
-.page-contact .ct-write__top { display: flex; flex-direction: column; gap: var(--sp-15); }
-.page-contact .ct-write__title { max-width: var(--col-3); }
-.page-contact .ct-write__text {
-  max-width: 24em;
-  font-size: var(--fs-l);
-  line-height: var(--lh-150);
-  color: var(--text-2);
-  text-wrap: pretty;
-}
-
 /* the big copy-email button: reads like the reference's underlined form field, acts like a button */
 .page-contact .ct-big {
   display: flex;
@@ -101,33 +5,23 @@
   justify-content: space-between;
   gap: var(--sp-1);
   width: 100%;
-  padding-bottom: var(--sp-0875);
+  min-height: clamp(3.5rem, 10vw, 4.5rem);
+  padding-bottom: .875rem;
   border-bottom: 1px solid var(--navy-40);
   cursor: copy;
   transition: border-color var(--t-fast) var(--ease);
 }
-/* the address never breaks (it used to wrap at its own hyphen, "info@yellow-" / "force.com", from 992 to 1439px):
-   one line, and its size is capped to what fits beside the chip. --addr-fs is the design size per breakpoint; the cap
-   is the column (100cqi of .ct-big-wrap) minus chip + gap (3.75em of the button's size) over 11.3 (the address is
-   10.73em wide in Inter 600 at -.03em, plus 5% spare). At 1440 and up, 768-991 and on phones the design size fits
-   and is kept; 992-1439 it now steps down to fit (1366: 49px instead of 54px). */
+/* Keep the address on one line beside the copy button, even without container units. */
 .page-contact .ct-big-wrap { container-type: inline-size; }
 .page-contact .ct-big__addr {
-  --addr-fs: var(--fs-9xl);
   min-width: 0;
   font-family: var(--font-display);
-  font-size: var(--addr-fs);
+  font-size: min(3.2vw, 3.125rem);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: var(--tr-3);
   color: var(--text);
   white-space: nowrap;
-}
-@supports (width: 1cqi) {
-  .page-contact .ct-big__addr { font-size: min(var(--addr-fs), calc((100cqi - 3.75em) / 11.3)); }
-}
-@supports not (width: 1cqi) {
-  @media (min-width: 992px) and (max-width: 1439px) { .page-contact .ct-big__addr { font-size: 3.5vw; } }
 }
 .page-contact .ct-big__chip {
   position: relative;
@@ -160,96 +54,31 @@
 .page-contact .ct-big.is-copied .ct-big__icon--done { opacity: 1 !important; transform: none !important; }
 .page-contact .ct-big.is-copied .ct-big__chip { color: var(--amber); }
 .page-contact .ct-big:focus-visible { outline-offset: 6px; }
-.page-contact .ct-big__hint { margin-top: var(--sp-0875); }
+.page-contact .ct-big__hint { margin-top: .875rem; }
 
-.page-contact .ct-next { margin-top: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-125); }
-.page-contact .ct-steps { border-top: 1px solid var(--line); }
-.page-contact .ct-steps__item {
+.contact { padding-top: max(8rem, var(--sp-12)); padding-bottom: var(--section-y); }
+.contact__grid {
   display: grid;
-  grid-template-columns: 4em minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: var(--gutter);
-  padding: var(--sp-125) 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--content-gap);
 }
-.page-contact .ct-steps__num { font-size: var(--fs-xs); line-height: var(--lh-120); color: var(--text-meta); font-variant-numeric: tabular-nums; }
-.page-contact .ct-steps__text { font-size: var(--fs-ml); line-height: var(--lh-140); letter-spacing: var(--tr-micro); color: var(--text); text-wrap: pretty; }
-
-/* ---------- 03 under attack: dark card with live dot ---------- */
-.page-contact .ct-urgent-block { padding-bottom: var(--sp-105); }
-.page-contact .ct-urgent {
-  position: relative;
-  padding: var(--sp-45) var(--sp-4);
-  border-radius: var(--r-ml);
-  background: var(--navy);
-  color: var(--paper);
-  overflow: hidden;
-  isolation: isolate;
+.contact__copy { display: flex; flex-direction: column; gap: 2rem; justify-content: center; }
+.contact h1 { font-size: min(5.6vw, 7rem); letter-spacing: var(--tr-display); line-height: 1.04; }
+.contact__text, .contact__report { color: var(--text-2); font-size: var(--reading); }
+.contact__text { max-width: 27em; text-wrap: pretty; }
+.contact__image { min-height: clamp(28rem, 40vw, 48rem); border-radius: var(--r-ml); }
+.contact__report { padding-bottom: 5rem; color: var(--navy); text-align: center; }
+.page-contact .ct-big-wrap { margin-top: 1.5rem; }
+.page-contact .ct-big__chip { min-width: 2.5rem; min-height: 2.5rem; }
+.page-contact .ct-big__icon { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 900px) {
+  .contact__grid { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .contact__copy { gap: 1.25rem; }
+  .contact h1 { font-size: min(11.5vw, 5rem); }
+  .contact__image { min-height: 0; aspect-ratio: 1.6; }
+  .page-contact .ct-big__addr { font-size: min(6.9vw, 3rem); }
 }
-.page-contact .ct-urgent__media { position: absolute; inset: 0; z-index: -1; }
-.page-contact .ct-urgent__media img { opacity: .62; object-position: 50% 60%; }
-.page-contact .ct-urgent__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(4, 16, 41, .9) 0%, rgba(4, 16, 41, .62) 48%, rgba(4, 16, 41, .78) 100%);
-}
-.page-contact .ct-urgent__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: var(--sp-6);
-  row-gap: var(--sp-4);
-  align-items: end;
-}
-.page-contact .ct-urgent__main { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
-.page-contact .ct-urgent__label { display: inline-flex; align-items: center; gap: .75em; color: var(--paper-82); }
-.page-contact .ct-urgent__title { font-size: var(--fs-10xl); line-height: var(--lh-100); color: var(--paper); }
-.page-contact .ct-urgent__text { max-width: 26em; font-size: var(--fs-l); line-height: var(--lh-150); color: var(--paper-82); text-wrap: pretty; }
-.page-contact .ct-urgent .btn-row { margin-top: var(--sp-05); }
-.page-contact .ct-urgent__side { display: flex; flex-direction: column; gap: var(--sp-125); }
-.page-contact .ct-wait { border-top: 1px solid var(--paper-16); }
-.page-contact .ct-wait__item {
-  position: relative;
-  padding: var(--sp-1) 0 var(--sp-1) var(--sp-15);
-  border-bottom: 1px solid var(--paper-16);
-  font-size: var(--fs-ml);
-  line-height: var(--lh-140);
-  color: var(--paper);
-  text-wrap: pretty;
-}
-.page-contact .ct-wait__item::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc(var(--sp-1) + .55em);
-  width: .375em;
-  height: .375em;
-  border-radius: 1px;
-  background: var(--amber);
-}
-
-/* ---------- responsive ---------- */
-@media (max-width: 991px) {
-  .page-contact .ct-big__addr { --addr-fs: var(--fs-6xl); }
-  .page-contact .ct-urgent__grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 767px) {
-  .page-contact .ct-write { padding-top: var(--sp-6); }
-  .page-contact .ct-write__grid { grid-template-columns: 1fr; }
-  .page-contact .ct-write__media { aspect-ratio: 3 / 2; }
-  .page-contact .ct-write__media > img { object-position: 50% 14%; }
-  .page-contact .ct-write__col { row-gap: var(--sp-4); }
-  .page-contact .ct-write__title { max-width: none; }
-  .page-contact .ct-urgent { padding: var(--sp-4) var(--sp-15) var(--sp-2); }
-  .page-contact .ct-urgent__title { font-size: var(--fs-6xl); }
-  .page-contact .ct-urgent-block { padding-bottom: var(--sp-6); }
-}
-@media (max-width: 479px) {
-  /* the address fills its half of the strip like the reference values (about 16px at 390), not the 11px body step */
-  .page-contact .ct-direct__value { --val-fs: min(4.05vw, 16px); --val-k: 10.8; letter-spacing: -.01em; }
-  .page-contact .ct-direct__value .icon { display: none; }
-  .page-contact .ct-direct__cell { padding: var(--sp-2) .5em; }
-  .page-contact .ct-big__addr { --addr-fs: var(--fs-2xl); }
-  .page-contact .ct-big__chip { width: 2.5em; height: 2.5em; }
-  .page-contact .ct-steps__item { grid-template-columns: 2.5em minmax(0, 1fr); }
+@supports (width: 1cqi) {
+  /* Inter at this weight and tracking measures 10.73em. Leave space for the chip and gap. */
+  .page-contact .ct-big__addr { font-size: min(3.125rem, (100cqi - max(3.75rem, 3.75em)) / 11.1); }
 }

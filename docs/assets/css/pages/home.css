@@ -1,0 +1,128 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: var(--inset);
+  border-radius: var(--r-hero);
+  background: var(--navy-deep);
+}
+.hero__media, .hero__streaks, .hero::after { position: absolute; inset: 0; pointer-events: none; }
+.hero__media { z-index: -2; }
+.hero__media img { opacity: .88; }
+.hero__streaks { width: 100%; height: 100%; z-index: -1; mix-blend-mode: screen; }
+.hero::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(to top, rgba(3, 11, 28, .8), transparent 60%);
+}
+.hero__inner {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - var(--inset) * 2);
+  min-height: calc(100svh - var(--inset) * 2);
+  padding-top: max(9rem, 19svh);
+  padding-bottom: max(2.5rem, var(--page-x));
+}
+.hero__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.75rem;
+}
+.hero__title {
+  font-size: min(10vw, 12rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+  color: var(--paper);
+}
+.hero__intro {
+  max-width: 29em;
+  margin-top: 1.4em;
+  font-size: clamp(1.1875rem, 1.65vw, 2rem);
+  line-height: 1.37;
+  letter-spacing: var(--tr-1);
+  color: var(--paper);
+  text-wrap: balance;
+}
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 15.75em;
+  gap: 1rem;
+  padding: .5rem 1.25rem .5rem .5rem;
+  border: 1px solid var(--paper-16);
+  border-radius: var(--r-m);
+  background: rgba(20, 32, 60, .6);
+  -webkit-backdrop-filter: var(--blur-chip);
+  backdrop-filter: var(--blur-chip);
+  font-size: clamp(1rem, 1.25vw, 1.625rem);
+  font-weight: 500;
+  transition: background var(--t-fast) var(--ease);
+}
+.hero-link__image { width: 4.5em; aspect-ratio: 1.32; border-radius: var(--r-xs); }
+.hero-link .icon { transition: transform var(--t) var(--ease), color var(--t) var(--ease); }
+.hero-link:hover { background: var(--navy-78); }
+.hero-link:hover .icon { transform: translate(.13em, -.13em); color: var(--amber); }
+.intro { padding-top: var(--section-y); }
+.intro .t-label { padding-top: .5em; }
+.intro .t-statement { font-family: var(--font-display); text-wrap: pretty; }
+.comparison__heads, .comparison__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison__heads span {
+  font: 600 clamp(1.125rem, 1.6vw, 1.875rem)/1.2 var(--font-display);
+  letter-spacing: var(--tr-2);
+}
+.comparison__heads span, .comparison__pair p { padding: clamp(1.25rem, 2vw, 2.5rem); }
+.comparison__heads span:first-child, .comparison__pair p:first-child { padding-left: 0; }
+.comparison__heads span:last-child, .comparison__pair p:last-child { background: var(--navy); color: var(--paper); }
+.comparison__heads span:last-child {
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  display: flex;
+  align-items: center;
+  gap: .6em;
+}
+.comparison__heads span:last-child::before {
+  content: "";
+  width: .44em;
+  height: .44em;
+  border-radius: 2px;
+  background: var(--amber);
+}
+.comparison__pair p { border-top: 1px solid var(--line); }
+.comparison__pair p:last-child { border-color: var(--paper-16); }
+.comparison__pair:last-child p:last-child { border-radius: 0 0 var(--r-m) var(--r-m); }
+
+@media (max-width: 1100px) {
+  #why .split { grid-template-columns: minmax(0, 1fr); }
+  #why .summary { max-width: 42rem; }
+  .hero__copy { max-width: 62%; }
+}
+@media (max-width: 840px) {
+  .hero__title { font-size: min(16vw, 6.5rem); }
+  .hero__copy { max-width: 100%; }
+  .hero__row { flex-direction: column; align-items: flex-start; }
+  .hero__inner { padding-inline: max(1.25rem, var(--page-x)); padding-bottom: 1.75rem; }
+  .hero-link { min-width: min(100%, 14rem); padding: .25rem 1rem .25rem .25rem; gap: .85rem; border-radius: var(--r-sm); }
+  .hero-link__image { width: 3.25rem; }
+  .hero__intro { font-size: 1.125rem; }
+  .hero::after { background: linear-gradient(to top, rgba(3, 11, 28, .92) 5%, rgba(3, 11, 28, .52) 38%, transparent 76%); }
+  .intro { padding-top: 1.5rem; }
+}
+@media (max-width: 600px) {
+  .comparison__heads { display: none; }
+  .comparison__pair { display: block; }
+  .comparison__pair + .comparison__pair { margin-top: 1.75rem; }
+  .comparison__pair p:last-child, .comparison__pair:last-child p:last-child { border-radius: var(--r-m); }
+  .comparison__pair .sr-only {
+    position: static !important;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 0 .45rem;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .comparison__pair p:last-child .sr-only { color: var(--amber); }
+  .hero__intro { margin-top: 1.1em; }
+}

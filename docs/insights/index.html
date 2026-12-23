@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Insights | Notes on AI threats and defense | YellowForce</title>
-<meta name="description" content="Notes on AI swarms, fighting AI with AI and why one team should cover every cyber domain. Plain words, no hype.">
+<title>Penetration testing guides | YellowForce</title>
+<meta name="description" content="Plain-English guides to planning a penetration test, comparing scans with manual testing and making sense of the report.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yellow-force.com/insights/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YellowForce">
-<meta property="og:title" content="Insights | Notes on AI threats and defense | YellowForce">
-<meta property="og:description" content="Notes on AI swarms, fighting AI with AI and why one team should cover every cyber domain. Plain words, no hype.">
+<meta property="og:title" content="Penetration testing guides | YellowForce">
+<meta property="og:description" content="Plain-English guides to planning a penetration test, comparing scans with manual testing and making sense of the report.">
 <meta property="og:url" content="https://yellow-force.com/insights/">
 <meta property="og:image" content="https://yellow-force.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YellowForce. Your Security. Handled. Fully managed cybersecurity. 24/7.">
+<meta property="og:image:alt" content="YellowForce penetration testing for web, APIs, cloud and networks.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Insights | Notes on AI threats and defense | YellowForce">
-<meta name="twitter:description" content="Notes on AI swarms, fighting AI with AI and why one team should cover every cyber domain. Plain words, no hype.">
+<meta name="twitter:title" content="Penetration testing guides | YellowForce">
+<meta name="twitter:description" content="Plain-English guides to planning a penetration test, comparing scans with manual testing and making sense of the report.">
 <meta name="twitter:image" content="https://yellow-force.com/assets/img/og.png">
-<meta name="twitter:image:alt" content="YellowForce. Your Security. Handled. Fully managed cybersecurity. 24/7.">
+<meta name="twitter:image:alt" content="YellowForce penetration testing for web, APIs, cloud and networks.">
 <meta name="theme-color" content="#071B3E">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -48,7 +48,7 @@
       },
       "image": "https://yellow-force.com/assets/img/og.png",
       "email": "info@yellow-force.com",
-      "description": "Fully managed cybersecurity. Our AI and our experts stop every threat. 24/7.",
+      "description": "YellowForce provides penetration testing for websites, web applications, APIs, cloud environments and networks.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "San Francisco",
@@ -57,23 +57,31 @@
       },
       "contactPoint": {
         "@type": "ContactPoint",
-        "contactType": "customer support",
-        "email": "info@yellow-force.com",
-        "hoursAvailable": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      }
+        "contactType": "Penetration testing inquiries",
+        "email": "info@yellow-force.com"
+      },
+      "legalName": "YellowForce Inc."
     },
     {
       "@type": "WebSite",
       "@id": "https://yellow-force.com/#website",
       "name": "YellowForce",
       "url": "https://yellow-force.com/",
-      "publisher": { "@id": "https://yellow-force.com/#organization" },
+      "publisher": {
+        "@id": "https://yellow-force.com/#organization"
+      },
       "inLanguage": "en-US"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://yellow-force.com/#pentesting",
+      "name": "Penetration testing",
+      "serviceType": "Penetration testing",
+      "provider": {
+        "@id": "https://yellow-force.com/#organization"
+      },
+      "url": "https://yellow-force.com/services/",
+      "description": "YellowForce provides penetration testing for websites, web applications, APIs, cloud environments and networks."
     }
   ]
 }
@@ -84,9 +92,8 @@
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/js/vendor/lenis.css">
 <link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/pages/insights.css">
+
 <script src="/assets/js/boot.js"></script>
-<link rel="preload" as="image" imagesrcset="/assets/img/photo/insight-1-800.webp 800w, /assets/img/photo/insight-1-1200.webp 1200w, /assets/img/photo/insight-1-1600.webp 1600w, /assets/img/photo/insight-1.webp 2400w" imagesizes="(max-width: 479px) 140vw, (max-width: 767px) 70vw, 50vw" fetchpriority="high">
 <script src="/assets/js/vendor/gsap.min.js" defer></script>
 <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/vendor/SplitText.min.js" defer></script>
@@ -106,8 +113,8 @@
 </a>
       <nav class="pill__links" aria-label="Primary">
         <ul class="pill__link-list">
-          <li><a class="pill__link" href="/services/" data-nav-path="/services/">Services</a></li>
-          <li><a class="pill__link" href="/coverage/" data-nav-path="/coverage/">Coverage</a></li>
+          <li><a class="pill__link" href="/services/" data-nav-path="/services/">Approach</a></li>
+          <li><a class="pill__link" href="/coverage/" data-nav-path="/coverage/">What we test</a></li>
           <li><a class="pill__link" href="/about/" data-nav-path="/about/">About</a></li>
           <li><a class="pill__link is-current" href="/insights/" data-nav-path="/insights/" aria-current="page">Insights</a></li>
         </ul>
@@ -124,43 +131,33 @@
       <div class="pill__drawer-inner" data-lenis-prevent>
         <nav aria-label="Main">
           <ul class="pill__list">
-            <li class="pill__item--bar" data-nav-anim><a class="pill__row" href="/" data-nav-path="/"><span class="pill__label">Home</span><span class="pill__note">Fully managed, 24/7</span><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+            <li class="pill__item--bar" data-nav-anim><a class="pill__row" href="/" data-nav-path="/"><span class="pill__label">Home</span><span class="pill__note">Penetration testing</span><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
             <li data-nav-anim>
-              <button class="pill__row" type="button" data-nav-sub data-nav-path="/services/" aria-expanded="false" aria-controls="menu-services"><span class="pill__label">Services</span><span class="pill__note">Six practices</span><svg class="pill__icon pill__icon--plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+              <button class="pill__row" type="button" data-nav-sub data-nav-path="/services/" aria-expanded="false" aria-controls="menu-services"><span class="pill__label">Approach</span><span class="pill__note">How we test</span><svg class="pill__icon pill__icon--plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
               <div class="pill__sub" id="menu-services" hidden>
                 <ul class="pill__sublist">
-                  <li><a class="pill__sublink" href="/services/" data-nav-path="/services/">All services<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/services/#deploy">Deploy and connect<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/services/#detect">Detect 24/7<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/services/#respond">Respond<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/services/#attack">Attack<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/services/#harden">Harden<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/services/#govern">Govern<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/services/" data-nav-path="/services/">Our approach<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/services/#workflow">Testing process<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/services/#frameworks">Artex and CyberStrike<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/services/#report">What you receive<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
                 </ul>
               </div>
             </li>
             <li data-nav-anim>
-              <button class="pill__row" type="button" data-nav-sub data-nav-path="/coverage/" aria-expanded="false" aria-controls="menu-coverage"><span class="pill__label">Coverage</span><span class="pill__note">10 domains</span><svg class="pill__icon pill__icon--plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+              <button class="pill__row" type="button" data-nav-sub data-nav-path="/coverage/" aria-expanded="false" aria-controls="menu-coverage"><span class="pill__label">What we test</span><span class="pill__note">Test scope</span><svg class="pill__icon pill__icon--plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
               <div class="pill__sub" id="menu-coverage" hidden>
                 <ul class="pill__sublist">
-                  <li><a class="pill__sublink" href="/coverage/" data-nav-path="/coverage/">All coverage<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/network/" data-nav-path="/coverage/network/">Network<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/endpoint/" data-nav-path="/coverage/endpoint/">Endpoint and devices<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/cloud/" data-nav-path="/coverage/cloud/">Cloud<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/identity/" data-nav-path="/coverage/identity/">Identity and access<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/email/" data-nav-path="/coverage/email/">Email<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/applications/" data-nav-path="/coverage/applications/">Apps and APIs<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/data/" data-nav-path="/coverage/data/">Data<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/ai-agents/" data-nav-path="/coverage/ai-agents/">AI and agents<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/ot-iot/" data-nav-path="/coverage/ot-iot/">OT and IoT<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-                  <li><a class="pill__sublink" href="/coverage/governance/" data-nav-path="/coverage/governance/">Governance and risk<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/coverage/" data-nav-path="/coverage/">All testing areas<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/coverage/applications/" data-nav-path="/coverage/applications/">Websites and web apps<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/coverage/apis/" data-nav-path="/coverage/apis/">APIs<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/coverage/cloud/" data-nav-path="/coverage/cloud/">Cloud environments<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a class="pill__sublink" href="/coverage/network/" data-nav-path="/coverage/network/">Networks<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
                 </ul>
               </div>
             </li>
             <li class="pill__item--bar" data-nav-anim><a class="pill__row" href="/about/" data-nav-path="/about/"><span class="pill__label">About</span><span class="pill__note">San Francisco</span><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-            <li class="pill__item--bar" data-nav-anim><a class="pill__row is-current" href="/insights/" data-nav-path="/insights/" aria-current="page"><span class="pill__label">Insights</span><span class="pill__note">Notes from the front</span><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-            <li data-nav-anim><a class="pill__row" href="/contact/" data-nav-path="/contact/"><span class="pill__label">Contact</span><span class="pill__note">Always on</span><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-            <li data-nav-anim><button class="pill__row pill__row--alert" type="button" data-copy-email="urgent" aria-label="Under attack? Copy email address info@yellow-force.com. We answer 24/7"><span class="pill__label">Under attack?</span><span class="pill__note pill__note--keep">We answer 24/7</span><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-1h-11v11h1"/></svg></button></li>
+            <li class="pill__item--bar" data-nav-anim><a class="pill__row is-current" href="/insights/" data-nav-path="/insights/" aria-current="page"><span class="pill__label">Insights</span><span class="pill__note">Pentest guides</span><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+            <li data-nav-anim><a class="pill__row" href="/contact/" data-nav-path="/contact/"><span class="pill__label">Contact</span><span class="pill__note">Plan a test</span><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           </ul>
         </nav>
         <div class="pill__cta" data-nav-anim>
@@ -175,91 +172,57 @@
 </header>
 
 <main id="main" class="main" tabindex="-1">
-<!-- 01 Header -->
-<section class="page-head ins-head gutter" aria-labelledby="ins-title">
+<section class="page-head gutter" aria-labelledby="page-title">
   <p class="t-label" data-intro data-reveal="fade" style="--in-d: 0.075s">(    Insights    )</p>
-  <h1 class="page-head__title" id="ins-title" data-intro data-reveal="lines" style="--in-d: 0.075s">Notes from<br>the front.</h1>
+  <h1 class="page-head__title" id="page-title" data-intro data-reveal="lines" style="--in-d: 0.075s">Pentesting guides.</h1>
+  <p class="page-head__text" data-intro data-reveal="fade" data-delay=".3" style="--in-d: 0.15s">How to decide what needs testing, ask better questions and turn findings into fixes.</p>
 </section>
 
-<div class="ins-board">
-  <!-- 02 Featured -->
-  <section class="block gutter ins-featured" aria-labelledby="ins-featured-title">
-    <div class="frame">
-      <h2 class="sr-only" id="ins-featured-title">Featured notes</h2>
-      <div class="notes" data-reveal="stagger">
-        <a class="note" href="/insights/ai-swarms/" data-cat="threats">
-          <span class="note__media media"><img decoding="async" class="note__img--swarm" src="/assets/img/photo/insight-1-1600.webp" srcset="/assets/img/photo/insight-1-800.webp 800w, /assets/img/photo/insight-1-1200.webp 1200w, /assets/img/photo/insight-1-1600.webp 1600w, /assets/img/photo/insight-1.webp 2400w" sizes="(max-width: 479px) 140vw, (max-width: 767px) 70vw, 50vw" alt="" loading="eager" fetchpriority="high"></span>
-          <span class="note__scrim" aria-hidden="true"></span>
-          <span class="note__body"><span class="note__meta"><span>Threats</span><span>Oct 25, 2026</span></span><span class="note__title">What an AI swarm attack looks like.</span></span>
-          <span class="note__more" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-        <a class="note" href="/insights/fight-ai-with-ai/" data-cat="approach">
-          <span class="note__media media"><img decoding="async" src="/assets/img/photo/insight-2-1600.webp" srcset="/assets/img/photo/insight-2-800.webp 800w, /assets/img/photo/insight-2-1200.webp 1200w, /assets/img/photo/insight-2-1600.webp 1600w, /assets/img/photo/insight-2.webp 2400w" sizes="(max-width: 479px) 100vw, 50vw" alt="" loading="eager"></span>
-          <span class="note__scrim" aria-hidden="true"></span>
-          <span class="note__body"><span class="note__meta"><span>Approach</span><span>Oct 25, 2026</span></span><span class="note__title">Why you have to fight AI with AI.</span></span>
-          <span class="note__more" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 Index -->
-  <section class="block gutter ins-index" id="all-notes" aria-labelledby="ins-index-title">
-    <div class="frame stack">
-      <div class="head">
-        <h2 class="head__title" id="ins-index-title" data-reveal="lines">All notes.</h2>
-        <div class="head__meta" data-reveal="fade"><span>(    03 notes    )</span><span>Threats, approach, coverage</span></div>
-      </div>
-      <ul class="index" data-reveal="stagger">
-        <li data-cat="threats">
-          <a class="index__row" href="/insights/ai-swarms/">
-            <span class="index__content"><span class="index__label">Threats</span><span class="index__title">What an AI swarm attack looks like.</span></span>
-            <span class="index__meta"><span class="index__peek media" aria-hidden="true"><img decoding="async" loading="lazy" src="/assets/img/photo/insight-1-1600.webp" srcset="/assets/img/photo/insight-1-800.webp 800w, /assets/img/photo/insight-1-1200.webp 1200w, /assets/img/photo/insight-1-1600.webp 1600w, /assets/img/photo/insight-1.webp 2400w" sizes="20em" alt=""></span><span class="index__date">Oct 25, 2026</span><svg class="icon index__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </a>
-        </li>
-        <li data-cat="approach">
-          <a class="index__row" href="/insights/fight-ai-with-ai/">
-            <span class="index__content"><span class="index__label">Approach</span><span class="index__title">Why you have to fight AI with AI.</span></span>
-            <span class="index__meta"><span class="index__peek media" aria-hidden="true"><img decoding="async" loading="lazy" src="/assets/img/photo/insight-2-1600.webp" srcset="/assets/img/photo/insight-2-800.webp 800w, /assets/img/photo/insight-2-1200.webp 1200w, /assets/img/photo/insight-2-1600.webp 1600w, /assets/img/photo/insight-2.webp 2400w" sizes="20em" alt=""></span><span class="index__date">Oct 25, 2026</span><svg class="icon index__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </a>
-        </li>
-        <li data-cat="coverage">
-          <a class="index__row" href="/insights/one-team-every-domain/">
-            <span class="index__content"><span class="index__label">Coverage</span><span class="index__title">One team for every domain.</span></span>
-            <span class="index__meta"><span class="index__peek media" aria-hidden="true"><img decoding="async" loading="lazy" src="/assets/img/photo/insight-3-1600.webp" srcset="/assets/img/photo/insight-3-800.webp 800w, /assets/img/photo/insight-3-1200.webp 1200w, /assets/img/photo/insight-3-1600.webp 1600w, /assets/img/photo/insight-3.webp 2400w" sizes="20em" alt=""></span><span class="index__date">Oct 25, 2026</span><svg class="icon index__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Floating filter pills (CSS only: radios + :has) -->
-  <div class="ins-filter gutter">
-    <fieldset class="ins-filter__bar">
-      <legend class="sr-only">Filter notes by topic</legend>
-      <label class="ins-filter__btn"><input class="sr-only" type="radio" name="ins-topic" id="ins-f-all" value="all" checked><span>All notes</span></label>
-      <label class="ins-filter__btn"><input class="sr-only" type="radio" name="ins-topic" id="ins-f-threats" value="threats"><span>Threats</span></label>
-      <label class="ins-filter__btn"><input class="sr-only" type="radio" name="ins-topic" id="ins-f-approach" value="approach"><span>Approach</span></label>
-      <label class="ins-filter__btn"><input class="sr-only" type="radio" name="ins-topic" id="ins-f-coverage" value="coverage"><span>Coverage</span></label>
-    </fieldset>
-  </div>
+<section class="block block--top-0 gutter" aria-label="All guides">
+  <div class="frame"><div class="notes notes--3" data-reveal="stagger">
+  <a class="note" href="/insights/scoping-a-pentest/">
+    <span class="note__media media" aria-hidden="true"><img decoding="async" loading="lazy" src="/assets/img/photo/insight-3-1600.webp" srcset="/assets/img/photo/insight-3-800.webp 800w, /assets/img/photo/insight-3-1200.webp 1200w, /assets/img/photo/insight-3-1600.webp 1600w, /assets/img/photo/insight-3.webp 2000w" sizes="(max-width: 940px) 100vw, 33vw" alt=""></span>
+    <span class="note__scrim"></span>
+    <span class="note__body">
+      <span class="note__meta">Planning</span>
+      <span class="note__title">How to scope a penetration test.</span>
+    </span>
+    <span class="note__more"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</span>
+  </a>
+  <a class="note" href="/insights/scans-and-pentests/">
+    <span class="note__media media" aria-hidden="true"><img decoding="async" loading="lazy" src="/assets/img/photo/insight-1-1600.webp" srcset="/assets/img/photo/insight-1-800.webp 800w, /assets/img/photo/insight-1-1200.webp 1200w, /assets/img/photo/insight-1-1600.webp 1600w, /assets/img/photo/insight-1.webp 2000w" sizes="(max-width: 940px) 100vw, 33vw" alt=""></span>
+    <span class="note__scrim"></span>
+    <span class="note__body">
+      <span class="note__meta">Method</span>
+      <span class="note__title">A scan or a pentest?</span>
+    </span>
+    <span class="note__more"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</span>
+  </a>
+  <a class="note" href="/insights/reading-a-report/">
+    <span class="note__media media" aria-hidden="true"><img decoding="async" loading="lazy" src="/assets/img/photo/insight-2-1600.webp" srcset="/assets/img/photo/insight-2-800.webp 800w, /assets/img/photo/insight-2-1200.webp 1200w, /assets/img/photo/insight-2-1600.webp 1600w, /assets/img/photo/insight-2.webp 2000w" sizes="(max-width: 940px) 100vw, 33vw" alt=""></span>
+    <span class="note__scrim"></span>
+    <span class="note__body">
+      <span class="note__meta">Remediation</span>
+      <span class="note__title">How to read a pentest report.</span>
+    </span>
+    <span class="note__more"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</span>
+  </a>
 </div>
-
-<!-- 04 CTA band -->
+</div>
+</section>
 <section class="finale on-dark" aria-labelledby="finale-title">
   <div class="finale__media media" aria-hidden="true">
     <picture><source media="(max-width: 767px) and (max-aspect-ratio: 4/5)" srcset="/assets/img/gen/cta-m-1024.webp 1024w, /assets/img/gen/cta-m-1536.webp 1536w, /assets/img/gen/cta-m.webp 2048w" sizes="80vh"><source media="(max-width: 1023px) and (max-aspect-ratio: 4/5)" srcset="/assets/img/gen/cta-t-1024.webp 1024w, /assets/img/gen/cta-t-1536.webp 1536w, /assets/img/gen/cta-t.webp 2048w" sizes="80vh"><img decoding="async" loading="lazy" src="/assets/img/gen/cta-1600.webp" srcset="/assets/img/gen/cta-800.webp 800w, /assets/img/gen/cta-1200.webp 1200w, /assets/img/gen/cta-1600.webp 1600w, /assets/img/gen/cta.webp 2400w" sizes="100vw" alt=""></picture>
   </div>
   <div class="finale__inner gutter">
-    <h2 class="finale__title t-h0" id="finale-title" data-reveal="lines">We’ll take it<br>from here.</h2>
-    <p class="finale__text" data-reveal="fade" data-delay=".45">Tell us what you run. We go in, connect everything and defend it 24/7, starting today.</p>
+    <h2 class="finale__title t-h0" id="finale-title" data-reveal="lines">Plan your<br>pentest.</h2>
+    <p class="finale__text" data-reveal="fade" data-delay=".45">Tell us what you need tested and what matters most to your team.</p>
     <div class="btn-row btn-row--center" data-reveal="stagger" data-delay=".45">
       <a class="btn btn--light" href="/contact/" data-qa="button">
         <span class="btn__roll"><span class="btn__line">Talk to us</span><span class="btn__line" aria-hidden="true">Talk to us</span></span>
-        <span class="btn__chip" aria-hidden="true"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-      </a>
-      <a class="btn btn--dark" href="/services/">
-        <span class="btn__roll"><span class="btn__line">How we work</span><span class="btn__line" aria-hidden="true">How we work</span></span>
         <span class="btn__chip" aria-hidden="true"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
       </a>
     </div>
@@ -278,15 +241,15 @@
 </span>
 </a>
         <div class="foot__about">
-          <p class="foot__blurb">YellowForce is a fully managed cybersecurity company. We run your entire security, A&nbsp;to&nbsp;Z. Our AI and our experts stop every threat. 24/7.</p>
+          <p class="foot__blurb">Penetration testing for websites, web applications, APIs, cloud environments and networks.</p>
           <button class="foot__email mail" type="button" data-copy-email aria-label="Copy email address info@yellow-force.com"><span data-email-text>info@yellow-force.com</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-1h-11v11h1"/></svg></button>
         </div>
       </div>
       <nav class="foot__nav" aria-label="Footer">
         <ul class="foot__big">
           <li><a class="foot__big-link" href="/" data-nav-path="/">Home<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-          <li><a class="foot__big-link" href="/services/" data-nav-path="/services/">Services<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-          <li><a class="foot__big-link" href="/coverage/" data-nav-path="/coverage/">Coverage<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="foot__big-link" href="/services/" data-nav-path="/services/">Approach<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="foot__big-link" href="/coverage/" data-nav-path="/coverage/">What we test<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           <li><a class="foot__big-link" href="/about/" data-nav-path="/about/">About<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           <li><a class="foot__big-link is-current" href="/insights/" data-nav-path="/insights/" aria-current="page">Insights<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           <li><a class="foot__big-link" href="/contact/" data-nav-path="/contact/">Contact<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
@@ -298,13 +261,11 @@
           <li><a class="foot__link" href="/integrations/" data-nav-path="/integrations/">Integrations</a></li>
           <li><a class="foot__link" href="/security/" data-nav-path="/security/">Security</a></li>
           <li><a class="foot__link" href="/.well-known/security.txt">security.txt</a></li>
-          <li><button class="foot__link" type="button" data-copy-email="urgent" aria-label="Under attack? Copy email address info@yellow-force.com. We answer 24/7"><span class="dot dot--live" aria-hidden="true"></span>Under attack?</button></li>
         </ul>
       </nav>
     </div>
     <div class="foot__bar">
       <span>© 2026 YellowForce Inc.</span>
-      <span class="foot__bar-item"><span class="dot dot--live" aria-hidden="true"></span>Fighting AI with AI, 24/7.</span>
       <span>San Francisco, CA</span>
     </div>
   </div>
