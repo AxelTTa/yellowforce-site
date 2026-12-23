@@ -63,6 +63,7 @@
 }
 .hero-link__copy { display: grid; flex: 1; gap: .28rem; line-height: 1.2; }
 .hero-link__label {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: .65rem;
@@ -89,9 +90,12 @@
   .hero-link__image { width: 3.25rem; }
   .hero-link__label { display: none; }
   .hero-link__text { font-size: 1.0625rem; }
-  .hero__intro { font-size: 1.125rem; }
+  .hero__intro { margin-top: 1.1em; font-size: 1.125rem; }
   .hero::after { background: linear-gradient(to top, rgba(3, 11, 28, .92) 5%, rgba(3, 11, 28, .52) 38%, transparent 76%); }
-  .hero__intro { margin-top: 1.1em; }
+}
+
+@media (max-width: 767px) {
+  .section-top h2 { width: 100%; }
 }
 
 .manifesto {
@@ -130,6 +134,7 @@
   animation: ticker 32s linear infinite;
 }
 .ticker__set {
+  flex: none;
   display: flex;
   align-items: center;
   column-gap: var(--sp-3);
@@ -163,7 +168,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ticker::after, .ticker__set + .ticker__set { display: none; }
   .ticker__track { width: 100%; animation: none; }
-  .ticker__set { padding: 0; gap: .625rem 1.5rem; flex-wrap: wrap; justify-content: center; }
+  .ticker__set { flex: 1; min-width: 0; padding: 0; gap: .625rem 1.5rem; flex-wrap: wrap; justify-content: center; }
 }
 
 .reel-intro { display: grid; justify-items: center; gap: 1.5rem; text-align: center; text-wrap: balance; }
@@ -301,12 +306,12 @@
 .reason__icon .icon { width: 24px; height: 24px; }
 .reason--feature { justify-content: flex-start; }
 .reason .reason__figure {
-  font-size: clamp(5rem, 7vw, 8rem);
+  font-size: clamp(3.75rem, 5vw, 6rem);
   font-weight: 500;
   letter-spacing: var(--tr-3);
   line-height: .96;
 }
-.reason__figure small { font-size: .355em; letter-spacing: var(--tr-2); color: var(--amber); }
+.reason__figure small { font-size: .39em; letter-spacing: var(--tr-2); color: var(--amber); }
 .reason__crew {
   margin-top: auto;
   padding-top: 1.25rem;
@@ -321,7 +326,6 @@
   gap: 1rem;
 }
 .reason__stack { display: flex; }
-.reason__who { display: flex; align-items: center; gap: .75em; }
 .reason__icon {
   flex: none;
   display: grid;
@@ -350,23 +354,19 @@
 }
 .reason__chip + .reason__chip { margin-left: -9px; }
 .reason__chip svg { width: 15px; height: 15px; }
-.reason__chip--amber { background: var(--amber); color: var(--navy); }
 .reason__chip--paper { background: var(--paper); color: var(--navy); --logo-back: var(--navy); }
-.reason__chip--slate { background: var(--slate-light); color: var(--navy); }
-.reason__chip--live { background: var(--navy-3); }
 .reason__chip--img > img { transform: scale(1.6); }
 .reason__chip--burst > img { object-position: 50% 50%; transform: scale(2.2); }
 .reason__chip--swarm > img { object-position: 50% 48%; transform: scale(2.6); }
 .reason__chip--trail > img { object-position: 62% 46%; transform: scale(2.4); }
 .reason__chip .logo__mark { width: 18px; }
-.reason__chip--live .dot { width: 7px; height: 7px; }
 
 @media (max-width: 1030px) {
   .carousel__slide { flex-basis: calc((100% - 1rem) / 2); }
 }
 @media (max-width: 680px) {
   .carousel__slide { flex-basis: calc(100% - 2rem); }
-  .reason__figure small { font-size: .32em; }
+  .reason .reason__figure { font-size: clamp(3rem, 15vw, 4.5rem); }
   .reason__crew { gap: .75rem; }
   .carousel__track { gap: .75rem; }
   .carousel.is-ready .carousel__controls { margin-top: 1rem; }

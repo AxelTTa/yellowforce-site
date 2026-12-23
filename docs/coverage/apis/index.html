@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>API penetration testing | YellowForce</title>
-<meta name="description" content="YellowForce API penetration testing. Does the API recognize which person or service is making a request?">
+<meta name="description" content="API penetration testing for unauthorized access to customer data, billing changes, and broken permissions across accounts.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yellow-force.com/coverage/apis/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YellowForce">
 <meta property="og:title" content="API penetration testing | YellowForce">
-<meta property="og:description" content="YellowForce API penetration testing. Does the API recognize which person or service is making a request?">
+<meta property="og:description" content="API penetration testing for unauthorized access to customer data, billing changes, and broken permissions across accounts.">
 <meta property="og:url" content="https://yellow-force.com/coverage/apis/">
 <meta property="og:image" content="https://yellow-force.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="API penetration testing | YellowForce">
-<meta name="twitter:description" content="YellowForce API penetration testing. Does the API recognize which person or service is making a request?">
+<meta name="twitter:description" content="API penetration testing for unauthorized access to customer data, billing changes, and broken permissions across accounts.">
 <meta name="twitter:image" content="https://yellow-force.com/assets/img/og.png">
 <meta name="twitter:image:alt" content="YellowForce penetration testing for web, APIs, cloud and networks.">
 <meta name="theme-color" content="#071B3E">
@@ -177,69 +177,12 @@
     <div class="summary">
       <a class="t-label" href="/coverage/">(    Penetration testing    )</a>
       <h1 id="domain-title" data-intro data-reveal="lines" style="--in-d: 0.075s">APIs.</h1>
-      <p data-intro data-reveal="fade" data-delay=".3" style="--in-d: 0.15s">An API lets systems exchange information and request actions. We test whether it applies the right permissions to each request, even when there’s no screen in front of it.</p>
+      <p data-intro data-reveal="fade" data-delay=".3" style="--in-d: 0.15s">An API connects your apps to the records and actions behind them. We test whether someone can see another customer’s data or change a transaction they don’t own.</p>
     </div>
-    <div class="domain__map" data-intro data-reveal="fade" data-delay=".4" style="--in-d: 0.2s"><svg class="map map--apis" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An API decides which records to return for a request." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g class="map__links">
-    <path id="apis-entry" pathLength="100" d="M101 60H175"/>
-    <path id="apis-exit" pathLength="100" d="M245 60H319"/>
-    <path id="apis-reply" pathLength="100" d="M319 76H245"/>
-    <path id="apis-return" pathLength="100" d="M175 76H101"/>
-    <g class="packet packet--entry">
-      <use class="packet__halo" href="#apis-entry"/>
-      <use class="packet__tail" href="#apis-entry"/>
-      <use class="packet__head" href="#apis-entry"/>
-    </g>
-    <g class="packet packet--exit">
-      <use class="packet__halo" href="#apis-exit"/>
-      <use class="packet__tail" href="#apis-exit"/>
-      <use class="packet__head" href="#apis-exit"/>
-    </g>
-    <g class="packet packet--reply">
-      <use class="packet__halo" href="#apis-reply"/>
-      <use class="packet__tail" href="#apis-reply"/>
-      <use class="packet__head" href="#apis-reply"/>
-    </g>
-    <g class="packet packet--return">
-      <use class="packet__halo" href="#apis-return"/>
-      <use class="packet__tail" href="#apis-return"/>
-      <use class="packet__head" href="#apis-return"/>
-    </g>
-  </g>
-  <g class="map__focus">
-    <circle cx="210" cy="68" r="52" stroke-dasharray="1 6" stroke-width="1.25" opacity=".45"/>
-    <g transform="translate(210 68)">
-      <circle class="echo" r="43" stroke-width="1.25"/>
-      <g class="orbit">
-        <circle r="48" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
-        <circle cx="48" r="2.25" fill="#fff7e4" stroke-width="1"/>
-      </g>
-    </g>
-    <circle cx="210" cy="68" r="44" stroke-opacity=".3" stroke-width="1"/>
-    <path d="M210 20v8m0 80v8M162 68h8m80 0h8"/>
-  </g>
-  <g transform="translate(66 68)">
-    <rect class="map__frame map__source" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
-    <path d="m-11-11-11 11 11 11M11-11 22 0 11 11M5-17-5 17"/>
-  </g>
-  <g transform="translate(210 68)" class="map__focus">
-    <rect class="map__frame map__gate" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
-    <rect x="-21" y="-9" width="12" height="18" rx="3"/>
-    <rect x="10" y="-19" width="12" height="13" rx="3"/>
-    <rect x="10" y="6" width="12" height="13" rx="3"/>
-    <path d="M-9 0h9v-9q0-4 4-4h6M0 0v9q0 4 4 4h6"/>
-  </g>
-  <g transform="translate(354 68)">
-    <rect class="map__frame map__end" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
-    <ellipse cy="-13" rx="17" ry="6"/>
-    <path d="M-17-13v26a17 6 0 0 0 34 0v-26M-17 0a17 6 0 0 0 34 0"/>
-  </g>
-  <g stroke="none" fill="currentColor" text-anchor="middle" font-size="17" font-weight="500">
-    <text x="66" y="140">Request</text>
-    <text x="210" y="140" class="map__focus">API</text>
-    <text x="354" y="140">Records</text>
-  </g>
-</svg>
+    <div class="domain__map" data-intro data-reveal="fade" data-delay=".4" style="--in-d: 0.2s"><div class="field" aria-hidden="true">
+  <canvas data-streaks="applications"></canvas>
+  <img src="/assets/img/gen/domain-applications-800.webp" alt="" loading="lazy" decoding="async">
+</div>
 </div>
   </div>
 </section>
@@ -257,17 +200,16 @@
   <div class="frame example split">
     <div class="summary">
       <p class="t-label">(    Example scenario    )</p>
-      <h2 id="example">A shared invoice service.</h2>
+      <h2 id="example">Two companies, one user.</h2>
     </div>
-    <p class="t-lead">Consider a customer who belongs to two workspaces. They manage billing in one and have read-only access in the other. The API should honor the role in the current workspace for every billing action.</p>
+    <p class="t-lead">Suppose someone manages billing for one company and has read-only access to another. If the API mixes up those roles, they could redirect a refund from the second company.</p>
   </div>
 </section>
 <section class="block gutter" aria-labelledby="prepare">
   <div class="frame split">
-    <h2 id="prepare" data-reveal="lines">Planning your test.</h2>
+    <h2 id="prepare" data-reveal="lines">Fixing the cause.</h2>
     <div class="summary">
-      <p>Identify the APIs, environments and clients in scope. Describe the types of callers, which records each owns and the actions reserved for administrators.</p>
-      <p>Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.</p>
+      <p>We identify the accounts and actions at risk. After your team corrects the permission check, we verify that the user can still manage refunds for their own company and only view them in the other.</p>
       <div class="related"><a class="text-link" href="/services/">Our testing approach</a><a class="text-link" href="/coverage/cloud/">Cloud testing</a></div>
     </div>
   </div>

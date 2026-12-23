@@ -1,6 +1,6 @@
 /* YellowForce site behaviour. Plain ES module, no build step.
    Globals from /assets/js/vendor: gsap, ScrollTrigger, SplitText, Lenis (all optional: the site works without them).
-   The canvas engine (streaks.js) is imported on demand, only on pages that have a canvas (Home, 404). */
+   The canvas engine (streaks.js) is imported on demand, only on pages that have a canvas. */
 
 const EMAIL = "info@yellow-force.com";
 const root = document.documentElement;
@@ -406,7 +406,7 @@ function initCanvases() {
   if (near.length) requestAnimationFrame(() => setTimeout(() => near.forEach(start), 0));
   if (!far.length) return;
   if (!("IntersectionObserver" in window)) { far.forEach(start); return; }
-  // further down (the reel): fetch the engine early, set the canvas up in idle time about two screens before it
+  // further down the page: fetch the engine early, set the canvas up in idle time about two screens before it
   // scrolls in (its set-up is one block of script: never in the middle of a scroll frame if it can be helped)
   const idle = window.requestIdleCallback ? (fn) => window.requestIdleCallback(fn, { timeout: 400 }) : (fn) => setTimeout(fn, 1);
   const io = new IntersectionObserver((entries) => {
@@ -633,12 +633,12 @@ function init() {
   initFaq();
   initCarousels();
   initCanvases();
-  // Stop the small, continuous SVG and CSS loops when their section leaves the screen.
+  // Stop the small, continuous CSS loops when their section leaves the screen.
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => target.classList.toggle("is-idle", !isIntersecting));
     }, { rootMargin: "80px 0px" });
-    document.querySelectorAll(".map, .workflow, .ticker, .dot--live, .reel").forEach((el) => observer.observe(el));
+    document.querySelectorAll(".workflow, .ticker, .dot--live, .reel").forEach((el) => observer.observe(el));
   }
   initPrefetch();
 

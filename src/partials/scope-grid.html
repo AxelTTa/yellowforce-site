@@ -1,42 +1,27 @@
 <ul class="scope-grid" data-reveal="stagger">
-  <li>
-    <a class="scope-card on-dark" href="/coverage/applications/">
-      <span class="scope-card__media media" aria-hidden="true">
-        <img src="/assets/img/gen/domain-applications.webp" data-variants sizes="(max-width: 767px) 100vw, 50vw" alt="">
-      </span>
-      <span class="scope-card__top"><span>Websites and web apps</span><span class="chip-icon"><!-- include:arrow --></span></span>
-      <!-- include:diagrams/applications -->
-      <span class="scope-card__question">Can a user bypass an approval or keep access after a role change?</span>
-    </a>
+  <li class="scope-card on-dark">
+    <h3>Web &amp; APIs</h3>
+    <!-- include:diagrams/applications -->
+    <p>Can a customer change an approved payment or read another company’s invoices?</p>
+    <div class="scope-card__links">
+      <a href="/coverage/applications/">Web apps <!-- include:arrow --></a>
+      <a href="/coverage/apis/">APIs <!-- include:arrow --></a>
+    </div>
   </li>
-  <li>
-    <a class="scope-card on-dark" href="/coverage/apis/">
-      <span class="scope-card__media media" aria-hidden="true">
-        <img src="/assets/img/gen/domain-data.webp" data-variants sizes="(max-width: 767px) 100vw, 50vw" alt="">
-      </span>
-      <span class="scope-card__top"><span>APIs</span><span class="chip-icon"><!-- include:arrow --></span></span>
-      <!-- include:diagrams/apis -->
-      <span class="scope-card__question">Can one customer read or change another customer’s records?</span>
-    </a>
+  <li class="scope-card on-dark">
+    <h3>Cloud environments</h3>
+    <!-- include:diagrams/cloud -->
+    <p>Can a development account reach private customer data in production?</p>
+    <div class="scope-card__links">
+      <a href="/coverage/cloud/">Cloud testing <!-- include:arrow --></a>
+    </div>
   </li>
-  <li>
-    <a class="scope-card on-dark" href="/coverage/cloud/">
-      <span class="scope-card__media media" aria-hidden="true">
-        <img src="/assets/img/gen/domain-cloud.webp" data-variants sizes="(max-width: 767px) 100vw, 50vw" alt="">
-      </span>
-      <span class="scope-card__top"><span>Cloud environments</span><span class="chip-icon"><!-- include:arrow --></span></span>
-      <!-- include:diagrams/cloud -->
-      <span class="scope-card__question">Can a service account reach private data outside its assigned role?</span>
-    </a>
-  </li>
-  <li>
-    <a class="scope-card on-dark" href="/coverage/network/">
-      <span class="scope-card__media media" aria-hidden="true">
-        <img src="/assets/img/gen/domain-network.webp" data-variants sizes="(max-width: 767px) 100vw, 50vw" alt="">
-      </span>
-      <span class="scope-card__top"><span>Networks</span><span class="chip-icon"><!-- include:arrow --></span></span>
-      <!-- include:diagrams/network -->
-      <span class="scope-card__question">Can someone on a guest network reach internal infrastructure?</span>
-    </a>
+  <li class="scope-card on-dark">
+    <h3>Networks</h3>
+    <!-- include:diagrams/network -->
+    <p>Could a single compromised device give someone access to your payment systems?</p>
+    <div class="scope-card__links">
+      <a href="/coverage/network/">Network testing <!-- include:arrow --></a>
+    </div>
   </li>
 </ul>

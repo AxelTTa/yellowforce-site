@@ -6,7 +6,7 @@
    <canvas data-streaks="hero">   over the home hero image: a swarm of crisp sparks flying along the image's own spark
                                    streaks into its arc of light and winking out there, fine tracers riding the arc;
                                    the dark bottom left (headline) stays clean.
-                                   ("accent" is an alias.)
+   The three coverage fields and four workflow illustrations share the same light and adaptive renderer.
    <canvas data-streaks="pinch">  over the 404 image: tracers converging into the pinch and stopping there.
    Crisp by construction (Axel, 2026-10-26: the long-exposure reel "gives the illusion that it's blurry"): every
    moving line is a hard-edged stroke 1 to 2 device px wide, no blur, no per-frame pixel work (no getImageData /
@@ -167,6 +167,10 @@ class Shield {
       // Tracers aim at exact pixel coordinates. Do not keep old targets after rotation.
       this.T.length = this.F.length = this.S.length = this.L.length = 0;
       this.nextWave = this.clock;
+      // A paused or reduced-motion reel must also have a full frame after a resize.
+      if (ow && oh) {
+        for (let i = 0; i < 48; i++) this.step(1 / 30);
+      }
     }
   }
 
@@ -799,7 +803,375 @@ class Pinch {
   }
 }
 
-const SCENES = { reel: Shield, hero: Rider, accent: Rider, pinch: Pinch };
+/* The coverage cards and the four process miniatures use the same light, tracks and
+   play state as the large scenes. Work in design units so a change of DPR or layout
+   keeps the exact position of each moving light. */
+const TAU = 2 * Math.PI;
+const STEEL = [141, 181, 236];
+const cycle = (v) => v - Math.floor(v);
+
+class Illustration {
+  constructor(width = 480, height = 280) {
+    this.width = width;
+    this.height = height;
+    this.time = 0;
+  }
+
+  resize(w, h, dpr, density) {
+    this.sx = w / this.width;
+    this.sy = h / this.height;
+    this.pixel = 1 / (this.sx * dpr);
+    this.density = density;
+  }
+
+  step(dt) { this.time += dt; }
+
+  draw(ctx) {
+    this.ctx = ctx;
+    ctx.save();
+    ctx.scale(this.sx, this.sy);
+    ctx.lineJoin = ctx.lineCap = "round";
+    this.paint(this.time);
+    ctx.restore();
+  }
+
+  stroke(color, alpha, width = .8) {
+    const c = this.ctx;
+    c.lineWidth = Math.max(.72 * this.pixel, width);
+    c.strokeStyle = rgba(color, alpha);
+    c.stroke();
+  }
+
+  line(x, y, u, v, color, alpha, width) {
+    const c = this.ctx;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(u, v);
+    this.stroke(color, alpha, width);
+  }
+
+  arc(x, y, r, color, alpha, a = 0, b = TAU, width) {
+    const c = this.ctx;
+    c.beginPath();
+    c.arc(x, y, r, a, b);
+    this.stroke(color, alpha, width);
+  }
+
+  light(x, y, size, power = 1) {
+    const c = this.ctx, r = size * 6;
+    c.globalAlpha = power;
+    c.drawImage(haloSprite(), x - r, y - r, r * 2, r * 2);
+    c.fillStyle = "#ffbc24";
+    c.beginPath();
+    c.arc(x, y, size, 0, TAU);
+    c.fill();
+    c.fillStyle = "#fff9ec";
+    c.beginPath();
+    c.arc(x, y, size * .59, 0, TAU);
+    c.fill();
+    c.globalAlpha = 1;
+  }
+
+  trail(track, start, end, color, alpha, width) {
+    const c = this.ctx;
+    c.beginPath();
+    trackRange(c, track, start, end);
+    this.stroke(color, alpha, width);
+  }
+
+  // Hard-edged, tapered trails with a warm white tip. Only the small halo is soft.
+  pulse(track, at, length, power, size = 1.65) {
+    if (at < 0 || at > track.len + length) return;
+    for (let i = 0; i < 5; i++) {
+      const end = at - i * length / 5;
+      if (end <= 0) break;
+      this.trail(track, end - length / 5, end, AMBER, power * (1 - i / 5) ** 2, size * .86);
+    }
+    this.trail(track, at - 5, at, HOT, power, size);
+    if (at <= track.len) {
+      trackAt(track, at, P);
+      this.light(P[0], P[1], size, power);
+    }
+  }
+}
+
+/* Web and API requests refract through three angled access checks. The upper
+   stream leaves the main bundle, revealing a second route through the layers. */
+class Requests extends Illustration {
+  constructor() {
+    super();
+    const random = mulberry32(2026);
+    // One leading request wakes each gate exactly as its tip arrives.
+    const gates = [[145, 124], [232, 150], [319, 107]];
+    this.lead = makeTrack(spline([[-20, 178], [76, 158], ...gates, [404, 62], [510, 28]]));
+    this.gates = gates.map(([x, y]) => ({
+      x, y, offset: STEP * this.lead.xs.findIndex((value) => value >= x)
+    }));
+    this.rails = Array.from({ length: 44 }, (_, i) => {
+      const lane = (i - 22) / 22, climb = i % 5 === 0;
+      const spread = random() * 10 - 5;
+      const path = makeTrack(spline([
+        [-20, 178 + lane * 94 + spread], [76, 158 + lane * 58 + spread],
+        [146, 122 + lane * 22], [231, 154 + lane * 15 + spread],
+        [309, (climb ? 101 : 154) + lane * 22],
+        [404, (climb ? 62 : 174) + lane * (climb ? 25 : 64) + spread],
+        [510, (climb ? 28 : 197) + lane * (climb ? 40 : 92)]
+      ]));
+      return { path, climb, speed: 115 + random() * 220, shift: random(), length: 32 + random() * 78 };
+    });
+  }
+
+  paint(t) {
+    const c = this.ctx;
+    const distance = this.lead.len + 96, head = cycle(t * .54 + .23) * distance;
+    for (const { x, y, offset } of this.gates) {
+      const active = (1 - cycle((head - offset) / distance)) ** 6;
+      c.beginPath();
+      c.moveTo(x - 29, y + 100);
+      c.lineTo(x + 22, y - 79);
+      c.lineTo(x + 48, y - 99);
+      c.lineTo(x - 3, y + 80);
+      c.closePath();
+      c.fillStyle = "rgba(120,176,255,.06)";
+      c.fill();
+      this.stroke(STEEL, .23);
+      this.line(x - 29, y + 100, x + 22, y - 79, GOLD, .4 + active * .45);
+      for (let j = -8; j <= 9; j++) {
+        const u = x - j * 2.85, v = y + j * 10;
+        this.line(u, v, u - (j % 4 ? 3 : 7), v + 1, GOLD, .47);
+      }
+      this.light(x, y, 2.7 + 3.2 * active, .85);
+      this.arc(x, y, 4 + 19 * (1 - active), AMBER, .7 * active);
+    }
+    for (let i = 0; i < this.rails.length; i++) {
+      const { path, climb, speed, shift, length } = this.rails[i];
+      this.trail(path, 0, path.len, climb ? GOLD : STEEL, climb ? .22 : .14, .65);
+      if (i >= this.rails.length * this.density && !climb) continue;
+      const p = cycle(shift + t * speed / path.len) * (path.len + length);
+      this.pulse(path, p, length, climb ? 1 : .24 + (i % 4) * .17, climb ? 1.75 : 1.1);
+    }
+    this.pulse(this.lead, head, 96, 1, 2.4);
+  }
+}
+
+/* Cloud roles: three inclined orbits projected onto the card. Near nodes pass
+   in front of the centre and a moving bridge connects a pair of identities. */
+class Constellation extends Illustration {
+  constructor() {
+    super();
+    this.orbits = [
+      { a: 197, b: 55, tilt: -.29, speed: .17 },
+      { a: 157, b: 64, tilt: .56, speed: -.24 },
+      { a: 122, b: 46, tilt: -.96, speed: .33 }
+    ];
+  }
+
+  paint(t) {
+    const c = this.ctx;
+    c.translate(240, 140);
+    const nodes = [];
+    for (const { a, b, tilt, speed } of this.orbits) {
+      c.beginPath();
+      c.ellipse(0, 0, a, b, tilt, 0, TAU);
+      this.stroke(STEEL, .48);
+      const phi = t * speed, sign = Math.sign(speed);
+      c.beginPath();
+      c.ellipse(0, 0, a, b, tilt, phi - .8 * sign, phi, speed < 0);
+      this.stroke(AMBER, .81, 1.2);
+      for (let j = 0; j < 9; j++) {
+        const angle = phi + TAU * j / 9;
+        const u = a * Math.cos(angle), v = b * Math.sin(angle);
+        const x = u * Math.cos(tilt) - v * Math.sin(tilt);
+        const y = u * Math.sin(tilt) + v * Math.cos(tilt);
+        const depth = (1 + Math.sin(angle)) / 2;
+        if (j % 3 === 0) {
+          this.line(0, 0, x, y, STEEL, .23);
+          nodes.push([x, y]);
+          this.light(x, y, (j ? 1.4 : 2.9) + depth, j ? .72 : 1);
+          if (!j) this.arc(x, y, 8, GOLD, .56);
+        } else {
+          c.fillStyle = rgba(STEEL, .4 + depth * .5);
+          c.fillRect(x - 1, y - 1, 2, 2);
+        }
+      }
+    }
+    for (let i = 0; i < 3; i++) {
+      const start = nodes[3 * i], end = nodes[(3 * i + 4) % nodes.length];
+      const p = cycle(t * .44 + i / 3);
+      const path = makeTrack([...start, ...end]);
+      this.trail(path, 0, path.len, GOLD, .28);
+      this.pulse(path, p * path.len, 58, 1.1 * Math.sin(p * Math.PI));
+      this.arc(...end, 3 + p * 18, AMBER, .8 * (1 - p) ** 3);
+    }
+    const beat = .5 + .5 * Math.sin(t * 3);
+    this.arc(0, 0, 12, GOLD, .8);
+    this.arc(0, 0, 19 + beat * 5, AMBER, .55 - beat * .38);
+    this.light(0, 0, 5 + beat * 1.5);
+  }
+}
+
+/* Networks: a bearing sweep reveals hosts. A single pivot lights two routes
+   into neighbouring segments while the outer range marks stay fixed. */
+class Radar extends Illustration {
+  constructor() {
+    super();
+    this.points = [[-97, 52], [-39, 19], [49, 19], [104, -42], [86, 56]];
+    this.main = makeTrack(this.points.slice(0, 4).flat());
+    this.pivot = makeTrack(this.points.slice(0, 3).flat()).len;
+    this.branch = makeTrack([...this.points[2], ...this.points[4]]);
+    const random = mulberry32(284);
+    this.hosts = Array.from({ length: 19 }, () => {
+      const a = random() * TAU, r = 30 + random() * 95;
+      return [a, r * Math.cos(a), r * Math.sin(a)];
+    });
+  }
+
+  paint(t) {
+    const c = this.ctx, angle = t * 1.18;
+    c.translate(240, 140);
+    c.fillStyle = "rgba(182,211,255,.24)";
+    for (let x = -192; x <= 192; x += 24) {
+      for (let y = -120; y <= 120; y += 24) {
+        c.fillRect(x, y, 1.25, 1.25);
+      }
+    }
+    this.line(-185, 0, 185, 0, STEEL, .24);
+    this.line(0, -131, 0, 131, STEEL, .24);
+    for (const r of [30, 60, 90, 120]) this.arc(0, 0, r, STEEL, .4);
+    for (const major of [false, true]) {
+      const outer = major ? 131 : 126;
+      c.beginPath();
+      for (let i = 0; i < 120; i++) {
+        if ((i % 5 === 0) !== major) continue;
+        const a = i * TAU / 120, u = Math.cos(a), v = Math.sin(a);
+        c.moveTo(124 * u, 124 * v);
+        c.lineTo(outer * u, outer * v);
+      }
+      this.stroke(GOLD, major ? .78 : .31);
+    }
+    for (let j = 0; j < 24; j++) {
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.arc(0, 0, 120, angle - (j + 1) * .04, angle - j * .04);
+      c.fillStyle = rgba(AMBER, .18 * (1 - j / 24) ** 2);
+      c.fill();
+    }
+    const x = 120 * Math.cos(angle), y = 120 * Math.sin(angle);
+    this.line(0, 0, x, y, AMBER, .92, 1.3);
+    this.light(x, y, 2.4);
+    for (const [a, u, v] of this.hosts) {
+      const energy = (1 - cycle((angle - a) / TAU)) ** 6;
+      this.light(u, v, 1.5 + 1.4 * energy, .2 + .8 * energy);
+      if (energy > .15) this.arc(u, v, 5 + 8 * (1 - energy), AMBER, energy);
+    }
+    const at = cycle(t / 3.4 + .72) * (this.main.len + 112);
+    for (const path of [this.main, this.branch]) {
+      this.trail(path, 0, path.len, GOLD, .6, 1.2);
+      this.pulse(path, path === this.main ? at : at - this.pivot, 78, 1, 2.2);
+    }
+    for (const [u, v] of this.points) {
+      this.arc(u, v, 7.5, GOLD, .62);
+      this.light(u, v, 3);
+    }
+  }
+}
+
+/* Process miniatures. The design grid is 140 by 112, with the connecting
+   ledger hairline at y=56. Each step has its own cadence and focal point. */
+class Attack extends Illustration {
+  constructor() {
+    super(140, 112);
+    this.rays = Array.from({ length: 11 }, (_, i) =>
+      makeTrack(spline([[0, 9 + i * 9.4], [46, 37 + i * 3.8], [91, 56], [135, 29]])));
+  }
+
+  paint(t) {
+    for (const r of [60, 67, 83]) this.arc(151, 56, r, GOLD, r === 60 ? .88 : .3, 2.48, 3.8);
+    this.rays.forEach((path, i) => {
+      const stop = i === 5 ? path.len : path.len * .66;
+      this.trail(path, 0, stop, STEEL, .38);
+      this.pulse(path, cycle(t * .69 + i * .29) * stop, 32, i % 2 ? 1 : .55, 1.65);
+    });
+    this.light(91, 56, 4);
+    const p = cycle(t * 1.38);
+    this.arc(91, 56, 5 + p * 19, AMBER, .85 * (1 - p));
+  }
+}
+
+class Explain extends Illustration {
+  constructor() {
+    super(140, 112);
+    this.trace = makeTrack([5, 65, 30, 65, 37, 47, 45, 80, 57, 65, 65, 65, 76, 19, 85, 85, 95, 55, 102, 65, 135, 65]);
+  }
+
+  paint(t) {
+    for (let i = 0; i < 5; i++) this.line(6, 18 + i * 16, 134, 18 + i * 16, STEEL, .23);
+    const p = cycle(t * .32 + .55), path = this.trace;
+    this.trail(path, 0, path.len, GOLD, .74, 1.35);
+    const at = p * path.len;
+    this.pulse(path, at, 60, 1, 2.2);
+    const [x, y] = trackAt(path, at, P);
+    this.line(x, 10, x, 96, HOT, .6);
+    this.light(x, y, 2.6);
+    this.arc(76, 19, 7, AMBER, .83);
+    this.light(76, 19, 2.3);
+  }
+}
+
+class Repair extends Illustration {
+  constructor() { super(140, 112); }
+
+  paint(t) {
+    // The two halves meet in the middle. A bead of light checks the seam.
+    const p = cycle(t * .27 + .84);
+    const gap = 14 * (1 - Math.sin(Math.PI * p)) ** 3;
+    for (let i = 0; i < 8; i++) {
+      const y = 18 + 11 * i;
+      const strength = Math.max(0, 1 - Math.abs(p * 11 - 1.5 - i) / 2);
+      for (const side of [-1, 1]) {
+        const c = this.ctx;
+        c.beginPath();
+        c.moveTo(70 + 61 * side, 56 + (y - 56) * .54);
+        c.bezierCurveTo(70 + 35 * side, 56, 70 + 35 * side, y, 70 + (gap + 5) * side, y);
+        this.stroke(STEEL, .54 + .34 * strength, 1.1);
+        this.light(70 + (gap + 5) * side, y, 1.55 + strength, .7 + .3 * strength);
+      }
+      this.line(65 - gap, y, 75 + gap, y, AMBER, (.45 + strength * .55) * (1 - gap / 14), 1.65);
+    }
+    const a = Math.sin(Math.PI * p);
+    this.line(70, 18, 70, 95, GOLD, .5 * a);
+    this.light(70, 18 + 77 * p, 3, a);
+  }
+}
+
+class Retest extends Illustration {
+  constructor() {
+    super(140, 112);
+    this.check = makeTrack([52, 56, 65, 69, 89, 42]);
+  }
+
+  paint(t) {
+    const p = cycle(t * .36 + .78), phase = p * TAU - Math.PI / 2;
+    this.arc(70, 56, 45, STEEL, .46);
+    this.arc(70, 56, 36, GOLD, .4);
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      this.arc(70, 56, 40, STEEL, .7, a, a + .04, 1.6);
+    }
+    this.arc(70, 56, 45, AMBER, .95, phase - 1.8, phase, 1.8);
+    this.light(70 + 45 * Math.cos(phase), 56 + 45 * Math.sin(phase), 2.7);
+    this.trail(this.check, 0, this.check.len, GOLD, .45, 1.8);
+    const at = clamp((p - .14) * 2.6, 0, 1) * this.check.len;
+    this.trail(this.check, 0, at, AMBER, clamp((1 - p) * 6, 0, 1), 2.6);
+    this.pulse(this.check, at, 16, Math.sin(Math.PI * p), 2.2);
+  }
+}
+
+const SCENES = {
+  reel: Shield, hero: Rider, pinch: Pinch,
+  applications: Requests, cloud: Constellation, network: Radar,
+  attack: Attack, explain: Explain, fix: Repair, retest: Retest
+};
 
 /* ================= stage: sizing, the loop, pausing, adaptive quality ================= */
 class Stage {
@@ -815,7 +1187,8 @@ class Stage {
     this.host = canvas.parentElement;
     this.scope = canvas.closest("[data-streaks-scope]");
     this.toggle = this.scope ? this.scope.querySelector("[data-streaks-toggle]") : null;
-    this.scene = new (SCENES[canvas.dataset.streaks] || Shield)(this);
+    const Scene = SCENES[canvas.dataset.streaks];
+    this.scene = new Scene(this);
     this.loop = (now) => this.tick(now);
     this.stats = { n: 0, skip: 45, script: 0, busy: 0, iv: [], bad: 0, at: 0 };
     this.half = false;

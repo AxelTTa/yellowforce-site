@@ -1,12 +1,12 @@
 ---
 title: Our penetration testing approach
-description: How our certified penetration testers use Artex and CyberStrike to verify exploitable flaws, explain business impact and give engineers practical fixes.
+description: How four certified penetration testers find high-impact vulnerabilities, explain the business risk, work with your engineers on fixes, and retest.
 bodyclass: page-services
 ---
 <section class="page-head gutter" aria-labelledby="page-title">
   <p class="t-label" data-reveal="fade">( Our approach )</p>
   <h1 class="page-head__title" id="page-title" data-reveal="lines">How we run a<br>penetration test.</h1>
-  <p class="page-head__text" data-reveal="fade" data-delay=".3">A good test answers a specific question. If a customer signs in with an ordinary account, for example, can they see another customer’s private records?</p>
+  <p class="page-head__text" data-reveal="fade" data-delay=".3">We follow an attack from the first weakness to its business impact. Then we help your team fix the cause and retest the same path.</p>
 </section>
 
 <section class="gutter block block--top-0" id="workflow" aria-label="Testing process">
@@ -24,8 +24,8 @@ bodyclass: page-services
     <div class="summary">
       <p class="t-label">( Our testing frameworks )</p>
       <h2 id="frameworks-title" data-reveal="lines">Artex and CyberStrike.</h2>
-      <p>YellowForce engineers built both offensive testing frameworks in-house. Our certified testers use them to explore the systems you authorize us to test.</p>
-      <p>Our testers bring the business context. They compare what each person should be allowed to do with what the system actually permits, then check whether separate flaws become more serious together.</p>
+      <p>We built both offensive testing frameworks in-house. Our four engineers pair them with frontier models from OpenAI, Anthropic, and DeepMind to analyze how weaknesses connect.</p>
+      <p>Our certified testers verify the result themselves. For a payment workflow, that means checking whether someone can change the amount or recipient after approval.</p>
       <a class="text-link" href="/about/">Meet the team behind the tools</a>
     </div>
   </div>
@@ -35,7 +35,7 @@ bodyclass: page-services
   <div class="frame split">
     <div class="summary">
       <h2 id="comparison-title" data-reveal="lines">Beyond a scan.</h2>
-      <p>A scan finds potential weaknesses. Our engineers test how those weaknesses interact with your business rules and each other.</p>
+      <p>A scanner may flag a missing check. We show whether it lets a customer read another company’s records or move money they don’t control.</p>
       <a class="text-link" href="/insights/scans-and-pentests/">Compare a scan and a pentest</a>
     </div>
     <!-- include:comparison -->
@@ -47,7 +47,7 @@ bodyclass: page-services
     <div class="summary">
       <p class="t-label">( Reporting )</p>
       <h2 id="report-title" data-reveal="lines">What you receive.</h2>
-      <p>Your report puts the most consequential findings first. Each one tells your team what happened, how to reproduce it and how to fix it.</p>
+      <p>We lead with the findings that put customer data, revenue, or critical systems at risk. Each includes evidence, steps to reproduce the issue, and a practical fix.</p>
       <a class="text-link" href="/insights/reading-a-report/">How to read a finding</a>
     </div>
     <article class="example">
@@ -66,10 +66,10 @@ bodyclass: page-services
 <section class="block gutter" aria-labelledby="scope-title">
   <div class="frame split">
     <div class="summary">
-      <h2 id="scope-title">Where to start.</h2>
+      <h2 id="scope-title">After the patch.</h2>
       <a class="text-link" href="/coverage/">Explore what we test</a>
     </div>
-    <p class="t-lead">Choose a workflow that matters to your business. Then identify the website, application, API, cloud resources or network it depends on.</p>
+    <p class="t-lead">For the order above, we check that a changed total requires fresh approval and that an unchanged order still goes through. Both outcomes matter to your business.</p>
   </div>
 </section>
 <!-- include:cta -->

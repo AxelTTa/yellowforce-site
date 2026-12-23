@@ -192,15 +192,15 @@
       </aside>
       <div class="prose">
         <p>Start with the business consequence. If the report says “broken access control,” ask who can do what, to whose data, and under which conditions. The answer gives a team more to act on than a severity label alone.</p>
-        <h2>Read the scope first.</h2>
-        <p>Check which systems and roles the testers examined. If the test covered a customer portal and excluded the billing provider, its conclusions apply to the portal. A missing finding says little about an excluded system.</p>
+        <h2>Identify the affected users.</h2>
+        <p>Check whether the finding affects one role, every customer account, or an entire service. That distinction helps you decide who should work on the fix.</p>
         <h2>Look for the evidence.</h2>
         <p>Suppose a report describes an account that still has permission to edit a project after its owner changed the account to a viewer. A useful finding should tell you what role the account started with, when the role changed, what action still worked and what should have happened instead.</p>
         <p>Reproduction steps help engineers distinguish a confusing screen from a change that the system actually saved. That distinction can change the urgency of the fix.</p>
         <h2>Decide what to fix first.</h2>
         <p>Look at what the affected person could reach, how many workflows rely on the same permission and whether other findings increase the impact. Assign the issue to the team that owns the rule.</p>
         <h2>Define what “fixed” means.</h2>
-        <p>In the viewer example, hiding an edit button only changes the screen. The team needs to confirm that the underlying service rejects edits from a viewer while continuing to accept edits from an editor. Those two expectations make a clear acceptance test.</p>
+        <p>In the viewer example, hiding an edit button only changes the screen. The team needs to confirm that the underlying service rejects edits from a viewer while continuing to accept edits from an editor. Retest both roles after the patch ships.</p>
         <p>See an <a href="/services/#report">illustrative finding with remediation guidance</a>.</p>
       </div>
     </div>

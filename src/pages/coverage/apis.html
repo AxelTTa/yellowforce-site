@@ -1,6 +1,6 @@
 ---
 title: API penetration testing
-description: YellowForce API penetration testing. Does the API recognize which person or service is making a request?
+description: API penetration testing for unauthorized access to customer data, billing changes, and broken permissions across accounts.
 bodyclass: page-coverage page-domain
 css: /assets/css/pages/coverage.css
 ---
@@ -9,9 +9,9 @@ css: /assets/css/pages/coverage.css
     <div class="summary">
       <a class="t-label" href="/coverage/">( Penetration testing )</a>
       <h1 id="domain-title" data-reveal="lines">APIs.</h1>
-      <p data-reveal="fade" data-delay=".3">An API lets systems exchange information and request actions. We test whether it applies the right permissions to each request, even when there’s no screen in front of it.</p>
+      <p data-reveal="fade" data-delay=".3">An API connects your apps to the records and actions behind them. We test whether someone can see another customer’s data or change a transaction they don’t own.</p>
     </div>
-    <div class="domain__map" data-reveal="fade" data-delay=".4"><!-- include:diagrams/apis --></div>
+    <div class="domain__map" data-reveal="fade" data-delay=".4"><!-- include:diagrams/applications --></div>
   </div>
 </section>
 <section class="block gutter" aria-labelledby="areas">
@@ -28,17 +28,16 @@ css: /assets/css/pages/coverage.css
   <div class="frame example split">
     <div class="summary">
       <p class="t-label">( Example scenario )</p>
-      <h2 id="example">A shared invoice service.</h2>
+      <h2 id="example">Two companies, one user.</h2>
     </div>
-    <p class="t-lead">Consider a customer who belongs to two workspaces. They manage billing in one and have read-only access in the other. The API should honor the role in the current workspace for every billing action.</p>
+    <p class="t-lead">Suppose someone manages billing for one company and has read-only access to another. If the API mixes up those roles, they could redirect a refund from the second company.</p>
   </div>
 </section>
 <section class="block gutter" aria-labelledby="prepare">
   <div class="frame split">
-    <h2 id="prepare" data-reveal="lines">Planning your test.</h2>
+    <h2 id="prepare" data-reveal="lines">Fixing the cause.</h2>
     <div class="summary">
-      <p>Identify the APIs, environments and clients in scope. Describe the types of callers, which records each owns and the actions reserved for administrators.</p>
-      <p>Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.</p>
+      <p>We identify the accounts and actions at risk. After your team corrects the permission check, we verify that the user can still manage refunds for their own company and only view them in the other.</p>
       <div class="related"><a class="text-link" href="/services/">Our testing approach</a><a class="text-link" href="/coverage/cloud/">Cloud testing</a></div>
     </div>
   </div>

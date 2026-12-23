@@ -1,6 +1,6 @@
 ---
 title: Network penetration testing
-description: YellowForce network penetration testing. Which services should be reachable from outside your organization?
+description: Network penetration testing for exposed infrastructure and paths from compromised devices to critical internal services.
 bodyclass: page-coverage page-domain
 css: /assets/css/pages/coverage.css
 ---
@@ -9,7 +9,7 @@ css: /assets/css/pages/coverage.css
     <div class="summary">
       <a class="t-label" href="/coverage/">( Penetration testing )</a>
       <h1 id="domain-title" data-reveal="lines">Networks.</h1>
-      <p data-reveal="fade" data-delay=".3">What can someone reach from the internet or from inside your network? We test whether access to services and infrastructure matches the boundaries you intended.</p>
+      <p data-reveal="fade" data-delay=".3">We test which services are exposed to the internet and how far an attacker could move from one compromised device toward critical infrastructure.</p>
     </div>
     <div class="domain__map" data-reveal="fade" data-delay=".4"><!-- include:diagrams/network --></div>
   </div>
@@ -30,15 +30,14 @@ css: /assets/css/pages/coverage.css
       <p class="t-label">( Example scenario )</p>
       <h2 id="example">A guest connection.</h2>
     </div>
-    <p class="t-lead">A visitor might need internet access and a shared printer. That doesn’t mean their device should be able to reach the system your team uses to manage the printer. The test distinguishes those two kinds of access.</p>
+    <p class="t-lead">A visitor needs internet access and a shared printer. If the guest network also reaches the printer’s management service, a device meant for visitors could put internal systems at risk.</p>
   </div>
 </section>
 <section class="block gutter" aria-labelledby="prepare">
   <div class="frame split">
-    <h2 id="prepare" data-reveal="lines">Planning your test.</h2>
+    <h2 id="prepare" data-reveal="lines">Fixing the cause.</h2>
     <div class="summary">
-      <p>Identify the network ranges and services you control, the starting point for the test and the areas that should stay separate. Call out shared infrastructure and sensitive equipment that must be excluded.</p>
-      <p>Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.</p>
+      <p>We distinguish a reachable service from one an attacker can actually control. We help your engineers isolate management access, then check that visitors can still print without reaching administrative functions.</p>
       <div class="related"><a class="text-link" href="/services/">Our testing approach</a><a class="text-link" href="/coverage/applications/">Web application testing</a></div>
     </div>
   </div>

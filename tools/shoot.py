@@ -134,14 +134,39 @@ JS_WIDTH_AUDIT = """() => {
   for (let node; (node = walker.nextNode());) {
     if (!node.textContent.trim() || node.parentElement.closest(
         'script,style,[hidden],[aria-hidden=true],.sr-only,.toast,.skip-link')) continue;
+    // A clipped carousel intentionally puts other slides outside the viewport.
+    // Check each slide's text against its own edges, even when it is offscreen.
+    const slide = node.parentElement.closest('[data-carousel-track] > li');
+    const bounds = slide ? slide.getBoundingClientRect() : {left: 0, right: width};
     range.selectNodeContents(node);
     for (const rect of range.getClientRects()) {
-      if (rect.width && (rect.left < -1 || rect.right > width + 1)) {
-        issues.push("Text outside viewport at y=" + Math.round(rect.top + scrollY)
+      if (rect.width && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1)) {
+        const label = slide ? "Text outside slide" : "Text outside viewport";
+        issues.push(label + " at y=" + Math.round(rect.top + scrollY)
           + ": " + node.textContent.trim().slice(0, 60));
         break;
       }
     }
+  }
+  return issues;
+}"""
+
+JS_CANVAS_AUDIT = """() => {
+  const issues = [];
+  const sample = document.createElement('canvas');
+  sample.width = 120;
+  sample.height = 70;
+  const ctx = sample.getContext('2d', {willReadFrequently: true});
+  for (const canvas of document.querySelectorAll('canvas[data-streaks]')) {
+    const name = canvas.dataset.streaks;
+    if (!canvas.classList.contains('is-on') || !canvas.clientWidth || !canvas.clientHeight) {
+      issues.push(name + " canvas did not initialize");
+      continue;
+    }
+    ctx.clearRect(0, 0, sample.width, sample.height);
+    ctx.drawImage(canvas, 0, 0, sample.width, sample.height);
+    const pixels = ctx.getImageData(0, 0, sample.width, sample.height).data;
+    if (!pixels.some((v, i) => i % 4 === 3 && v > 0)) issues.push(name + " canvas is empty");
   }
   return issues;
 }"""
@@ -438,6 +463,9 @@ def shoot_one(browser, url, outdir: pathlib.Path, name, width, a) -> list[str]:
                 log(f"[{tag}] ! {issue}")
             if not issues:
                 log(f"[{tag}] width audit: ok")
+        if not a.no_audit and not a.no_scroll:
+            for issue in page.evaluate(JS_CANVAS_AUDIT):
+                log(f"[{tag}] ! {issue}")
         if not a.no_audit and not actions:
             bad = page.evaluate(JS_AUDIT)
             if bad:

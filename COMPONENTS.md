@@ -9,7 +9,7 @@ A source page starts with front matter. The path normally follows the filename, 
 ```html
 ---
 title: Our penetration testing approach
-description: How YellowForce plans a penetration test and reports verified findings.
+description: How YellowForce verifies high-impact findings, helps engineers fix them and retests.
 bodyclass: page-services
 ---
 <section class="page-head gutter" aria-labelledby="page-title">
@@ -44,9 +44,9 @@ Use `assets/css/tokens.css` for colors, sizes and spacing, `base.css` for fonts,
 ## Reusable partials
 
 - `nav` uses the full `logo` lockup, primary links, a contact button and a menu toggle. The menu exposes the approach and scope submenus. Tab stays in the open navigation and Escape restores focus. Primary links move into the menu below 768px. The contact button moves there below 360px.
-- `scope-grid` links to the four scope pages. Each `diagrams/` illustration has a viewBox, visible labels and an accessible name. The matching detail page reuses that illustration. The question stays visible on touch screens.
-- `comparison` pairs scan-led testing and YellowForce findings. The column labels move into each pair on phones. `workflow` is an ordered list of four steps with decorative SVG icons and connecting lines.
-- `credentials` lists the six tester certifications. `trust` keeps compliance status and insurance language together. `guides` is shared by the homepage and guide index.
+- `scope-grid` links to the four scope pages. Three cards cover Web & APIs, Cloud environments and Networks. Web apps and APIs have separate links. Each detail page reuses the relevant canvas partial from `diagrams/`. The question and links stay visible without motion or hover.
+- `comparison` pairs scan-led testing and YellowForce findings. The column labels move into each pair on phones. `workflow` is an ordered list of four steps. Attack, Explain, Fix together and Retest have separate canvas scenes with a numbered fallback.
+- `credentials` lists the six tester certifications. `guides` is shared by the homepage and guide index.
 - `faq` uses real buttons and labeled regions. Each control needs a unique ID and matching panel. Answers remain readable without JavaScript.
 - `cta` belongs at the end of marketing pages. `footer` includes the company location and policy links. `toast` announces copy success or the manual fallback.
 
@@ -60,7 +60,9 @@ Use `assets/css/tokens.css` for colors, sizes and spacing, `base.css` for fonts,
 
 The default is info@yellow-force.com. For established disclosure and privacy inboxes, supply the matching `data-email` attribute. Keep the displayed address and accessible name consistent. The script tries the clipboard API, a legacy copy action and finally manual selection.
 
-The first section uses CSS intro animations. Later `data-reveal` values are `lines`, `fade`, `frame`, `status` and `stagger`. The latter animates direct children. `boot.js` starts the first screen and has a timeout fallback. `main.js` manages menus, disclosure panels, copying, lazy reveals and optional smooth scrolling. Reduced motion keeps a static canvas frame. The home and error page load `streaks.js` on demand.
+The first section uses CSS intro animations. Later `data-reveal` values are `lines`, `statement`, `fade`, `frame`, `status` and `stagger`. The latter animates direct children. `boot.js` starts the first screen and has a timeout fallback. `main.js` manages menus, disclosure panels, copying, lazy reveals and optional smooth scrolling. The homepage also uses the ticker, pause button and draggable reason cards.
+
+`main.js` loads `streaks.js` on demand when a page includes a canvas. Each `data-streaks` value selects a scene. The parent sets the aspect ratio and the stage handles pixel density, resize and visibility. Reduced motion keeps a static frame. Keep the artwork decorative and put the explanation in adjacent HTML.
 
 ## Images and QA
 

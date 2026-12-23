@@ -32,7 +32,7 @@ Primary links in order are Approach, What we test, About, Insights and Talk to u
 
 **Plan your pentest.**
 
-Tell us what you want to test and what matters most to your team.
+Tell us what you need tested and what matters most to your team.
 
 Talk to us / info@yellow-force.com
 
@@ -52,93 +52,95 @@ Privacy / Terms / DPA / Integrations / Security / security.txt
 
 **Title** YellowForce | Penetration testing for web, APIs, cloud and networks
 
-**Description** Certified penetration testers simulate attacks on websites, web applications, APIs, cloud environments and networks. Get verified findings and practical fixes.
+**Description** Penetration testing for websites, web applications, APIs, cloud environments, and networks. Our engineers verify high-impact flaws, help fix them, and retest.
 
 **Penetration testing.**
 
-Our certified testers find security flaws in websites, web applications, APIs, cloud environments and networks.
+Our certified testers find high-impact vulnerabilities in websites, web applications, APIs, cloud environments, and networks.
 
-How we test
+Our approach How we test
 
 ### ( What is a pentest? )
 
-With your permission, our engineers simulate real attacks. We show you what an attacker could access, what’s at risk and how to fix it.
+A pentest is a simulated attack. We show which flaws put your data or money at risk and help you fix them.
+
+Websites / Web applications / APIs / Cloud environments / Networks / Authentication / Access controls / Business logic
 
 ### What we test.
 
-Explore test scope
+Explore testing areas
 
-**Websites and web apps**
+**Web & APIs**
 
-User / Web app / Approval
+Can a customer change an approved payment or read another company’s invoices?
 
-Can a user bypass an approval or keep access after a role change?
-
-**APIs**
-
-Request / API / Records
-
-Can one customer read or change another customer’s records?
+Web apps / APIs
 
 **Cloud environments**
 
-Service / Cloud role / Files
+Can a development account reach private customer data in production?
 
-Can a service account reach private data outside its assigned role?
+Cloud testing
 
 **Networks**
 
-Guest / Firewall / Internal
+Could a single compromised device give someone access to your payment systems?
 
-Can someone on a guest network reach internal infrastructure?
-
-### Why YellowForce?
-
-Some traditional pentests stop at a scan and a compliance checklist. Our certified testers combine hands-on testing with Artex and CyberStrike, the offensive testing frameworks we built in-house.
-
-Compare a scan and a pentest
-
-| Scan-led pentest | YellowForce |
-| --- | --- |
-| A generic scanner flags potential issues. Someone still has to work out which ones matter. | We verify which flaws an attacker can exploit and show what data or actions are at risk. |
-| A compliance checklist might confirm that a user has signed in. | We test business logic and check how flaws combine. Could two ordinary permissions let a buyer approve their own purchase? |
-| A long PDF of scanner alerts can bury the highest risks. | We explain the impact of each confirmed issue, how to reproduce it and what to change first. |
+Network testing
 
 ### How we test.
 
 See our approach
 
-**Agree on scope.**
+**Attack.**
 
-You identify the systems, roles and business rules that matter. Together we set the boundaries and confirm authorization.
+Our four engineers combine Artex, CyberStrike, and frontier AI models with hands-on exploitation to find real attack paths into your systems.
 
-**Simulate attacks.**
+**Explain.**
 
-Our certified testers use Artex and CyberStrike alongside manual testing to check where those rules can break.
+We explain each verified vulnerability in plain language. You see what an attacker could reach, the business impact, and the exact steps to reproduce it.
 
-**Verify impact.**
+**Fix together.**
 
-We confirm what an attacker could actually do and whether separate weaknesses combine into a more serious problem.
+We work directly with your engineers to find the root cause and check that the proposed patch addresses it.
 
-**Explain the fix.**
+**Retest.**
 
-We prioritize findings by impact and show your engineers how to reproduce each issue and address its cause.
+Once you ship the fix, we repeat the original attack to confirm the path is closed.
 
-### The team behind the test.
+( Offensive testing )
 
-YellowForce is based in San Francisco, CA. Our penetration testers hold these certifications.
+### Mapping attack paths.
 
-About YellowForce
+Our engineers use frontier models from OpenAI, Anthropic, and DeepMind alongside our own Artex and CyberStrike frameworks. We test how small flaws combine to expose customer records or bypass financial controls.
 
-OSCP / OSCP+ / eJPT / CRTA / PT1 / CNSP
+Artex + CyberStrike
 
-**Compliance in progress**
+### Why YellowForce?
 
-We’re working with Thoropass toward SOC 2 and ISO/IEC 27001 certification.
+About our team
 
-**Insurance**
+**Four engineers**
 
-We carry $1M in cyber and tech E&O insurance through Chubb.
+All four are certified penetration testers. Together, we hold OSCP, OSCP+, eJPT, CRTA, PT1, and CNSP certifications.
+
+San Francisco, CA
+
+**Our own tools.**
+
+We built Artex and CyberStrike to trace attack paths across systems. Our engineers verify each finding by hand.
+
+**Beyond the checklist.**
+
+A scan might confirm that a buyer signed in. We check whether a chain of small flaws lets them approve their own purchase.
+
+**Fast turnaround.**
+
+We get critical findings to your engineers quickly, with the evidence they need to reproduce the issue and start a fix.
+
+**High-stakes work.**
+
+We test for financial institutions and other high-stakes teams worldwide, focusing on who can access sensitive data or authorize a transaction.
 
 ( FAQ )
 
@@ -146,23 +148,23 @@ We carry $1M in cyber and tech E&O insurance through Chubb.
 
 **What is a pentest?**
 
-A pentest is short for a penetration test. You give a tester permission to simulate an attack on specific systems and find out which weaknesses someone could exploit.
+A penetration test, or pentest, simulates an attack. Our engineers find weaknesses, prove what an attacker could do, and help you fix them.
 
-**How do we choose what to test?**
+**What makes a finding high impact?**
 
-Start with an outcome you need to prevent, such as a customer seeing another company’s invoices. We can then identify which applications, APIs and infrastructure belong in scope.
+We look at the harm a weakness could cause. Reading another customer’s files, changing a payment, or taking control of a critical service can all carry serious consequences.
 
 **Who performs the test?**
 
-Certified penetration testers carry out the work. They use Artex and CyberStrike, two offensive testing frameworks built by YellowForce engineers, and investigate how your system behaves in practice.
+Our four engineers are certified penetration testers. They use Artex and CyberStrike, the offensive testing frameworks we built in-house, and verify findings by hand.
 
-**What does the report include?**
+**What happens after the report?**
 
-Each finding explains the affected system, the conditions needed for the issue to occur, the potential impact, reproduction steps and practical guidance for fixing it.
+We work with your engineers on the patch. After it ships, we repeat the attack and check whether the fix holds.
 
 **What should I send to get started?**
 
-A short description of the system, the roles that use it and your main concern is enough. Please leave out passwords, access keys and private customer data.
+Tell us about the system, who uses it, and your biggest concern. Please leave out passwords, access keys, and private customer data.
 
 ### Pentesting guides.
 
@@ -178,45 +180,57 @@ All insights
 
 **Title** Our penetration testing approach | YellowForce
 
-**Description** How our certified penetration testers use Artex and CyberStrike to verify exploitable flaws, explain business impact and give engineers practical fixes.
+**Description** How four certified penetration testers find high-impact vulnerabilities, explain the business risk, work with your engineers on fixes, and retest.
 
 ( Our approach )
 
 **How we run a penetration test.**
 
-A good test answers a specific question. If a customer signs in with an ordinary account, for example, can they see another customer’s private records?
+We follow an attack from the first weakness to its business impact. Then we help your team fix the cause and retest the same path.
 
-**Agree on scope.**
+**Attack.**
 
-You identify the systems, roles and business rules that matter. Together we set the boundaries and confirm authorization.
+Our four engineers combine Artex, CyberStrike, and frontier AI models with hands-on exploitation to find real attack paths into your systems.
 
-**Simulate attacks.**
+**Explain.**
 
-Our certified testers use Artex and CyberStrike alongside manual testing to check where those rules can break.
+We explain each verified vulnerability in plain language. You see what an attacker could reach, the business impact, and the exact steps to reproduce it.
 
-**Verify impact.**
+**Fix together.**
 
-We confirm what an attacker could actually do and whether separate weaknesses combine into a more serious problem.
+We work directly with your engineers to find the root cause and check that the proposed patch addresses it.
 
-**Explain the fix.**
+**Retest.**
 
-We prioritize findings by impact and show your engineers how to reproduce each issue and address its cause.
+Once you ship the fix, we repeat the original attack to confirm the path is closed.
 
 ( Our testing frameworks )
 
 ### Artex and CyberStrike.
 
-YellowForce engineers built both offensive testing frameworks in-house. Our certified testers use them to explore the systems you authorize us to test.
+We built both offensive testing frameworks in-house. Our four engineers pair them with frontier models from OpenAI, Anthropic, and DeepMind to analyze how weaknesses connect.
 
-Our testers bring the business context. They compare what each person should be allowed to do with what the system actually permits, then check whether separate flaws become more serious together.
+Our certified testers verify the result themselves. For a payment workflow, that means checking whether someone can change the amount or recipient after approval.
 
 Meet the team behind the tools
+
+### Beyond a scan.
+
+A scanner may flag a missing check. We show whether it lets a customer read another company’s records or move money they don’t control.
+
+Compare a scan and a pentest
+
+| Scan-led pentest | YellowForce |
+| --- | --- |
+| A generic scanner flags potential issues, leaving your team to figure out which ones actually matter. | We prove which flaws an attacker can exploit and show you the exact data or actions at risk. |
+| A checklist may stop at confirming that the user signed in. | We test your business logic to see how flaws chain together. Could two ordinary permissions let a buyer approve their own purchase? |
+| A long list of unverified alerts can bury the most serious risk. | We rank verified findings by impact, work on the fixes with your team, and retest. |
 
 ( Reporting )
 
 ### What you receive.
 
-Your report puts the most consequential findings first. Each one tells your team what happened, how to reproduce it and how to fix it.
+We lead with the findings that put customer data, revenue, or critical systems at risk. Each includes evidence, steps to reproduce the issue, and a practical fix.
 
 How to read a finding
 
@@ -240,15 +254,15 @@ In a test workspace, approve a sample order, then edit its amount as the buyer. 
 
 Tie approval to the exact version the manager reviewed. Require a fresh approval when the amount changes.
 
-### Where to start.
+### After the patch.
 
 Explore what we test
 
-Choose a workflow that matters to your business. Then identify the website, application, API, cloud resources or network it depends on.
+For the order above, we check that a changed total requires fresh approval and that an unchanged order still goes through. Both outcomes matter to your business.
 
 ## `/coverage/`
 
-**Title** Penetration testing scope | Web, API, cloud and network | YellowForce
+**Title** What we test | Web, API, cloud and network penetration testing | YellowForce
 
 **Description** Explore what YellowForce tests across websites, web applications, APIs, cloud environments and networks, from sign-in to infrastructure access.
 
@@ -256,39 +270,33 @@ Choose a workflow that matters to your business. Then identify the website, appl
 
 **What we test.**
 
-Choose the systems you want to test. We look at who can get in, what they can do and where access should stop.
+An attack can start in a web app and end in cloud storage. We trace the connections that put your customers, payments, and infrastructure at risk.
 
-**Websites and web apps**
+**Web & APIs**
 
-User / Web app / Approval
+Can a customer change an approved payment or read another company’s invoices?
 
-Can a user bypass an approval or keep access after a role change?
-
-**APIs**
-
-Request / API / Records
-
-Can one customer read or change another customer’s records?
+Web apps / APIs
 
 **Cloud environments**
 
-Service / Cloud role / Files
+Can a development account reach private customer data in production?
 
-Can a service account reach private data outside its assigned role?
+Cloud testing
 
 **Networks**
 
-Guest / Firewall / Internal
+Could a single compromised device give someone access to your payment systems?
 
-Can someone on a guest network reach internal infrastructure?
+Network testing
 
 ### Where systems meet.
 
-A single user action can involve several systems. An invoice download might start in a web app, pass through an API and end in cloud storage.
+Our four certified engineers use Artex and CyberStrike alongside frontier models from OpenAI, Anthropic, and DeepMind. We verify by hand whether a chain of small gaps gives one customer access to another’s invoices.
 
-How to scope a pentest
+How we test and retest
 
-( Example scope )
+( Example attack path )
 
 **Who can download an invoice?**
 
@@ -312,13 +320,13 @@ Which systems can reach the document service?
 
 **Title** Website and web application penetration testing | YellowForce
 
-**Description** YellowForce website and web application penetration testing. Explore how testers assess authentication, access controls and business logic.
+**Description** Penetration testing for websites and web applications. We test sign-in, access controls, and business logic for flaws that put customer accounts and payments at risk.
 
 ( Penetration testing )
 
 **Websites and web apps.**
 
-Can a customer do something only a manager should be able to do? We test how your site handles sign-in, permissions and the rules behind important actions.
+Can an ordinary user authorize a payment that needs a manager’s approval? We test sign-in, account recovery, access controls, and the business rules behind high-value actions.
 
 ### What we check.
 
@@ -336,15 +344,13 @@ Do approvals, account invitations and changes to an order follow the rules your 
 
 ( Example scenario )
 
-### An invitation to a workspace.
+### A revoked invitation.
 
-Imagine a project owner revokes an invitation before the recipient accepts it. The invite should no longer grant access. A tester needs to understand that decision to recognize when the application ignores it.
+Imagine an invitation still works after a project owner cancels it. A former contractor could open the workspace and read confidential client files.
 
-### Planning your test.
+### Fixing the cause.
 
-List the sites and applications you want to test, the roles that use them and one or two tasks each role should be allowed to perform. Include any third-party services that must stay outside the test.
-
-Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.
+We show which files the invitation exposes and whether the same flaw affects other workspaces. We help your team fix how invitations are revoked, then check both canceled and valid invitations again.
 
 Our testing approach
 
@@ -354,13 +360,13 @@ API testing
 
 **Title** API penetration testing | YellowForce
 
-**Description** YellowForce API penetration testing. Does the API recognize which person or service is making a request?
+**Description** API penetration testing for unauthorized access to customer data, billing changes, and broken permissions across accounts.
 
 ( Penetration testing )
 
 **APIs.**
 
-An API lets systems exchange information and request actions. We test whether it applies the right permissions to each request, even when there’s no screen in front of it.
+An API connects your apps to the records and actions behind them. We test whether someone can see another customer’s data or change a transaction they don’t own.
 
 ### What we check.
 
@@ -378,15 +384,13 @@ Do the same approval and ownership rules apply across the website, mobile client
 
 ( Example scenario )
 
-### A shared invoice service.
+### Two companies, one user.
 
-Consider a customer who belongs to two workspaces. They manage billing in one and have read-only access in the other. The API should honor the role in the current workspace for every billing action.
+Suppose someone manages billing for one company and has read-only access to another. If the API mixes up those roles, they could redirect a refund from the second company.
 
-### Planning your test.
+### Fixing the cause.
 
-Identify the APIs, environments and clients in scope. Describe the types of callers, which records each owns and the actions reserved for administrators.
-
-Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.
+We identify the accounts and actions at risk. After your team corrects the permission check, we verify that the user can still manage refunds for their own company and only view them in the other.
 
 Our testing approach
 
@@ -396,13 +400,13 @@ Cloud testing
 
 **Title** Cloud penetration testing | YellowForce
 
-**Description** YellowForce cloud penetration testing. Does a person or service have more access than its job requires?
+**Description** Cloud penetration testing for risky combinations of permissions, exposed infrastructure, and unauthorized access to sensitive production data.
 
 ( Penetration testing )
 
 **Cloud environments.**
 
-Which people and services have access to your cloud resources? We test the permissions and infrastructure settings that determine what each identity can reach.
+We trace how cloud roles, service accounts, and infrastructure settings combine. Could access to a development tool put production data within reach?
 
 ### What we check.
 
@@ -422,13 +426,11 @@ Can a development service reach production resources or a different account when
 
 ### A reporting service.
 
-Suppose a reporting service needs a summary of completed orders. Its job doesn’t require access to the private documents behind each order. The test checks whether the assigned role respects that distinction.
+Suppose a reporting service needs only order totals. Overlapping permissions might also give it access to private customer documents stored with those orders.
 
-### Planning your test.
+### Fixing the cause.
 
-Name the cloud accounts or projects you control, the environments you want to include and the resources you most need to protect. Flag any shared services or provider restrictions.
-
-Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.
+We identify which permissions work together to expose private files. We help narrow the service’s access, then check that it can still produce reports while the underlying documents stay private.
 
 Our testing approach
 
@@ -438,13 +440,13 @@ Network testing
 
 **Title** Network penetration testing | YellowForce
 
-**Description** YellowForce network penetration testing. Which services should be reachable from outside your organization?
+**Description** Network penetration testing for exposed infrastructure and paths from compromised devices to critical internal services.
 
 ( Penetration testing )
 
 **Networks.**
 
-What can someone reach from the internet or from inside your network? We test whether access to services and infrastructure matches the boundaries you intended.
+We test which services are exposed to the internet and how far an attacker could move from one compromised device toward critical infrastructure.
 
 ### What we check.
 
@@ -464,13 +466,11 @@ Which identities can use internal services or manage equipment? Could a permissi
 
 ### A guest connection.
 
-A visitor might need internet access and a shared printer. That doesn’t mean their device should be able to reach the system your team uses to manage the printer. The test distinguishes those two kinds of access.
+A visitor needs internet access and a shared printer. If the guest network also reaches the printer’s management service, a device meant for visitors could put internal systems at risk.
 
-### Planning your test.
+### Fixing the cause.
 
-Identify the network ranges and services you control, the starting point for the test and the areas that should stay separate. Call out shared infrastructure and sensitive equipment that must be excluded.
-
-Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.
+We distinguish a reachable service from one an attacker can actually control. We help your engineers isolate management access, then check that visitors can still print without reaching administrative functions.
 
 Our testing approach
 
@@ -490,9 +490,9 @@ YellowForce Inc. is a penetration testing company based in San Francisco, CA.
 
 ### Our team.
 
-Our engineers and certified penetration testers focus on websites, web applications, APIs, cloud environments and networks.
+We’re four engineers, all certified penetration testers. We work with financial institutions and other high-stakes teams worldwide to find flaws that could expose customer data or put funds at risk.
 
-Across the team, our testers hold these certifications.
+Together, we hold six certifications.
 
 OSCP / OSCP+ / eJPT / CRTA / PT1 / CNSP
 
@@ -500,21 +500,11 @@ OSCP / OSCP+ / eJPT / CRTA / PT1 / CNSP
 
 ### Built by our engineers.
 
-We develop our own offensive testing frameworks. Artex and CyberStrike support the hands-on work of our testers.
+We built Artex and CyberStrike to follow attack paths across web applications, APIs, cloud environments, and networks. Frontier models from OpenAI, Anthropic, and DeepMind help us analyze what we find.
 
-Our testers learn what your business rules mean in practice. That’s how they can tell the difference between a legitimate action and a serious flaw, even when both look like ordinary requests.
+Our engineers verify the impact by hand. Can a buyer change a payment after approval? Could a former employee still see payroll? We work with your team on the fix and test it again.
 
 How we test
-
-### Compliance and insurance.
-
-**Compliance in progress**
-
-We’re working with Thoropass toward SOC 2 and ISO/IEC 27001 certification.
-
-**Insurance**
-
-We carry $1M in cyber and tech E&O insurance through Chubb.
 
 ## `/insights/`
 
@@ -560,12 +550,11 @@ It also gives you a way to decide what belongs in the test. The billing area mat
 
 ### Follow the work across systems.
 
-The web application lists invoices, an API retrieves them and a cloud service stores the files. If you limit the scope to the visible pages, you may leave some of the important permissions unexamined.
+The web application lists invoices, an API retrieves them and a cloud service stores the files. Looking only at visible pages can miss a gap in how the API checks ownership.
 
 - List the systems involved in the task and who owns them.
 - Describe the roles involved and what each one should be able to do.
 - Identify the environment intended for testing and any sensitive operations to avoid.
-- Mark third-party systems separately. Include them only when you have permission.
 
 ### Write a short brief.
 
@@ -573,9 +562,9 @@ Here’s an example of a first email for the billing scenario.
 
 > We’re adding invoices to our customer portal. We want to check that customers only see their own documents. Our team controls the portal and its API. A separate provider handles payments, and that service is outside the test.
 
-That’s enough to start a conversation. Keep passwords, tokens and actual invoices out of the email. Agree on authorization and boundaries before testing begins.
+That’s enough to start a conversation. Keep passwords, tokens and actual invoices out of the email.
 
-Explore what YellowForce tests or discuss your scope.
+Explore what YellowForce tests or talk to our engineers.
 
 ## `/insights/scans-and-pentests/`
 
@@ -635,9 +624,9 @@ A scan or a pentest?
 
 Start with the business consequence. If the report says “broken access control,” ask who can do what, to whose data, and under which conditions. The answer gives a team more to act on than a severity label alone.
 
-### Read the scope first.
+### Identify the affected users.
 
-Check which systems and roles the testers examined. If the test covered a customer portal and excluded the billing provider, its conclusions apply to the portal. A missing finding says little about an excluded system.
+Check whether the finding affects one role, every customer account, or an entire service. That distinction helps you decide who should work on the fix.
 
 ### Look for the evidence.
 
@@ -651,7 +640,7 @@ Look at what the affected person could reach, how many workflows rely on the sam
 
 ### Define what “fixed” means.
 
-In the viewer example, hiding an edit button only changes the screen. The team needs to confirm that the underlying service rejects edits from a viewer while continuing to accept edits from an editor. Those two expectations make a clear acceptance test.
+In the viewer example, hiding an edit button only changes the screen. The team needs to confirm that the underlying service rejects edits from a viewer while continuing to accept edits from an editor. Retest both roles after the patch ships.
 
 See an illustrative finding with remediation guidance.
 
@@ -665,7 +654,7 @@ See an illustrative finding with remediation guidance.
 
 **Plan a penetration test.**
 
-Email us a short description of what you want to test. If you’re unsure where to start, tell us what you’re concerned about.
+Tell us which system you’re concerned about and what could go wrong. A risk like unauthorized access to customer invoices is a good starting point.
 
 info@yellow-force.com
 
@@ -675,7 +664,7 @@ Copy email address
 
 Please leave passwords, access keys and private customer data out of your email.
 
-Read the scoping guide
+See an example brief
 
 **The system**
 

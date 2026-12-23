@@ -1,6 +1,6 @@
 ---
 title: Cloud penetration testing
-description: YellowForce cloud penetration testing. Does a person or service have more access than its job requires?
+description: Cloud penetration testing for risky combinations of permissions, exposed infrastructure, and unauthorized access to sensitive production data.
 bodyclass: page-coverage page-domain
 css: /assets/css/pages/coverage.css
 ---
@@ -9,7 +9,7 @@ css: /assets/css/pages/coverage.css
     <div class="summary">
       <a class="t-label" href="/coverage/">( Penetration testing )</a>
       <h1 id="domain-title" data-reveal="lines">Cloud environments.</h1>
-      <p data-reveal="fade" data-delay=".3">Which people and services have access to your cloud resources? We test the permissions and infrastructure settings that determine what each identity can reach.</p>
+      <p data-reveal="fade" data-delay=".3">We trace how cloud roles, service accounts, and infrastructure settings combine. Could access to a development tool put production data within reach?</p>
     </div>
     <div class="domain__map" data-reveal="fade" data-delay=".4"><!-- include:diagrams/cloud --></div>
   </div>
@@ -30,15 +30,14 @@ css: /assets/css/pages/coverage.css
       <p class="t-label">( Example scenario )</p>
       <h2 id="example">A reporting service.</h2>
     </div>
-    <p class="t-lead">Suppose a reporting service needs a summary of completed orders. Its job doesn’t require access to the private documents behind each order. The test checks whether the assigned role respects that distinction.</p>
+    <p class="t-lead">Suppose a reporting service needs only order totals. Overlapping permissions might also give it access to private customer documents stored with those orders.</p>
   </div>
 </section>
 <section class="block gutter" aria-labelledby="prepare">
   <div class="frame split">
-    <h2 id="prepare" data-reveal="lines">Planning your test.</h2>
+    <h2 id="prepare" data-reveal="lines">Fixing the cause.</h2>
     <div class="summary">
-      <p>Name the cloud accounts or projects you control, the environments you want to include and the resources you most need to protect. Flag any shared services or provider restrictions.</p>
-      <p>Our certified penetration testers use Artex and CyberStrike to support their manual tests. You get verified findings with reproduction steps and practical fixes.</p>
+      <p>We identify which permissions work together to expose private files. We help narrow the service’s access, then check that it can still produce reports while the underlying documents stay private.</p>
       <div class="related"><a class="text-link" href="/services/">Our testing approach</a><a class="text-link" href="/coverage/network/">Network testing</a></div>
     </div>
   </div>
