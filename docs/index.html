@@ -183,11 +183,14 @@
     <div class="hero__row frame">
       <div class="hero__copy">
         <h1 class="hero__title t-h0" id="hero-title" data-intro data-reveal="lines" style="--in-d: 0.075s">Penetration<br>testing.</h1>
-        <p class="hero__intro" data-intro data-reveal="fade" data-delay=".35" style="--in-d: 0.175s">Our certified testers uncover security flaws across your websites, web apps, APIs, cloud environments, and networks.</p>
+        <p class="hero__intro" data-intro data-reveal="fade" data-delay=".35" style="--in-d: 0.175s">Our certified testers uncover security flaws across your websites, web applications, APIs, cloud environments, and networks.</p>
       </div>
       <a class="hero-link" href="/services/" data-intro data-reveal="status" style="--in-d: 0.27s">
         <span class="hero-link__image media" aria-hidden="true"><img src="/assets/img/photo/insight-2-800.webp" alt="" decoding="async"></span>
-        <span class="hero-link__text">How we test</span>
+        <span class="hero-link__copy">
+          <span class="hero-link__label"><span class="dot dot--live" aria-hidden="true"></span>Our approach</span>
+          <span class="hero-link__text">How we test</span>
+        </span>
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M7 6h11v11"/></svg>
 
       </a>
@@ -195,10 +198,36 @@
   </div>
 </section>
 
-<section class="block gutter" aria-labelledby="definition">
-  <div class="frame split intro">
+<section class="manifesto gutter" aria-labelledby="definition">
+  <div class="manifesto__wrap">
     <h2 class="t-label" id="definition">(    What is a pentest?    )</h2>
-    <p class="t-statement" data-reveal="fade">With your permission, our engineers simulate real-world attacks on your systems. We show you what an attacker could reach, what's at risk, and how to fix it.</p>
+    <p class="manifesto__text t-statement" data-reveal="statement">With your permission, our engineers simulate an attack. We show what an attacker could reach, what’s at risk, and how to fix it.</p>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__set">
+  <span class="ticker__item">Websites</span>
+  <span class="ticker__item">Web applications</span>
+  <span class="ticker__item">APIs</span>
+  <span class="ticker__item">Cloud environments</span>
+  <span class="ticker__item">Networks</span>
+  <span class="ticker__item">Authentication</span>
+  <span class="ticker__item">Access controls</span>
+  <span class="ticker__item">Business logic</span>
+</div>
+
+        <div class="ticker__set">
+  <span class="ticker__item">Websites</span>
+  <span class="ticker__item">Web applications</span>
+  <span class="ticker__item">APIs</span>
+  <span class="ticker__item">Cloud environments</span>
+  <span class="ticker__item">Networks</span>
+  <span class="ticker__item">Authentication</span>
+  <span class="ticker__item">Access controls</span>
+  <span class="ticker__item">Business logic</span>
+</div>
+
+      </div>
+    </div>
   </div>
 </section>
 
@@ -211,34 +240,54 @@
     <ul class="scope-grid" data-reveal="stagger">
   <li>
     <a class="scope-card on-dark" href="/coverage/applications/">
+      <span class="scope-card__media media" aria-hidden="true">
+        <img decoding="async" loading="lazy" src="/assets/img/gen/domain-applications-1600.webp" srcset="/assets/img/gen/domain-applications-800.webp 800w, /assets/img/gen/domain-applications-1200.webp 1200w, /assets/img/gen/domain-applications-1600.webp 1600w, /assets/img/gen/domain-applications.webp 2400w" sizes="(max-width: 767px) 100vw, 50vw" alt="">
+      </span>
       <span class="scope-card__top"><span>Websites and web apps</span><span class="chip-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M7 6h11v11"/></svg>
 </span></span>
-      <svg class="map" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A user requests approval through a web application." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="map map--applications" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A user requests approval through a web application." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <g class="map__links">
-    <path d="M104 68h68m76 0h68"/>
-    <path class="map__trace" d="M104 68h68m76 0h68"/>
+    <path id="applications-entry" pathLength="100" d="M101 68H175"/>
+    <path id="applications-exit" pathLength="100" d="M245 68H319"/>
+    <g class="packet packet--entry">
+      <use class="packet__halo" href="#applications-entry"/>
+      <use class="packet__tail" href="#applications-entry"/>
+      <use class="packet__head" href="#applications-entry"/>
+    </g>
+    <g class="packet packet--exit">
+      <use class="packet__halo" href="#applications-exit"/>
+      <use class="packet__tail" href="#applications-exit"/>
+      <use class="packet__head" href="#applications-exit"/>
+    </g>
   </g>
   <g class="map__focus">
     <circle cx="210" cy="68" r="52" stroke-dasharray="1 6" stroke-width="1.25" opacity=".45"/>
+    <g transform="translate(210 68)">
+      <circle class="echo" r="43" stroke-width="1.25"/>
+      <g class="orbit">
+        <circle r="48" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+        <circle cx="48" r="2.25" fill="#fff7e4" stroke-width="1"/>
+      </g>
+    </g>
     <circle cx="210" cy="68" r="44" stroke-opacity=".3" stroke-width="1"/>
     <path d="M210 20v8m0 80v8M162 68h8m80 0h8"/>
   </g>
   <g transform="translate(66 68)">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__source" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <circle cy="-9" r="8"/>
     <path d="M-17 17v-2a17 12 0 0 1 34 0v2Z"/>
   </g>
   <g transform="translate(210 68)" class="map__focus">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__gate" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <rect x="-21" y="-16" width="42" height="32" rx="4"/>
     <path d="M-21-6h42M-15-11h.2M-10-11h.2M-5-11h.2M-13 1h16m-16 7h8"/>
     <path d="M9 5l12 4-5 2-2 5Z" fill="currentColor" stroke-width="1"/>
   </g>
   <g transform="translate(354 68)">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__end" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <rect x="-15" y="-17" width="30" height="36" rx="4"/>
     <rect x="-7" y="-21" width="14" height="8" rx="3" class="map__frame"/>
-    <path d="m-8 3 6 6L9-3"/>
+    <path class="approval" d="m-8 3 6 6L9-3"/>
   </g>
   <g stroke="none" fill="currentColor" text-anchor="middle" font-size="17" font-weight="500">
     <text x="66" y="140">User</text>
@@ -252,31 +301,63 @@
   </li>
   <li>
     <a class="scope-card on-dark" href="/coverage/apis/">
+      <span class="scope-card__media media" aria-hidden="true">
+        <img decoding="async" loading="lazy" src="/assets/img/gen/domain-data-1600.webp" srcset="/assets/img/gen/domain-data-800.webp 800w, /assets/img/gen/domain-data-1200.webp 1200w, /assets/img/gen/domain-data-1600.webp 1600w, /assets/img/gen/domain-data.webp 2400w" sizes="(max-width: 767px) 100vw, 50vw" alt="">
+      </span>
       <span class="scope-card__top"><span>APIs</span><span class="chip-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M7 6h11v11"/></svg>
 </span></span>
-      <svg class="map" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An API decides which records to return for a request." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="map map--apis" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An API decides which records to return for a request." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <g class="map__links">
-    <path d="M104 60h68m-68 16h68m76-16h68m-68 16h68"/>
-    <path class="map__trace" d="M104 60h68m-68 16h68m76-16h68m-68 16h68"/>
+    <path id="apis-entry" pathLength="100" d="M101 60H175"/>
+    <path id="apis-exit" pathLength="100" d="M245 60H319"/>
+    <path id="apis-reply" pathLength="100" d="M319 76H245"/>
+    <path id="apis-return" pathLength="100" d="M175 76H101"/>
+    <g class="packet packet--entry">
+      <use class="packet__halo" href="#apis-entry"/>
+      <use class="packet__tail" href="#apis-entry"/>
+      <use class="packet__head" href="#apis-entry"/>
+    </g>
+    <g class="packet packet--exit">
+      <use class="packet__halo" href="#apis-exit"/>
+      <use class="packet__tail" href="#apis-exit"/>
+      <use class="packet__head" href="#apis-exit"/>
+    </g>
+    <g class="packet packet--reply">
+      <use class="packet__halo" href="#apis-reply"/>
+      <use class="packet__tail" href="#apis-reply"/>
+      <use class="packet__head" href="#apis-reply"/>
+    </g>
+    <g class="packet packet--return">
+      <use class="packet__halo" href="#apis-return"/>
+      <use class="packet__tail" href="#apis-return"/>
+      <use class="packet__head" href="#apis-return"/>
+    </g>
   </g>
   <g class="map__focus">
     <circle cx="210" cy="68" r="52" stroke-dasharray="1 6" stroke-width="1.25" opacity=".45"/>
+    <g transform="translate(210 68)">
+      <circle class="echo" r="43" stroke-width="1.25"/>
+      <g class="orbit">
+        <circle r="48" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+        <circle cx="48" r="2.25" fill="#fff7e4" stroke-width="1"/>
+      </g>
+    </g>
     <circle cx="210" cy="68" r="44" stroke-opacity=".3" stroke-width="1"/>
     <path d="M210 20v8m0 80v8M162 68h8m80 0h8"/>
   </g>
   <g transform="translate(66 68)">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__source" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <path d="m-11-11-11 11 11 11M11-11 22 0 11 11M5-17-5 17"/>
   </g>
   <g transform="translate(210 68)" class="map__focus">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__gate" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <rect x="-21" y="-9" width="12" height="18" rx="3"/>
     <rect x="10" y="-19" width="12" height="13" rx="3"/>
     <rect x="10" y="6" width="12" height="13" rx="3"/>
     <path d="M-9 0h9v-9q0-4 4-4h6M0 0v9q0 4 4 4h6"/>
   </g>
   <g transform="translate(354 68)">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__end" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <ellipse cy="-13" rx="17" ry="6"/>
     <path d="M-17-13v26a17 6 0 0 0 34 0v-26M-17 0a17 6 0 0 0 34 0"/>
   </g>
@@ -292,32 +373,52 @@
   </li>
   <li>
     <a class="scope-card on-dark" href="/coverage/cloud/">
+      <span class="scope-card__media media" aria-hidden="true">
+        <img decoding="async" loading="lazy" src="/assets/img/gen/domain-cloud-1600.webp" srcset="/assets/img/gen/domain-cloud-800.webp 800w, /assets/img/gen/domain-cloud-1200.webp 1200w, /assets/img/gen/domain-cloud-1600.webp 1600w, /assets/img/gen/domain-cloud.webp 2400w" sizes="(max-width: 767px) 100vw, 50vw" alt="">
+      </span>
       <span class="scope-card__top"><span>Cloud environments</span><span class="chip-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M7 6h11v11"/></svg>
 </span></span>
-      <svg class="map" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cloud role limits which files a service can access." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="map map--cloud" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cloud role limits which files a service can access." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <g class="map__links">
-    <path d="M104 68h68m76 0h68"/>
-    <path class="map__trace" d="M104 68h68m76 0h68"/>
+    <path id="cloud-entry" pathLength="100" d="M101 68H175"/>
+    <path id="cloud-exit" pathLength="100" d="M245 68H319"/>
+    <g class="packet packet--entry">
+      <use class="packet__halo" href="#cloud-entry"/>
+      <use class="packet__tail" href="#cloud-entry"/>
+      <use class="packet__head" href="#cloud-entry"/>
+    </g>
+    <g class="packet packet--exit">
+      <use class="packet__halo" href="#cloud-exit"/>
+      <use class="packet__tail" href="#cloud-exit"/>
+      <use class="packet__head" href="#cloud-exit"/>
+    </g>
   </g>
   <g class="map__focus">
     <circle cx="210" cy="68" r="52" stroke-dasharray="1 6" stroke-width="1.25" opacity=".45"/>
+    <g transform="translate(210 68)">
+      <circle class="echo" r="43" stroke-width="1.25"/>
+      <g class="orbit">
+        <circle r="48" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+        <circle cx="48" r="2.25" fill="#fff7e4" stroke-width="1"/>
+      </g>
+    </g>
     <circle cx="210" cy="68" r="44" stroke-opacity=".3" stroke-width="1"/>
     <path d="M210 20v8m0 80v8M162 68h8m80 0h8"/>
   </g>
   <g transform="translate(66 68)">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__source" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <rect x="-19" y="-18" width="38" height="15" rx="4"/>
     <rect x="-19" y="3" width="38" height="15" rx="4"/>
     <path d="M-12-10.5h2m-2 21h2M4-10.5h7m-7 21h7"/>
   </g>
   <g transform="translate(210 68)" class="map__focus">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__gate" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <path d="M-14 9a9 9 0 0 1-1-18 15 15 0 0 1 29-1 10 10 0 0 1 0 20"/>
     <rect x="-9" y="4" width="18" height="15" rx="3"/>
     <path d="M-5 4v-4a5 5 0 0 1 10 0v4M0 10v3"/>
   </g>
   <g transform="translate(354 68)">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__end" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <path d="M-19-9v-4q0-3 3-3h10l5 6h17q3 0 3 3v19q0 4-4 4h-30q-4 0-4-4Z"/>
     <path d="M-19-4h38"/>
   </g>
@@ -333,29 +434,55 @@
   </li>
   <li>
     <a class="scope-card on-dark" href="/coverage/network/">
+      <span class="scope-card__media media" aria-hidden="true">
+        <img decoding="async" loading="lazy" src="/assets/img/gen/domain-network-1600.webp" srcset="/assets/img/gen/domain-network-800.webp 800w, /assets/img/gen/domain-network-1200.webp 1200w, /assets/img/gen/domain-network-1600.webp 1600w, /assets/img/gen/domain-network.webp 2400w" sizes="(max-width: 767px) 100vw, 50vw" alt="">
+      </span>
       <span class="scope-card__top"><span>Networks</span><span class="chip-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6M7 6h11v11"/></svg>
 </span></span>
-      <svg class="map" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A firewall separates a guest connection from internal systems." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="map map--network" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A firewall separates a guest connection from internal systems." fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <g class="map__links">
-    <path d="M104 68h68m76 0h18q9 0 12-10t12-10h26M266 68q9 0 12 10t12 10h26"/>
-    <path class="map__trace" d="M104 68h68m76 0h18q9 0 12-10t12-10h26M266 68q9 0 12 10t12 10h26"/>
+    <path id="network-entry" pathLength="100" d="M101 68H175"/>
+    <path id="network-exit" pathLength="100" d="M245 68h21q9 0 12-10t12-10h29"/>
+    <path id="network-branch" pathLength="100" d="M245 68h21q9 0 12 10t12 10h29"/>
+    <g class="packet packet--entry">
+      <use class="packet__halo" href="#network-entry"/>
+      <use class="packet__tail" href="#network-entry"/>
+      <use class="packet__head" href="#network-entry"/>
+    </g>
+    <g class="packet packet--exit">
+      <use class="packet__halo" href="#network-exit"/>
+      <use class="packet__tail" href="#network-exit"/>
+      <use class="packet__head" href="#network-exit"/>
+    </g>
+    <g class="packet packet--branch">
+      <use class="packet__halo" href="#network-branch"/>
+      <use class="packet__tail" href="#network-branch"/>
+      <use class="packet__head" href="#network-branch"/>
+    </g>
   </g>
   <g class="map__focus">
     <circle cx="210" cy="68" r="52" stroke-dasharray="1 6" stroke-width="1.25" opacity=".45"/>
+    <g transform="translate(210 68)">
+      <circle class="echo" r="43" stroke-width="1.25"/>
+      <g class="orbit">
+        <circle r="48" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+        <circle cx="48" r="2.25" fill="#fff7e4" stroke-width="1"/>
+      </g>
+    </g>
     <circle cx="210" cy="68" r="44" stroke-opacity=".3" stroke-width="1"/>
     <path d="M210 20v8m0 80v8M162 68h8m80 0h8"/>
   </g>
   <g transform="translate(66 68)">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__source" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <rect x="-20" y="-16" width="40" height="29" rx="4"/>
     <path d="M-9 19H9m-9-6v6M-10-5a16 16 0 0 1 20 0M-5 1a8 8 0 0 1 10 0M0 6h.1"/>
   </g>
   <g transform="translate(210 68)" class="map__focus">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__gate" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <path d="M-20-15h40v30h-40zM-20-5h40M-20 5h40M-9-15v10M9-15v10M0-5V5M-9 5v10M9 5v10"/>
   </g>
   <g transform="translate(354 68)">
-    <rect class="map__frame" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
+    <rect class="map__frame map__end" x="-35" y="-35" width="70" height="70" rx="14" stroke-width="1.25"/>
     <rect x="-9" y="-20" width="18" height="13" rx="3"/>
     <rect x="-22" y="7" width="17" height="13" rx="3"/>
     <rect x="5" y="7" width="17" height="13" rx="3"/>
@@ -376,87 +503,91 @@
   </div>
 </section>
 
-<section class="block gutter" id="why" aria-labelledby="why-title">
-  <div class="frame split">
-    <div class="summary">
-      <h2 id="why-title" data-reveal="lines">Why YellowForce?</h2>
-      <p>Too many traditional pentests stop at an automated scan and a compliance checklist. Our certified testers pair hands-on testing with Artex and CyberStrike, the offensive frameworks we built in-house.</p>
-      <a class="text-link" href="/insights/scans-and-pentests/">Compare a scan and a pentest</a>
-    </div>
-    <div class="comparison">
-  <div class="comparison__heads" aria-hidden="true">
-    <span>Scan-led pentest</span>
-    <span>YellowForce</span>
-  </div>
-  <div class="comparison__pair">
-    <p><span class="sr-only">Scan-led pentest. </span>A generic scanner flags potential issues, leaving your team to figure out which ones actually matter.</p>
-    <p><span class="sr-only">YellowForce. </span>We prove which flaws an attacker can exploit and show you the exact data or actions at risk.</p>
-  </div>
-  <div class="comparison__pair">
-    <p><span class="sr-only">Scan-led pentest. </span>A compliance checklist might confirm that a user is signed in and stop there.</p>
-    <p><span class="sr-only">YellowForce. </span>We test your business logic to see how flaws chain together. Could two ordinary permissions let a buyer approve their own purchase?</p>
-  </div>
-  <div class="comparison__pair">
-    <p><span class="sr-only">Scan-led pentest. </span>A bloated PDF of raw scanner alerts easily buries your biggest risks.</p>
-    <p><span class="sr-only">YellowForce. </span>We spell out the impact of every confirmed issue, how to reproduce it, and what to fix first.</p>
-  </div>
-</div>
-
-  </div>
-</section>
-
 <section class="block gutter" aria-labelledby="workflow-title">
   <div class="frame stack">
     <div class="section-top">
       <h2 id="workflow-title" data-reveal="lines">How we test.</h2>
       <a class="text-link" href="/services/">See our approach</a>
     </div>
-    <ol class="workflow" data-reveal="stagger">
+    <ol class="workflow" data-bars data-reveal="stagger">
   <li id="scope">
-    <svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <svg class="step-art step-art--scope" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <rect x="-20" y="-20" width="40" height="40" rx="6" stroke-dasharray="8 5" opacity=".5"/>
     <path d="M-30-14v-11q0-5 5-5h11m28 0h11q5 0 5 5v11m0 28v11q0 5-5 5H14m-28 0h-11q-5 0-5-5V14"/>
+    <circle class="echo accent" r="19"/>
+    <path class="sweep" d="M-25 0H25"/>
     <circle class="accent" r="9"/><path class="accent" d="M-4 0H4M0-4V4"/>
   </g>
 </svg>
 
+    <span class="ledger__fill" aria-hidden="true"></span>
     <h3>Agree on scope.</h3>
     <p>You point us to the systems, roles, and business rules that matter most. Together, we set clear boundaries and confirm authorization.</p>
   </li>
   <li id="test">
-    <svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <svg class="step-art step-art--test" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <path d="M-30-22h8q6 0 9 6L-7-6q4 6 10 6h27M-30 22h8q6 0 9-6L-7 6q4-6 10-6" opacity=".65"/>
-    <path class="accent" d="M-32 0h30q7 0 11-7l5-9q3-6 9-6h7"/>
+    <path id="test-route" pathLength="100" stroke="#b48524" d="M-32 0h30q7 0 11-7l5-9q3-6 9-6h7"/>
+    <g class="packet packet--test">
+      <use class="packet__halo" href="#test-route"/>
+      <use class="packet__tail" href="#test-route"/>
+      <use class="packet__head" href="#test-route"/>
+    </g>
+    <circle class="echo accent" cx="30" cy="-22" r="9"/>
     <circle class="accent" cx="30" cy="-22" r="4"/><circle cx="30" r="4"/><circle cx="-30" r="4"/>
   </g>
 </svg>
 
+    <span class="ledger__fill" aria-hidden="true"></span>
     <h3>Simulate attacks.</h3>
     <p>Our certified testers combine manual testing with Artex and CyberStrike to see where your rules break.</p>
   </li>
   <li id="validate">
-    <svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <svg class="step-art step-art--validate" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <circle r="26" cx="-5" cy="-5"/>
     <path d="M14 14l17 17"/>
-    <path class="accent" d="m-17-5 9 9L8-13" stroke-width="3"/>
+    <path class="sweep" d="M-21-5H11"/>
+    <path class="accent draw" pathLength="100" d="m-17-5 9 9L8-13" stroke-width="3"/>
   </g>
 </svg>
 
+    <span class="ledger__fill" aria-hidden="true"></span>
     <h3>Verify impact.</h3>
     <p>We prove what an attacker could actually do and whether small weaknesses chain into a serious breach.</p>
   </li>
   <li id="reporting">
-    <svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <svg class="step-art step-art--report" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <path d="M-22-25q0-5 5-5H7l15 15v40q0 5-5 5h-34q-5 0-5-5ZM7-30v15h15"/>
-    <path d="M-12-10h10M-12 0h24M-12 10h24M-12 20H2" class="accent"/>
+    <g class="accent">
+      <path class="draw" pathLength="100" d="M-12-10h10"/>
+      <path class="draw" pathLength="100" d="M-12 0h24"/>
+      <path class="draw" pathLength="100" d="M-12 10h24"/>
+      <path class="draw" pathLength="100" d="M-12 20H2"/>
+    </g>
   </g>
 </svg>
 
@@ -468,24 +599,91 @@
   </div>
 </section>
 
-<section class="block gutter" aria-labelledby="team-title">
-  <div class="frame split">
-    <div class="summary">
-      <h2 id="team-title" data-reveal="lines">The team behind the test.</h2>
-      <p>YellowForce is based in San Francisco, CA. Our penetration testers hold these certifications.</p>
-      <a class="text-link" href="/about/">About YellowForce</a>
+<section class="block gutter" id="reel" aria-labelledby="reel-title">
+  <div class="frame stack">
+    <div class="reel-intro">
+      <p class="t-label" data-reveal="fade">(    Offensive testing    )</p>
+      <h2 id="reel-title" data-reveal="lines">Mapping attack paths.</h2>
+      <p data-reveal="fade">Our testing system combines Artex and CyberStrike with tools we build in-house. Our engineers follow each promising lead to see which controls hold and which paths lead to sensitive data.</p>
     </div>
-    <div class="stack stack--m">
-      <ul class="credentials" aria-label="Certifications held by our testers" data-reveal="stagger">
-  <li>OSCP</li>
-  <li>OSCP+</li>
-  <li>eJPT</li>
-  <li>CRTA</li>
-  <li>PT1</li>
-  <li>CNSP</li>
-</ul>
+    <div class="reel on-dark" data-streaks-scope data-reveal="frame">
+      <canvas class="reel__canvas" data-streaks="reel" aria-hidden="true"></canvas>
+      <div class="reel__island">
+        <span class="reel__dot" aria-hidden="true"></span>
+        <span class="reel__label">Artex + CyberStrike</span>
+        <span class="reel__sep" aria-hidden="true"></span>
+        <button class="reel__toggle" type="button" data-streaks-toggle aria-pressed="false" aria-label="Pause reel">
+          <svg class="is-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+          <svg class="is-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <div class="trust" data-reveal="stagger">
+<section class="block gutter" id="why" aria-labelledby="why-title">
+  <div class="frame stack">
+    <div class="section-top">
+      <h2 id="why-title" data-reveal="lines">Why YellowForce?</h2>
+      <a class="text-link" href="/about/">About our team</a>
+    </div>
+    <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-labelledby="why-title">
+      <div class="carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Five reasons. Use the arrow keys to navigate.">
+        <ul class="carousel__track" data-carousel-track data-reveal="stagger">
+          <li class="carousel__slide">
+            <article class="reason reason--feature on-dark">
+              <h3 class="reason__figure">4 <small>engineers</small></h3>
+              <p>Our certified penetration testers hold OSCP, OSCP+, eJPT, CRTA, PT1, and CNSP certifications.</p>
+              <div class="reason__crew">
+                <span class="reason__stack" aria-hidden="true"><span class="reason__chip reason__chip--img reason__chip--burst media"><img src="/assets/img/gen/about-2-320.webp" alt="" loading="lazy" decoding="async"></span><span class="reason__chip reason__chip--img reason__chip--swarm media"><img src="/assets/img/gen/threat-swarm-320.webp" alt="" loading="lazy" decoding="async"></span><span class="reason__chip reason__chip--img reason__chip--trail media"><img src="/assets/img/gen/status-320.webp" alt="" loading="lazy" decoding="async"></span><span class="reason__chip reason__chip--paper"><span class="logo__mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 12 205.2 114" aria-hidden="true" focusable="false"><path class="yf-back" fill="#071B3E" d="M87 39H202Q207 39 204 44L144 123Q142 126 137 126H26Z"/><path class="yf-front" fill="#FFBF00" d="M74 12H176Q181 12 178 17L116 96Q113 100 108 100H0Z"/></svg></span>
+</span></span>
+                <span>San Francisco, CA</span>
+              </div>
+            </article>
+          </li>
+          <li class="carousel__slide">
+            <article class="reason reason--photo on-dark">
+              <div class="reason__media media" aria-hidden="true">
+                <img src="/assets/img/photo/about-strip-3-800.webp" alt="">
+              </div>
+              <h3>Our own tools.</h3>
+              <p>We built Artex and CyberStrike to explore attack paths. Our testers verify what can actually be exploited.</p>
+            </article>
+          </li>
+          <li class="carousel__slide">
+            <article class="reason">
+              <span class="reason__icon" aria-hidden="true"><span class="logo__mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 12 205.2 114" aria-hidden="true" focusable="false"><path class="yf-back" fill="#071B3E" d="M87 39H202Q207 39 204 44L144 123Q142 126 137 126H26Z"/><path class="yf-front" fill="#FFBF00" d="M74 12H176Q181 12 178 17L116 96Q113 100 108 100H0Z"/></svg></span>
+</span>
+              <h3>Beyond the checklist.</h3>
+              <p>A scan might confirm that a buyer signed in. We check whether a chain of small flaws lets them approve their own purchase.</p>
+            </article>
+          </li>
+          <li class="carousel__slide">
+            <article class="reason reason--photo on-dark">
+              <div class="reason__media media" aria-hidden="true">
+                <img src="/assets/img/photo/about-team-800.webp" alt="">
+              </div>
+              <h3>Fast turnaround.</h3>
+              <p>We get verified findings to your engineers quickly, with clear steps to reproduce the issue and fix the root cause.</p>
+            </article>
+          </li>
+          <li class="carousel__slide">
+            <article class="reason">
+              <span class="reason__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg></span>
+              <h3>High-stakes work.</h3>
+              <p>We test for financial institutions and other high-stakes teams worldwide, focusing on who can access sensitive data or authorize a transaction.</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+      <div class="carousel__controls">
+        <span class="sr-only" aria-live="polite" data-carousel-status></span>
+        <span class="carousel__progress" aria-hidden="true"></span>
+        <button class="carousel__btn carousel__btn--prev" type="button" data-carousel-prev aria-label="Previous reason"><span class="carousel__arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+        <button class="carousel__btn carousel__btn--next" type="button" data-carousel-next aria-label="Next reason"><span class="carousel__arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </div>
+    </div>
+    <div class="trust" data-reveal="stagger">
   <div>
     <h3>Compliance in progress</h3>
     <p>We’re working with Thoropass toward SOC 2 and ISO/IEC 27001 certification.</p>
@@ -496,7 +694,6 @@
   </div>
 </div>
 
-    </div>
   </div>
 </section>
 

@@ -258,6 +258,126 @@ function refreshSoon() {
   refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 120);
 }
 
+/* ---------- carousels ---------- */
+class Carousel {
+  constructor(el) {
+    this.el = el;
+    this.viewport = el.querySelector("[data-carousel-viewport]");
+    this.track = el.querySelector("[data-carousel-track]");
+    this.slides = [...this.track.children];
+    this.prev = el.querySelector("[data-carousel-prev]");
+    this.next = el.querySelector("[data-carousel-next]");
+    this.index = 0;
+    this.offset = 0;
+    this.measure();
+    this.progress(0);
+    this.el.classList.add("is-ready");
+    // keyboard focus on a slide brings that slide into view (the clipped section never scrolls natively);
+    // a mouse press that focuses a card link is not keyboard focus and must not move the row mid-drag
+    this.track.addEventListener("focusin", (e) => {
+      let kb = true;
+      try { kb = e.target.matches(":focus-visible"); } catch (err) { /* old engines: treat as keyboard */ }
+      if (!kb) return;
+      const i = this.slides.findIndex((s) => s.contains(e.target));
+      if (i > -1) this.go(Math.min(i, this.maxIndex));
+    });
+    if (this.prev) this.prev.addEventListener("click", () => this.go(this.index - 1));
+    if (this.next) this.next.addEventListener("click", () => this.go(this.index + 1));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); this.go(this.index - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); this.go(this.index + 1); }
+    });
+    this.bindDrag();
+    let raf = 0;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { this.measure(); this.go(Math.min(this.index, this.maxIndex), true); });
+    });
+  }
+
+  measure() {
+    const a = this.slides[0], b = this.slides[1];
+    this.step = a && b ? b.offsetLeft - a.offsetLeft : (a ? a.offsetWidth : 0);
+    const visible = this.el.clientWidth;
+    this.maxOffset = Math.max(0, this.track.scrollWidth - visible);
+    this.maxIndex = this.step ? Math.ceil(this.maxOffset / this.step - 0.02) : 0;
+  }
+
+  apply(px, instant) {
+    if (instant) this.track.style.transition = "none";
+    this.track.style.transform = `translate3d(${-px}px,0,0)`;
+    if (instant) { void this.track.offsetWidth; this.track.style.transition = ""; }
+    this.progress(px);
+  }
+
+  // position line (home.css): visible share of the row and progress 0..1, live while dragging
+  progress(px) {
+    const k = Math.min(1, this.el.clientWidth / (this.track.scrollWidth || 1));
+    const p = this.maxOffset ? Math.min(1, Math.max(0, px / this.maxOffset)) : 0;
+    this.el.style.setProperty("--carousel-k", k.toFixed(4));
+    this.el.style.setProperty("--carousel-p", p.toFixed(4));
+  }
+
+  go(i, instant = false) {
+    if (i > this.maxIndex) i = 0;
+    if (i < 0) i = this.maxIndex;
+    this.index = i;
+    this.offset = Math.min(i * this.step, this.maxOffset);
+    this.apply(this.offset, instant);
+    const status = this.el.querySelector("[data-carousel-status]");
+    if (status) status.textContent = this.slides[i].querySelector("h3").textContent;
+  }
+
+  bindDrag() {
+    const vp = this.viewport;
+    let startX = 0, startY = 0, dx = 0, dragging = false, decided = false, horizontal = false, pid = null, moved = false;
+    vp.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      startX = e.clientX; startY = e.clientY; dx = 0;
+      dragging = true; decided = false; horizontal = false; moved = false; pid = e.pointerId;
+    });
+    vp.addEventListener("pointermove", (e) => {
+      if (!dragging || e.pointerId !== pid) return;
+      const mx = e.clientX - startX, my = e.clientY - startY;
+      if (!decided) {
+        if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+        decided = true;
+        horizontal = Math.abs(mx) > Math.abs(my);
+        if (!horizontal) { dragging = false; return; }
+        try { vp.setPointerCapture(pid); } catch (err) { /* ignore */ }
+        this.el.classList.add("is-dragging");
+      }
+      dx = mx;
+      moved = true;
+      let px = this.offset - dx;
+      if (px < 0) px = px * 0.35;
+      if (px > this.maxOffset) px = this.maxOffset + (px - this.maxOffset) * 0.35;
+      this.apply(px, false);
+    });
+    const end = (e) => {
+      if (!dragging || (e && e.pointerId !== pid)) return;
+      dragging = false;
+      this.el.classList.remove("is-dragging");
+      if (!horizontal) return;
+      const threshold = Math.min(80, this.step * 0.18);
+      const n = Math.max(1, Math.round(Math.abs(dx) / (this.step || 1)));
+      if (dx < -threshold) this.go(Math.min(this.index + n, this.maxIndex));
+      else if (dx > threshold) this.go(Math.max(this.index - n, 0));
+      else this.go(this.index);
+    };
+    vp.addEventListener("pointerup", end);
+    vp.addEventListener("pointercancel", end);
+    vp.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    vp.addEventListener("dragstart", (e) => e.preventDefault());
+  }
+}
+
+function initCarousels() {
+  document.querySelectorAll("[data-carousel]").forEach((el) => {
+    if (el.querySelector("[data-carousel-track]")) new Carousel(el);
+  });
+}
+
 /* ---------- canvas engine: loaded and started only when needed ---------- */
 function initCanvases() {
   const all = [...document.querySelectorAll("canvas[data-streaks]")];
@@ -268,12 +388,35 @@ function initCanvases() {
     if (canvas.dataset.streaksOn) return;
     canvas.dataset.streaksOn = "1";
     load().then(({ initStreaks }) => {
-      initStreaks([canvas], { reduced: reduceMQ.matches });
+      const [stage] = initStreaks([canvas], { reduced: reduceMQ.matches });
+      if (!stage) return;
+      reduceMQ.addEventListener?.("change", (e) => stage.setReduced(e.matches));
+      stage.scope?.classList.add("is-ready");
       // shown only once the engine has sized it (the canvas is hidden until then: no layout shift from its crop)
       canvas.classList.add("is-on");
     }).catch(() => { /* engine failed: the static image stays */ });
   };
-  requestAnimationFrame(() => all.forEach(start));
+  const vh = window.innerHeight;
+  const near = [], far = [];
+  all.forEach((c) => {
+    const r = (c.parentElement || c).getBoundingClientRect();
+    (r.top < vh * 1.5 ? near : far).push(c);
+  });
+  // first screen: start after the first frame is on screen, so setting up the canvas never delays first paint
+  if (near.length) requestAnimationFrame(() => setTimeout(() => near.forEach(start), 0));
+  if (!far.length) return;
+  if (!("IntersectionObserver" in window)) { far.forEach(start); return; }
+  // further down (the reel): fetch the engine early, set the canvas up in idle time about two screens before it
+  // scrolls in (its set-up is one block of script: never in the middle of a scroll frame if it can be helped)
+  const idle = window.requestIdleCallback ? (fn) => window.requestIdleCallback(fn, { timeout: 400 }) : (fn) => setTimeout(fn, 1);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      far.filter((c) => (c.parentElement || c) === e.target).forEach((c) => idle(() => start(c)));
+    });
+  }, { rootMargin: "200% 0px" });
+  far.forEach((c) => io.observe(c.parentElement || c));
 }
 
 /* ---------- prefetch internal pages on hover, focus or touch, so the next page opens at once ---------- */
@@ -395,6 +538,24 @@ function revealLines(el) {
   });
 }
 
+function revealStatement(el) {
+  if (!SplitText) return;
+  SplitText.create(el, {
+    type: "words,chars",
+    tag: "span",
+    aria: "auto",
+    autoSplit: true,
+    onSplit(self) {
+      return gsap.fromTo(self.chars, { opacity: 0.23 }, {
+        opacity: 1,
+        ease: "none",
+        stagger: 0.1,
+        scrollTrigger: { trigger: el, start: "top bottom", end: "bottom 30%", scrub: 0.4 },
+      });
+    },
+  });
+}
+
 function initReveals() {
   const sel = (kind) => `[data-reveal="${kind}"]:not([data-intro])`;
   // data-delay is a choreography offset inside a group; it is halved like the CSS first screen's
@@ -403,6 +564,7 @@ function initReveals() {
   const add = (selector, fn) => document.querySelectorAll(selector).forEach((el) => jobs.push([el, () => fn(el)]));
 
   add(sel("lines"), revealLines);
+  add(sel("statement"), revealStatement);
   add(`${sel("fade")}, ${sel("status")}`, (el) => {
     const delay = delayOf(el, el.dataset.reveal === "status" ? 0.27 : IN.delay);
     const em = emOf(el);
@@ -424,6 +586,16 @@ function initReveals() {
     });
   });
 
+  add("[data-bars]", (wrap) => {
+    const bars = [...wrap.querySelectorAll(".ledger__fill")];
+    bars.forEach((b, i) => b.style.setProperty("--i", i));
+    gsap.fromTo(bars, { scaleX: 0 }, {
+      scaleX: 1, duration: 1.2, ease: "power2.inOut", stagger: 0.16, delay: 0.15,
+      scrollTrigger: { trigger: wrap, start: "top 90%", once: true },
+      onComplete: () => bars.forEach((b) => b.classList.add("is-live")),
+    });
+  });
+
   /* Set up lazily: what is on screen or within 3/4 of a screen below it now (or already scrolled past), the rest when
      it comes within 3/4 of a screen. Splitting every heading and building every trigger at once was the biggest
      block of script at load (about 15 ms on a fast laptop, 80 to 95 ms at 6x CPU). The hidden state is CSS until a
@@ -442,7 +614,7 @@ function initReveals() {
       io.unobserve(e.target);
       const fns = pending.get(e.target);
       pending.delete(e.target);
-      fns.forEach((fn) => fn());
+      if (motionOn()) fns.forEach((fn) => fn());
     });
   }, { rootMargin: "0px 0px 75% 0px" });
   pending.forEach((fns, el) => io.observe(el));
@@ -459,7 +631,15 @@ function init() {
   initCopyEmail();
   initNav();
   initFaq();
+  initCarousels();
   initCanvases();
+  // Stop the small, continuous SVG and CSS loops when their section leaves the screen.
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => target.classList.toggle("is-idle", !isIntersecting));
+    }, { rootMargin: "80px 0px" });
+    document.querySelectorAll(".map, .workflow, .ticker, .dot--live, .reel").forEach((el) => observer.observe(el));
+  }
   initPrefetch();
 
   if (motionOn()) {
@@ -467,7 +647,17 @@ function init() {
       gsap.registerPlugin(ScrollTrigger);
       if (SplitText) gsap.registerPlugin(SplitText);
       initLenis();
-      const run = () => { initReveals(); root.classList.add("ready"); ScrollTrigger.refresh(); };
+      reduceMQ.addEventListener?.("change", (e) => {
+        if (!e.matches) return;
+        showAll();
+        lenis?.destroy();
+        lenis = null;
+        ScrollTrigger.getAll().forEach((trigger) => {
+          trigger.animation?.progress(1);
+          trigger.kill(false);
+        });
+      });
+      const run = () => { if (motionOn()) initReveals(); root.classList.add("ready"); ScrollTrigger.refresh(); };
       // headings split by line once the fonts are in (SplitText re-splits by itself if they land later); the first
       // screen does not wait for this (CSS), so the cap is short
       if (document.fonts && document.fonts.ready) {

@@ -181,52 +181,85 @@
 <section class="gutter block block--top-0" id="workflow" aria-label="Testing process">
   <div class="frame">
     <h2 class="sr-only">Testing process</h2>
-    <ol class="workflow" data-reveal="stagger">
+    <ol class="workflow" data-bars data-reveal="stagger">
   <li id="scope">
-    <svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <svg class="step-art step-art--scope" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <rect x="-20" y="-20" width="40" height="40" rx="6" stroke-dasharray="8 5" opacity=".5"/>
     <path d="M-30-14v-11q0-5 5-5h11m28 0h11q5 0 5 5v11m0 28v11q0 5-5 5H14m-28 0h-11q-5 0-5-5V14"/>
+    <circle class="echo accent" r="19"/>
+    <path class="sweep" d="M-25 0H25"/>
     <circle class="accent" r="9"/><path class="accent" d="M-4 0H4M0-4V4"/>
   </g>
 </svg>
 
+    <span class="ledger__fill" aria-hidden="true"></span>
     <h3>Agree on scope.</h3>
     <p>You point us to the systems, roles, and business rules that matter most. Together, we set clear boundaries and confirm authorization.</p>
   </li>
   <li id="test">
-    <svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <svg class="step-art step-art--test" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <path d="M-30-22h8q6 0 9 6L-7-6q4 6 10 6h27M-30 22h8q6 0 9-6L-7 6q4-6 10-6" opacity=".65"/>
-    <path class="accent" d="M-32 0h30q7 0 11-7l5-9q3-6 9-6h7"/>
+    <path id="test-route" pathLength="100" stroke="#b48524" d="M-32 0h30q7 0 11-7l5-9q3-6 9-6h7"/>
+    <g class="packet packet--test">
+      <use class="packet__halo" href="#test-route"/>
+      <use class="packet__tail" href="#test-route"/>
+      <use class="packet__head" href="#test-route"/>
+    </g>
+    <circle class="echo accent" cx="30" cy="-22" r="9"/>
     <circle class="accent" cx="30" cy="-22" r="4"/><circle cx="30" r="4"/><circle cx="-30" r="4"/>
   </g>
 </svg>
 
+    <span class="ledger__fill" aria-hidden="true"></span>
     <h3>Simulate attacks.</h3>
     <p>Our certified testers combine manual testing with Artex and CyberStrike to see where your rules break.</p>
   </li>
   <li id="validate">
-    <svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <svg class="step-art step-art--validate" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <circle r="26" cx="-5" cy="-5"/>
     <path d="M14 14l17 17"/>
-    <path class="accent" d="m-17-5 9 9L8-13" stroke-width="3"/>
+    <path class="sweep" d="M-21-5H11"/>
+    <path class="accent draw" pathLength="100" d="m-17-5 9 9L8-13" stroke-width="3"/>
   </g>
 </svg>
 
+    <span class="ledger__fill" aria-hidden="true"></span>
     <h3>Verify impact.</h3>
     <p>We prove what an attacker could actually do and whether small weaknesses chain into a serious breach.</p>
   </li>
   <li id="reporting">
-    <svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <svg class="step-art step-art--report" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <path d="M-22-25q0-5 5-5H7l15 15v40q0 5-5 5h-34q-5 0-5-5ZM7-30v15h15"/>
-    <path d="M-12-10h10M-12 0h24M-12 10h24M-12 20H2" class="accent"/>
+    <g class="accent">
+      <path class="draw" pathLength="100" d="M-12-10h10"/>
+      <path class="draw" pathLength="100" d="M-12 0h24"/>
+      <path class="draw" pathLength="100" d="M-12 10h24"/>
+      <path class="draw" pathLength="100" d="M-12 20H2"/>
+    </g>
   </g>
 </svg>
 
@@ -250,6 +283,35 @@
       <p>Our testers bring the business context. They compare what each person should be allowed to do with what the system actually permits, then check whether separate flaws become more serious together.</p>
       <a class="text-link" href="/about/">Meet the team behind the tools</a>
     </div>
+  </div>
+</section>
+
+<section class="block gutter" id="comparison" aria-labelledby="comparison-title">
+  <div class="frame split">
+    <div class="summary">
+      <h2 id="comparison-title" data-reveal="lines">Beyond a scan.</h2>
+      <p>A scan finds potential weaknesses. Our engineers test how those weaknesses interact with your business rules and each other.</p>
+      <a class="text-link" href="/insights/scans-and-pentests/">Compare a scan and a pentest</a>
+    </div>
+    <div class="comparison">
+  <div class="comparison__heads" aria-hidden="true">
+    <span>Scan-led pentest</span>
+    <span>YellowForce</span>
+  </div>
+  <div class="comparison__pair">
+    <p><span class="sr-only">Scan-led pentest. </span>A generic scanner flags potential issues, leaving your team to figure out which ones actually matter.</p>
+    <p><span class="sr-only">YellowForce. </span>We prove which flaws an attacker can exploit and show you the exact data or actions at risk.</p>
+  </div>
+  <div class="comparison__pair">
+    <p><span class="sr-only">Scan-led pentest. </span>A compliance checklist might confirm that a user is signed in and stop there.</p>
+    <p><span class="sr-only">YellowForce. </span>We test your business logic to see how flaws chain together. Could two ordinary permissions let a buyer approve their own purchase?</p>
+  </div>
+  <div class="comparison__pair">
+    <p><span class="sr-only">Scan-led pentest. </span>A bloated PDF of raw scanner alerts easily buries your biggest risks.</p>
+    <p><span class="sr-only">YellowForce. </span>We spell out the impact of every confirmed issue, how to reproduce it, and what to fix first.</p>
+  </div>
+</div>
+
   </div>
 </section>
 

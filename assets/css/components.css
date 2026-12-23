@@ -52,6 +52,27 @@
   border-radius: 50%;
   background: var(--amber);
 }
+.dot--live { position: relative; }
+.dot--live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--amber-55);
+  opacity: 0;
+  pointer-events: none;
+  animation: dot-ring 2.4s var(--ease-out) infinite;
+}
+@keyframes dot-ring {
+  0% { opacity: 1; transform: scale(1); }
+  70% { opacity: 0; transform: scale(3.33); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes dot-pulse {
+  0% { box-shadow: 0 0 0 0 var(--amber-55); }
+  70% { box-shadow: 0 0 0 7px var(--amber-00); }
+  100% { box-shadow: 0 0 0 0 var(--amber-00); }
+}
 .dot--ring { box-shadow: 0 0 0 1.5px var(--navy); }
 .icon { display: block; flex: none; width: 1em; height: 1em; }
 
@@ -1067,8 +1088,21 @@ h2 { line-height: 1.06; }
     radial-gradient(ellipse at 50% 40%, #133368, transparent 74%),
     var(--navy-deep);
 }
+.scope-card__media { position: absolute; inset: 0; z-index: -1; opacity: .58; }
+.scope-card__media img { transition: transform .9s var(--ease); }
+.scope-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--navy-78), transparent 30%, transparent 64%, var(--navy)),
+    radial-gradient(ellipse at 50% 49%, var(--navy) 10%, var(--navy-78) 44%, transparent 86%);
+}
+.scope-card:is(:hover, :focus-visible) .scope-card__media img { transform: scale(1.055); }
 .scope-card {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1125,12 +1159,111 @@ h2 { line-height: 1.06; }
 .map__frame { fill: var(--navy); stroke-opacity: .55; }
 .map__focus { color: var(--amber); }
 .map__focus .map__frame { fill: var(--navy-deep); stroke-opacity: 1; }
-.map__links { stroke: var(--paper-16); }
-.map__trace { stroke: var(--amber); stroke-dasharray: 4 9; }
+/* Each path uses a length of 100. The hot head, gold tail and fine outer light
+   follow the same geometry, including the bent network branches. */
+.map__links { stroke: var(--amber-55); stroke-width: 1.25; stroke-dasharray: 2 5; }
+.map__frame { transition: fill var(--t) var(--ease); }
+.orbit { stroke: var(--amber); transform-origin: 0 0; }
+.packet, .echo, .sweep { opacity: 0; }
+.map--applications { --period: 3.6s; --phase: -.45s; }
+.map--apis { --period: 4.2s; --phase: -2.35s; }
+.map--cloud { --period: 4.6s; --phase: -1.6s; }
+.map--network { --period: 3.9s; --phase: -2.8s; }
+.step-art--scope { --period: 4s; --phase: -.6s; }
+.step-art--test { --period: 3.6s; --phase: -1.15s; }
+.step-art--validate { --period: 4.4s; --phase: -2.2s; }
+.step-art--report { --period: 4.9s; --phase: -3.1s; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .scope-card:is(:hover, :focus-visible) .map__trace { animation: trace 1.25s linear infinite; }
+  .orbit { animation: orbit calc(2 * var(--period)) linear var(--phase) infinite; }
+  :is(.map--apis, .map--network, .step-art--test, .step-art--report) .orbit { animation-direction: reverse; }
+  .echo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: echo var(--period) ease-out var(--phase) infinite;
+  }
+  .packet { opacity: 1; --lag: 0; stroke: var(--amber); }
+  .packet--exit { --lag: .32; }
+  .packet--branch { --lag: .47; }
+  .packet--reply { --lag: .55; }
+  .packet--return { --lag: .78; }
+  .packet use {
+    animation: packet var(--period) linear calc(var(--phase) + var(--lag) * var(--period)) infinite;
+    stroke-dasharray: 24 200;
+    stroke-width: 2.5;
+    --start: 28;
+    --finish: -100;
+  }
+  .packet .packet__halo { stroke-width: 7; stroke-opacity: .21; }
+  .packet .packet__head {
+    stroke: #fff7e4;
+    stroke-width: 3.5;
+    stroke-dasharray: 4 200;
+    --start: 8;
+    --finish: -120;
+  }
+  .map__source, .map__gate, .map__end {
+    animation: node var(--period) ease-out calc(var(--phase) + var(--arrival) * var(--period)) infinite;
+  }
+  .map__source { --arrival: -.04; }
+  .map__gate { --arrival: .16; }
+  .map__end { --arrival: .48; }
+  .approval { animation: approve var(--period) ease var(--phase) infinite; }
+  .sweep {
+    stroke: var(--amber);
+    stroke-width: 1.6;
+    animation: sweep var(--period) var(--ease) var(--phase) infinite;
+  }
+  .step-art--scope .sweep { --range: 26px; }
+  .step-art--validate .sweep { --range: 18px; }
+  .step-art--test .echo { animation-delay: calc(var(--phase) + .05 * var(--period)); }
+  .draw {
+    stroke-dasharray: 100 101;
+    animation: draw var(--period) ease-out calc(var(--phase) + var(--line-delay, 0s)) infinite;
+  }
+  .step-art--validate .draw { --line-delay: .95s; }
+  .step-art--report .draw:nth-child(2) { --line-delay: .32s; }
+  .step-art--report .draw:nth-child(3) { --line-delay: .64s; }
+  .step-art--report .draw:nth-child(4) { --line-delay: .96s; }
+  :is(.scope-card, .domain__map):is(:hover, :focus-visible) .map__frame { fill: #102f61; }
+  :is(.scope-card, .domain__map):is(:hover, :focus-visible) .packet__halo { stroke-opacity: .4; }
+  .workflow li:hover .orbit { stroke: var(--paper); }
 }
-@keyframes trace { to { stroke-dashoffset: -39; } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes packet {
+  0% { stroke-dashoffset: var(--start); opacity: 0; }
+  3%, 20% { opacity: 1; }
+  26%, 100% { stroke-dashoffset: var(--finish); opacity: 0; }
+}
+@keyframes node {
+  0%, 28%, 100% { stroke: currentColor; }
+  5% { stroke: #fff7e4; stroke-opacity: 1; stroke-width: 2.2; }
+  13% { stroke: var(--amber); stroke-opacity: 1; }
+}
+@keyframes approve {
+  48% { stroke: currentColor; }
+  56%, 87% { stroke: var(--amber); }
+}
+@keyframes echo {
+  0%, 18% { opacity: 0; transform: scale(.74); }
+  22% { opacity: .85; }
+  52%, 100% { opacity: 0; transform: scale(1.48); }
+}
+@keyframes sweep {
+  0%, 56%, 100% { opacity: 0; transform: translateY(calc(-1 * var(--range))); }
+  8%, 37% { opacity: 1; }
+  43% { opacity: 0; transform: translateY(var(--range)); }
+}
+@keyframes draw {
+  0%, 12% { stroke-dashoffset: 100; }
+  26%, 76% { stroke-dashoffset: 0; }
+  88%, 100% { stroke-dashoffset: -101; }
+}
+.is-idle *, .is-idle *::after, .dot--live.is-idle::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .dot--live::after, .ledger__fill.is-live::after { content: none; }
+  .scope-card:is(:hover, :focus-visible) .scope-card__media img { transform: none; }
+}
 
 /* The line through the four stages becomes vertical on small screens. */
 .workflow {
@@ -1144,14 +1277,33 @@ h2 { line-height: 1.06; }
   --art-width: 7.5rem;
 }
 .workflow li { position: relative; }
-.workflow li:not(:last-child)::after {
-  content: "";
+.workflow .ledger__fill {
+  transform-origin: left center;
+  overflow: hidden;
   position: absolute;
   left: var(--art-width);
   right: calc(-1 * var(--content-gap));
   top: 3.125rem;
   height: 1px;
   background: linear-gradient(90deg, var(--amber-55), var(--paper-16));
+}
+.ledger__fill.is-live::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, var(--amber) 75%, var(--paper));
+  animation: ledger-pass 6s var(--ease) infinite;
+  animation-delay: calc(var(--i, 0) * .75s);
+  transform: translateX(-110%);
+}
+@keyframes ledger-pass {
+  0% { transform: translateX(-110%); }
+  32%, 100% { transform: translateX(380%); }
+}
+@keyframes ledger-down {
+  0% { transform: translateY(-110%); }
+  32%, 100% { transform: translateY(380%); }
 }
 .step-art { width: var(--art-width); height: auto; }
 .step-art .accent { stroke: var(--amber); }
@@ -1193,7 +1345,7 @@ h2 { line-height: 1.06; }
 @media (max-width: 1100px) {
   .split { gap: var(--content-gap); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .workflow li:nth-child(2)::after { display: none; }
+  .workflow li:nth-child(2) .ledger__fill { display: none; }
   .details-list > div { grid-template-columns: 1fr; gap: .5rem; }
   .trust { grid-template-columns: 1fr; }
   .prose { font-size: 1.0625rem; }
@@ -1233,7 +1385,14 @@ h2 { line-height: 1.06; }
   .workflow li { padding-left: calc(var(--art-width) + 1rem); }
   .step-art { position: absolute; top: 0; left: 0; }
   .workflow h3 { margin: .25rem 0 .625rem; }
-  .workflow li:not(:last-child)::after {
+  .workflow .ledger__fill.is-live::after {
+    width: 100%;
+    height: 28%;
+    background: linear-gradient(transparent, var(--amber) 75%, var(--paper));
+    animation-name: ledger-down;
+    transform: translateY(-110%);
+  }
+  .workflow li .ledger__fill, .workflow li:nth-child(2) .ledger__fill {
     display: block;
     left: calc(var(--art-width) / 2);
     right: auto;
@@ -1254,4 +1413,51 @@ h2 { line-height: 1.06; }
   .pill__note { font-size: .8125rem; }
   .scope-card__top { font-size: 1.25rem; }
   .scope-card { padding: 1rem; }
+}
+
+/* Approach comparison */
+.comparison__heads, .comparison__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison__heads span {
+  font: 600 clamp(1.125rem, 1.6vw, 1.875rem)/1.2 var(--font-display);
+  letter-spacing: var(--tr-2);
+}
+.comparison__heads span, .comparison__pair p { padding: clamp(1.25rem, 2vw, 2.5rem); }
+.comparison__heads span:first-child, .comparison__pair p:first-child { padding-left: 0; }
+.comparison__heads span:last-child, .comparison__pair p:last-child { background: var(--navy); color: var(--paper); }
+.comparison__heads span:last-child {
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  display: flex;
+  align-items: center;
+  gap: .6em;
+}
+.comparison__heads span:last-child::before {
+  content: "";
+  width: .44em;
+  height: .44em;
+  border-radius: 2px;
+  background: var(--amber);
+}
+.comparison__pair p { border-top: 1px solid var(--line); }
+.comparison__pair p:last-child { border-color: var(--paper-16); }
+.comparison__pair:last-child p:last-child { border-radius: 0 0 var(--r-m) var(--r-m); }
+
+@media (max-width: 1100px) {
+  #comparison .split { grid-template-columns: minmax(0, 1fr); }
+  #comparison .summary { max-width: 42rem; }
+}
+@media (max-width: 600px) {
+  .comparison__heads { display: none; }
+  .comparison__pair { display: block; }
+  .comparison__pair + .comparison__pair { margin-top: 1.75rem; }
+  .comparison__pair p:last-child, .comparison__pair:last-child p:last-child { border-radius: var(--r-m); }
+  .comparison__pair .sr-only {
+    position: static !important;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 0 .45rem;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .comparison__pair p:last-child .sr-only { color: var(--amber); }
 }

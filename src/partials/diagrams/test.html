@@ -1,8 +1,18 @@
-<svg class="step-art" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<svg class="step-art step-art--test" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
   <g transform="translate(60 50)">
     <circle r="48" stroke-dasharray="1 5" opacity=".35" stroke-width="1.5"/>
+    <g class="orbit">
+      <circle r="44" stroke-width="1.5" stroke-dasharray="34 14 2 7 2 79"/>
+      <circle cx="44" r="2.25" fill="#fff7e4" stroke-width="1"/>
+    </g>
     <path d="M-30-22h8q6 0 9 6L-7-6q4 6 10 6h27M-30 22h8q6 0 9-6L-7 6q4-6 10-6" opacity=".65"/>
-    <path class="accent" d="M-32 0h30q7 0 11-7l5-9q3-6 9-6h7"/>
+    <path id="test-route" pathLength="100" stroke="#b48524" d="M-32 0h30q7 0 11-7l5-9q3-6 9-6h7"/>
+    <g class="packet packet--test">
+      <use class="packet__halo" href="#test-route"/>
+      <use class="packet__tail" href="#test-route"/>
+      <use class="packet__head" href="#test-route"/>
+    </g>
+    <circle class="echo accent" cx="30" cy="-22" r="9"/>
     <circle class="accent" cx="30" cy="-22" r="4"/><circle cx="30" r="4"/><circle cx="-30" r="4"/>
   </g>
 </svg>
