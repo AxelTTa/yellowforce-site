@@ -1220,7 +1220,7 @@ def service_deploy(cv):
     return dict(exposure=1.15, bloom=0.12, halation=0.08, vignette=0.42, atmos=0.05)
 
 
-@scene("service-2", R43, "Services 002 Detect 24/7 (high-key card)",
+@scene("service-2", R43, "Light trails (high-key card)",
        "A broad river of soft-focus light drifts through the whole frame in every focus plane; one sharp trail moves against the grain and lights up.")
 def service_detect(cv):
     rng = np.random.default_rng(172)
@@ -1661,7 +1661,7 @@ def about_2(cv):
     return dict(exposure=1.1, bloom=0.12, halation=0.08, vignette=0.5)
 
 
-@scene("about-3", R43, "About: 24/7, always on",
+@scene("about-3", R43, "Beacon over water",
        "A beacon sweeps through night haze over dark water; the long exposure turns its beam into a soft fan of light with glints on the sea.")
 def about_3(cv):
     rng = np.random.default_rng(272)

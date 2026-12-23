@@ -416,26 +416,15 @@ def og_image():
     x += draw_run(d, x, base, "Yellow", INTER, 750, F, TRACKING, WHITE)
     draw_run(d, x, base, "Force", INTER, 400, F, TRACKING, SLATE_LIGHT)
 
-    # live tag top-right
-    tag = "24/7"
-    tf = 22 * S
-    tw = run_width(tag, INSTRUMENT, 500, tf, 0)
-    ty = top + mh / 2 + tf * 0.36
-    draw_run(d, W - M - tw, ty, tag, INSTRUMENT, 500, tf, 0, PAPER)
-    r = 6 * S
-    cx, cy = W - M - tw - 16 * S, top + mh / 2
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=AMBER)
-
     # headline + subline bottom-left, domain bottom-right
     hs = 128 * S
     sub_base = H - 66 * S
-    l2 = sub_base - 62 * S
-    l1 = l2 - hs * 0.94
-    # the Home hero headline (Axel, 2026-10-26); the only descender ("y") sits past the end of "Handled."
-    for line, yb in (("Your Security.", l1), ("Handled.", l2)):
+    l2 = sub_base - 82 * S
+    l1 = l2 - hs * 1.02
+    for line, yb in (("Penetration", l1), ("testing.", l2)):
         draw_run(d, M - hs * 0.01, yb, line, INTER, 700, hs, -0.045, PAPER)
     ss = 30 * S
-    draw_run(d, M, sub_base, "Fully managed cybersecurity. 24/7.", INTER, 450, ss, -0.015, SLATE_LIGHT)
+    draw_run(d, M, sub_base, "Websites, web apps, APIs, cloud and networks.", INTER, 450, ss, -0.015, SLATE_LIGHT)
     dom = "yellow-force.com"
     ds = 24 * S
     draw_run(d, W - M - run_width(dom, INSTRUMENT, 500, ds, 0), sub_base, dom, INSTRUMENT, 500, ds, 0, PAPER)
@@ -464,7 +453,7 @@ def main():
     manifest = {
         "name": "YellowForce",
         "short_name": "YellowForce",
-        "description": "We run your entire cybersecurity. Our AI and our experts stop every threat. 24/7.",
+        "description": "YellowForce provides penetration testing for websites, web applications, APIs, cloud environments and networks.",
         "start_url": "/",
         "display": "browser",
         "background_color": "#071B3E",

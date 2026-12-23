@@ -15,7 +15,7 @@ Pages: src/pages/**/*.html. Each starts with a front-matter block:
     path: /services/                         (optional, derived from the file name)
     og: /assets/img/og.png                   (optional)
     ogtype: website                          (optional, "article" for insight posts)
-    css: /assets/css/pages/services.css      (optional, comma separated)
+    css: /assets/css/pages/home.css      (optional, comma separated)
     layout: default                          (optional: default | bare)
     sitemap: true                            (optional; false also sets robots noindex)
     js: /assets/js/x.js                      (optional, comma separated: page-only scripts, deferred, end of <head>)
@@ -66,7 +66,7 @@ SITE_URL = "https://yellow-force.com"
 EMAIL = "info@yellow-force.com"
 DEFAULTS = {
     "title": "YellowForce",
-    "description": "YellowForce runs your entire cybersecurity, A to Z. AI agents and cyber experts defend every domain, 24/7.",
+    "description": "YellowForce provides penetration testing for websites, web applications, APIs, cloud environments and networks.",
     "bodyclass": "",
     "og": "/assets/img/og.png",
     "ogtype": "website",
@@ -108,13 +108,12 @@ LAYOUT = """<!doctype html>
 """
 
 BANNED = [
-    (r"—", "em dash"),
+    (r"[\u2013\u2014]", "long dash"),
     (r"mailto:", "mailto link (use a data-copy-email button)"),
     (r"\bplatform\b", "'platform'"),
     (r"\bSaaS\b", "'SaaS'"),
     (r"\bsign[ -]?up\b", "'sign up'"),
     (r"\bfree trial\b", "'free trial'"),
-    # "dashboard" is allowed since 2026-10-26: every client gets a private client dashboard (BRIEF.md exception)
     (r"\blog ?in\b", "'log in'"),
     (r"\bPalantir\b", "'Palantir'"),
     (r"\bontology\b", "'ontology'"),
@@ -219,6 +218,19 @@ def fill_vars(text: str, ctx: dict, name: str) -> str:
     return re.sub(r"\{\{\s*([\w\-]+)\s*\}\}", rep, text)
 
 
+def webp_width(path: Path) -> int:
+    """Read the actual width of a VP8, VP8L or extended WebP (some photos are under 2400px)."""
+    with path.open("rb") as stream:
+        header = stream.read(30)
+    if header[12:16] == b"VP8X":
+        return int.from_bytes(header[24:27], "little") + 1
+    if header[12:16] == b"VP8L":
+        return (int.from_bytes(header[21:23], "little") & 0x3fff) + 1
+    if header[12:16] == b"VP8 ":
+        return int.from_bytes(header[26:28], "little") & 0x3fff
+    raise ValueError(f"Unknown WebP header: {path}")
+
+
 def expand_images(text: str, name: str) -> str:
     def rep(m: re.Match) -> str:
         tag = m.group(0)
@@ -228,11 +240,16 @@ def expand_images(text: str, name: str) -> str:
         src = src_m.group(1)
         stem, ext = src.rsplit(".", 1)
         cands = [(f"{stem}-800.{ext}", 800), (f"{stem}-1200.{ext}", 1200), (f"{stem}-1600.{ext}", 1600), (src, 2400)]
-        found = [(u, w) for (u, w) in cands if (ROOT / u.lstrip("/")).exists()]
+        by_width: dict[int, str] = {}
+        for url, width in cands:
+            path = ROOT / url.lstrip("/")
+            if path.is_file():
+                actual = webp_width(path) if ext == "webp" else width
+                by_width[actual] = url
         new = tag.replace(" data-variants", "")
-        if found:
-            srcset = ", ".join(f"{u} {w}w" for u, w in found)
-            mid = next((u for u, w in found if w == 1600), found[-1][0])
+        if by_width:
+            srcset = ", ".join(f"{u} {w}w" for w, u in sorted(by_width.items()))
+            mid = by_width.get(1600, by_width[max(by_width)])
             new = new.replace(f'src="{src}"', f'src="{mid}" srcset="{srcset}"', 1)
         else:
             warn(f"{name}: image not found yet: {src}")
@@ -270,7 +287,7 @@ def mark_nav(text: str, current: str) -> str:
 
 
 def space_brackets(text: str) -> str:
-    """Bracket labels "( 24/7 )" get wide inner spacing (4 no-break spaces) in visible text only."""
+    """Bracket labels "( Scope )" get wide inner spacing (4 no-break spaces) in visible text only."""
     out = []
     skip = False
     for part in re.split(r"(<[^>]+>)", text):
@@ -402,13 +419,10 @@ def page_head(doc: str, ctx: dict, name: str) -> str:
 
 
 def lint(text: str, name: str) -> None:
-    visible = re.sub(r"<script\b.*?</script>", "", text, flags=re.S)
-    visible = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", visible)
-    visible = re.sub(r"<svg\b.*?</svg>", "", visible, flags=re.S)
     for pat, label in BANNED:
-        for m in re.finditer(pat, visible, flags=re.I if label != "'SaaS'" else 0):
+        for m in re.finditer(pat, text, flags=re.I if label != "'SaaS'" else 0):
             s = max(0, m.start() - 40)
-            snippet = re.sub(r"\s+", " ", visible[s:m.end() + 40])
+            snippet = re.sub(r"\s+", " ", text[s:m.end() + 40])
             warn(f"{name}: {label}: ...{snippet}...")
             break
 
@@ -457,7 +471,7 @@ def check_links(pages: dict[str, str]) -> None:
     missing: dict[str, set[str]] = {}
     for url, doc in pages.items():
         refs = [m.group(1) for m in re.finditer(r'\s(?:href|src)="(/[^"#?]*)', doc)]
-        for m in re.finditer(r'\ssrcset="([^"]+)"', doc):
+        for m in re.finditer(r'\s(?:image)?srcset="([^"]+)"', doc):
             refs += [part.strip().split(" ")[0] for part in m.group(1).split(",")]
         for ref in refs:
             if not ref.startswith("/") or ref.startswith("//"):
@@ -524,6 +538,55 @@ def refresh_security_txt() -> None:
     p.write_text(re.sub(r"^Expires:.*$", f"Expires: {exp}", text, flags=re.M), encoding="utf-8")
 
 
+# Old public bookmarks on GitHub Pages need a static redirect. Keep legacy
+# paths out of site navigation, structured data and the sitemap.
+REDIRECTS = {
+    "/coverage/identity/": "/coverage/applications/",
+    "/coverage/data/": "/coverage/",
+    "/coverage/ai-agents/": "/coverage/",
+    "/coverage/email/": "/coverage/",
+    "/coverage/endpoint/": "/coverage/network/",
+    "/coverage/ot-iot/": "/coverage/network/",
+    "/coverage/governance/": "/services/",
+    "/insights/ai-swarms/": "/insights/",
+    "/insights/fight-ai-with-ai/": "/insights/",
+    "/insights/one-team-every-domain/": "/insights/scoping-a-pentest/",
+}
+
+
+def write_redirects(pages: dict[str, str]) -> None:
+    for old, new in REDIRECTS.items():
+        if old in pages or new not in pages:
+            warn(f"invalid redirect: {old} -> {new}")
+            continue
+        path = out_file(old)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penetration testing | YellowForce</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE_URL}{new}">
+<meta http-equiv="refresh" content="0;url={new}">
+</head>
+<body><p><a href="{new}">Continue to YellowForce penetration testing</a></p></body>
+</html>
+""", encoding="utf-8")
+
+
+def publish_images(pages: dict[str, str]) -> None:
+    """Keep the original photo library in assets/. Ship only WebPs used by the site."""
+    sources = list(pages.values())
+    sources.extend(p.read_text(encoding="utf-8") for p in (OUT / "assets/css").rglob("*.css"))
+    for ref in set(re.findall(r"/assets/img/(?:[\w-]+/)*[\w-]+\.webp", "\n".join(sources))):
+        src, dest = ROOT / ref[1:], OUT / ref[1:]
+        if src.is_file():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+
+
 def main() -> int:
     global OUT
     ap = argparse.ArgumentParser(description="Build the YellowForce site (src/ -> docs/).")
@@ -539,8 +602,13 @@ def main() -> int:
     if ASSETS.exists():
         # build notes (*.md, VERSIONS.txt) stay private; licence files (fonts/OFL.txt) are published
         shutil.copytree(ASSETS, OUT / "assets", ignore=shutil.ignore_patterns(
-            ".DS_Store", "*.psd", "_src", "*.tmp", "*.md", "VERSIONS.txt"))
+            ".DS_Store", "*.webp", "*.psd", "_src", "*.tmp", "*.md", "VERSIONS.txt"))
         strip_css_comments(OUT / "assets" / "css")
+        # Keep the pinned source unchanged. The upstream source map is not distributed.
+        lenis = OUT / "assets/js/vendor/lenis.min.js"
+        if lenis.is_file():
+            bundle = lenis.read_text(encoding="utf-8").removesuffix("//# sourceMappingURL=lenis.min.js.map")
+            lenis.write_text(bundle, encoding="utf-8")
     if STATIC.exists():
         shutil.copytree(STATIC, OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
         refresh_security_txt()
@@ -559,15 +627,20 @@ def main() -> int:
         if url != "/404.html" and ctx.get("sitemap", "true").lower() != "false":
             sitemap[url] = last_changed(src)
     write_sitemap(sitemap)
+    publish_images(built)
+    write_redirects(built)
     check_links(built)
 
-    print(f"built {len(built)} page(s) into {OUT.relative_to(ROOT)}/" + (" [dev CSP]" if dev else ""))
+    destination = OUT.relative_to(ROOT) if OUT.is_relative_to(ROOT) else OUT
+    print(f"built {len(built)} page(s) into {destination}/" + (" [dev CSP]" if dev else ""))
     for u in sorted(built):
         print(f"  {u}")
     if warnings:
         print(f"\n{len(warnings)} warning(s):")
         for w in warnings:
             print(f"  - {w}")
+        return 1
+    print(f"{len(REDIRECTS)} redirects, 0 warnings")
     return 0
 
 

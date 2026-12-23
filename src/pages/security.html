@@ -1,6 +1,6 @@
 ---
 title: Security and responsible disclosure | YellowForce
-description: Found a vulnerability in yellow-force.com? Here’s how to report it to us, what’s in scope and the safe harbor we give researchers.
+description: How to report a vulnerability in yellow-force.com, the scope of our disclosure policy and how to contact YellowForce about penetration testing.
 bodyclass: page-legal page-security
 css: /assets/css/pages/legal.css
 ---
@@ -8,8 +8,8 @@ css: /assets/css/pages/legal.css
 <section class="lg-top gutter" aria-labelledby="lg-title">
   <div class="frame lg-top__wrap">
     <p class="t-label" data-reveal="fade">( Responsible disclosure )</p>
-    <h1 class="lg-title" id="lg-title" data-reveal="lines">Found a<br>way in?</h1>
-    <p class="lg-intro" data-reveal="fade" data-delay=".3">We fight attackers for a living, so we take reports about our own security seriously. If you found a vulnerability in <span class="nowrap">yellow-force.com</span>, thank you. Here’s how to tell us.</p>
+    <h1 class="lg-title" id="lg-title" data-reveal="lines">Report a<br>vulnerability.</h1>
+    <p class="lg-intro" data-reveal="fade" data-delay=".3">This policy covers security research on <span class="nowrap">yellow-force.com</span>. To arrange a penetration test for your own systems, <a class="text-link" href="/contact/">contact our team</a>.</p>
   </div>
 </section>
 
@@ -38,20 +38,20 @@ css: /assets/css/pages/legal.css
     <div class="prose lg-prose">
       <h2 id="in-scope">In scope.</h2>
       <ul>
-        <li>The pages and client-side code we publish at <span class="nowrap">yellow-force.com</span>. The servers behind it are GitHub’s: report those to GitHub.</li>
+        <li>The pages and client-side code we publish at <span class="nowrap">yellow-force.com</span>. Please report issues with GitHub’s servers to GitHub.</li>
       </ul>
 
       <h2 id="out-of-scope">Out of scope.</h2>
       <ul>
         <li>Services run by others, such as our hosting and email providers. Please report those to them directly.</li>
-        <li>Systems of the companies we defend. Never test them under this policy.</li>
+        <li>Our clients’ systems. This policy does not authorize testing them.</li>
         <li>Denial of service, spam, social engineering of our people and physical attacks.</li>
         <li>Automated scanner output without a working proof of impact.</li>
         <li>Missing security headers, email settings (SPF, DKIM, DMARC) or best-practice notes without a demonstrated impact.</li>
       </ul>
 
       <h2 id="how-to-report">How to report.</h2>
-      <p>Email <button class="mail" type="button" data-copy-email data-email="security@yellow-force.com" aria-label="Copy email address security@yellow-force.com"><span data-email-text>security@yellow-force.com</span></button> with “Security report” in the subject. Please include:</p>
+      <p>Email <button class="mail" type="button" data-copy-email data-email="security@yellow-force.com" aria-label="Copy email address security@yellow-force.com"><span data-email-text>security@yellow-force.com</span></button> with “Security report” in the subject. Please include the following details.</p>
       <ul>
         <li>What you found and where.</li>
         <li>Steps to reproduce it.</li>
@@ -70,14 +70,14 @@ css: /assets/css/pages/legal.css
 
       <h2 id="what-we-promise">What we promise.</h2>
       <ul>
-        <li>We acknowledge reports quickly and keep you updated until it’s fixed.</li>
+        <li>We acknowledge reports and keep you updated on the resolution.</li>
         <li>If you follow this policy, we consider your research on what’s in scope authorized. We can only authorize testing of what we own. We won’t take legal action against you or ask anyone else to.</li>
         <li>If someone else takes action against you for research done under this policy, we’ll make clear that you acted with our permission.</li>
         <li>We’ll credit you publicly once it’s fixed, if you want.</li>
       </ul>
 
       <h2 id="rewards">Rewards.</h2>
-      <p>We don’t pay bounties. We do say thank you, and we mean it.</p>
+      <p>We don’t pay bounties.</p>
 
       <h2 id="machine-readable">Machine-readable.</h2>
       <p>Our contact details are also published at <a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a>.</p>

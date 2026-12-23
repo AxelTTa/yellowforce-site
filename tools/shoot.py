@@ -64,13 +64,24 @@ PAGES = [
     ("work", "/work", "/services/"),
     ("case", "/work/meridian", "/coverage/network/"),
     ("journal", "/journal", "/insights/"),
-    ("note", "/journal/why-we-price-in-outcomes", "/insights/ai-swarms/"),
+    ("note", "/journal/why-we-price-in-outcomes", "/insights/scoping-a-pentest/"),
     ("contact", "/contact-us", "/contact/"),
     ("404", "/404", "/404.html"),
 ]
 # Pages only we have; second item is the reference NAME to compare against.
 OURS_EXTRA = [
     ("coverage", "work", "/coverage/"),
+    ("applications", "case", "/coverage/applications/"),
+    ("apis", "case", "/coverage/apis/"),
+    ("cloud", "case", "/coverage/cloud/"),
+    ("scans", "note", "/insights/scans-and-pentests/"),
+    ("report", "note", "/insights/reading-a-report/"),
+    ("integrations", None, "/integrations/"),
+    ("security", None, "/security/"),
+    ("privacy", None, "/privacy/"),
+    ("terms", None, "/terms/"),
+    ("dpa", None, "/dpa/"),
+    ("callback", None, "/connect/microsoft/callback/"),
 ]
 # UI states. Selector strings may hold alternatives separated by " || " (first that matches wins).
 # The YellowForce side looks for data-qa hooks first, then common fallbacks.
@@ -111,6 +122,28 @@ JS_FINISH_SCRUB = """() => {
     if (s.vars && s.vars.scrub && s.animation) { s.disable(false); s.animation.progress(1); n++; }
   });
   return n;
+}"""
+
+JS_WIDTH_AUDIT = """() => {
+  const width = document.documentElement.clientWidth;
+  const issues = [];
+  if (document.documentElement.scrollWidth > width + 1) issues.push("Document is wider than viewport");
+  // Check text directly too. Overflow clipping can conceal a broken line from scrollWidth.
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node; (node = walker.nextNode());) {
+    if (!node.textContent.trim() || node.parentElement.closest(
+        'script,style,[hidden],[aria-hidden=true],.sr-only,.toast,.skip-link')) continue;
+    range.selectNodeContents(node);
+    for (const rect of range.getClientRects()) {
+      if (rect.width && (rect.left < -1 || rect.right > width + 1)) {
+        issues.push("Text outside viewport at y=" + Math.round(rect.top + scrollY)
+          + ": " + node.textContent.trim().slice(0, 60));
+        break;
+      }
+    }
+  }
+  return issues;
 }"""
 
 JS_AUDIT = """() => {
@@ -399,6 +432,12 @@ def shoot_one(browser, url, outdir: pathlib.Path, name, width, a) -> list[str]:
                 full_capture(page, p)
                 written.append(str(p))
 
+        if not a.no_audit:
+            issues = page.evaluate(JS_WIDTH_AUDIT)
+            for issue in issues[:8]:
+                log(f"[{tag}] ! {issue}")
+            if not issues:
+                log(f"[{tag}] width audit: ok")
         if not a.no_audit and not actions:
             bad = page.evaluate(JS_AUDIT)
             if bad:

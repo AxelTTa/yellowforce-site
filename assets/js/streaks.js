@@ -1,7 +1,7 @@
 /* Crisp live light on <canvas>, vector only (canvas 2D strokes and rects, plain source-over: 'lighter' doubles the
    raster cost on machines without a GPU).
-   <canvas data-streaks="reel">   the reel: a swarm of amber tracers rushing a precise shield arc; each one is stopped
-                                   at the line, flares white for a moment and dies. The shield's hairlines and ticks
+   <canvas data-streaks="reel">   the reel: a swarm of amber tracers rushing a precise shield arc; occasional paths cross
+                                   the boundary and light a second node. The shield's hairlines and ticks
                                    are an SVG and its base and rim light are CSS gradients (set once per resize).
    <canvas data-streaks="hero">   over the home hero image: a swarm of crisp sparks flying along the image's own spark
                                    streaks into its arc of light and winking out there, fine tracers riding the arc;
@@ -136,6 +136,7 @@ class Shield {
     this.r = mulberry32(0x5e1d + (stage.c.dataset.seed | 0));
     this.T = []; this.F = []; this.S = []; this.L = [];
     this.clock = 0; this.nextFar = 0; this.nextLone = 0.1; this.nextWave = 0.35; this.nextScan = 1.2; this.scan = -1;
+    this.route = null;
     this.host = stage.c.parentElement;
     this.svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     this.svg.setAttribute("class", "reel__shield");
@@ -160,10 +161,13 @@ class Shield {
     this.cy = portrait ? a0 + R : h / 2;
     this.phc = portrait ? -Math.PI / 2 : Math.PI;
     this.half = Math.asin(Math.min(0.999, (B / 2) / R));
-    if (ow !== w || oh !== h) this.drawShield();
-    // the live canvas stops just past the arc: nothing moves on the protected side (less to clear and composite)
-    const far = Math.min(A, a0 + R * (1 - Math.cos(this.half)) + 34 * this.s);
-    return portrait ? { x: 0, y: 0, w, h: Math.ceil(far) } : { x: 0, y: 0, w: Math.ceil(far), h };
+    if (ow !== w || oh !== h) {
+      this.drawShield();
+      this.route = null;
+      // Tracers aim at exact pixel coordinates. Do not keep old targets after rotation.
+      this.T.length = this.F.length = this.S.length = this.L.length = 0;
+      this.nextWave = this.clock;
+    }
   }
 
   /* the static shield: base and rim light as CSS gradients on the frame, hairlines and ticks as one SVG */
@@ -281,6 +285,19 @@ class Shield {
 
   impact(q) {
     const r = this.r, big = q.c > 0;
+    // A single probe traces a path beyond the boundary. Keep it clear of the controls.
+    if (big && (!this.route || this.clock - this.route.start > 3.2) && Math.abs(q.phi - this.phc) < this.half * .58) {
+      const along = this.portrait ? this.h : this.w;
+      const side = this.portrait ? q.px : q.py;
+      const end = this.portrait ? .80 : .91;
+      const bend = Math.sign(this.B / 2 - side) * Math.min(this.B * .16, along * .08);
+      const points = [q.px, q.py];
+      const add = (a, b) => this.portrait ? points.push(b, a) : points.push(a, b);
+      add(along * (end - .14), side);
+      add(along * (end - .14) + Math.abs(bend), side + bend);
+      add(along * end, side + bend);
+      this.route = { start: this.clock, path: makeTrack(points) };
+    }
     // tangent of the shield at the impact
     const tx = -Math.sin(q.phi), ty = Math.cos(q.phi);
     this.F.push({ x: q.px, y: q.py, phi: q.phi, tx, ty, age: 0, life: big ? 0.6 + r() * 0.25 : 0.3, k: big ? 1 : 0.45, big, ring: big && r() < 0.3 });
@@ -412,6 +429,38 @@ class Shield {
         }
         if (any) { ctx.strokeStyle = SPARK_RAMP[k]; ctx.stroke(); }
       }
+    }
+
+    if (this.route) {
+      const { start, path } = this.route;
+      const t = this.clock - start;
+      if (t < 2.8) {
+        const head = t * path.len;
+        ctx.globalAlpha = clamp((2.8 - t) / .95, 0, 1);
+        ctx.lineWidth = Math.max(.85, 1.6 / dpr);
+        ctx.strokeStyle = rgba(AMBER, .8);
+        ctx.beginPath();
+        trackRange(ctx, path, 0, head);
+        ctx.stroke();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth *= 1.6;
+        ctx.beginPath();
+        trackRange(ctx, path, head - 14 * s, head);
+        ctx.stroke();
+        // A crisp expanding ring at the entry and destination, timed to the signal.
+        for (let i = 0; i <= 1 && i <= t; i++) {
+          const age = Math.min(t - i, 1);
+          const [x, y] = trackAt(path, i * path.len, P);
+          ctx.fillStyle = rgba(HOT, 1);
+          ctx.fillRect(x - 2, y - 2, 4, 4);
+          ctx.strokeStyle = rgba(AMBER, .9 - .55 * age);
+          ctx.lineWidth = Math.max(.7, 1.4 / dpr);
+          ctx.beginPath();
+          ctx.arc(x, y, 4 + outCubic(age) * 12 * s, 0, 2 * Math.PI);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
     }
 
     // the shield scans itself: a short bright segment sweeping along the arc
@@ -760,7 +809,7 @@ class Stage {
     if (!this.ctx) throw new Error("no 2d context");
     this.reduced = reduced;
     this.visible = false;
-    this.paused = reduced;
+    this.manualPause = false;
     this.raf = 0;
     this.level = WEAK ? 2 : 0;
     this.host = canvas.parentElement;
@@ -797,7 +846,7 @@ class Stage {
     document.addEventListener("visibilitychange", () => this.update());
     if (this.toggle) {
       this.toggle.addEventListener("click", () => {
-        this.paused = !this.paused;
+        this.manualPause = !this.manualPause;
         this.syncUi();
         this.update();
       });
@@ -835,7 +884,14 @@ class Stage {
     return true;
   }
 
+  setReduced(reduced) {
+    this.reduced = reduced;
+    this.syncUi();
+    this.update();
+  }
+
   syncUi() {
+    this.paused = this.reduced || this.manualPause;
     if (this.scope) this.scope.classList.toggle("is-paused", this.paused);
     // a toggle button keeps one fixed name ("Pause reel"); aria-pressed carries the state
     if (this.toggle) this.toggle.setAttribute("aria-pressed", String(this.paused));

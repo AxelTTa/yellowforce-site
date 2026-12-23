@@ -1,21 +1,18 @@
 ---
-title: Integrations: YellowForce threat detection for Google, Microsoft, AWS, GitHub and Cloudflare
-description: How YellowForce connects to Google Workspace, Google Cloud, Microsoft, AWS, GitHub and Cloudflare, read-only by default, to detect attacks and risky settings, and what we never do with your data.
+title: Integrations for penetration testing
+description: How client administrators authorize access for penetration testing and how YellowForce handles data from connected systems.
 bodyclass: page-legal page-integrations
 css: /assets/css/pages/legal.css
 path: /integrations/
 # Homepage URL of the YellowForce Google, Microsoft and GitHub apps (Google brand verification reads it).
-# Copy is the reviewed text in inbox/yellowforce-connectors-20261026/site/integrations.md, word for word.
-# Two words about third parties ("each plat...form offers", "audit and log...in activity") carry one
-# character as an HTML entity so the build's copy lint (meant for YellowForce itself) stays quiet;
-# they render and read exactly as written.
+# Preserve the reviewed Google scopes and Limited Use disclosure.
 ---
 <!-- Head -->
 <section class="lg-top gutter" aria-labelledby="lg-title">
   <div class="frame lg-top__wrap">
-    <p class="t-label" data-reveal="fade">( How we connect )</p>
-    <h1 class="lg-title lg-title--lead" id="lg-title" data-reveal="lines"><span class="lg-title__main">Integrations.</span> <span class="lg-title__sub">How YellowForce connects to Google Workspace, Google Cloud, Microsoft, AWS, GitHub and Cloudflare, read-only by default, to detect attacks and risky settings.</span></h1>
-    <p class="lg-meta t-label" data-reveal="fade" data-delay=".3"><span class="dot dot--ring" aria-hidden="true"></span><span>YellowForce Inc.</span><span class="lg-meta__sep" aria-hidden="true"></span><time datetime="2026-10-26">Updated October 26, 2026</time></p>
+    <p class="t-label" data-reveal="fade">( Penetration testing )</p>
+    <h1 class="lg-title lg-title--lead" id="lg-title" data-reveal="lines"><span class="lg-title__main">Integrations.</span> <span class="lg-title__sub">For a penetration test, your administrator can authorize YellowForce to review settings and permissions in the systems you include in scope. Connections are read-only by default.</span></h1>
+    <p class="lg-meta t-label" data-reveal="fade" data-delay=".3"><span class="dot dot--ring" aria-hidden="true"></span><span>YellowForce Inc.</span><span class="lg-meta__sep" aria-hidden="true"></span><time datetime="2026-12-23">Updated December 23, 2026</time></p>
   </div>
 </section>
 
@@ -59,8 +56,8 @@ path: /integrations/
 
     <div class="prose lg-prose">
       <h2 id="how-yellowforce-connects">How YellowForce connects to your systems.</h2>
-      <p>YellowForce runs your security for you. To do that, our software and our security engineers need to see what’s happening in the tools you already use. Your administrator connects us with the official method each plat&#102;orm offers, read-only by default, and can remove our access at any time.</p>
-      <p>What we do with that access: detect attacks and risky settings, investigate alerts, help you respond, and show you what’s going on in your YellowForce dashboard. Nothing else.</p>
+      <p>The testing agreement defines which systems we may assess. Where a test requires an integration, your administrator grants the relevant permissions and can revoke them at any time.</p>
+      <p>We use approved access to examine configuration and access controls, investigate potential weaknesses and explain our findings. Connecting a system does not expand the agreed testing scope.</p>
       <p>Read how we handle data in our <a href="/privacy/">Privacy Policy</a> and our <a href="/dpa/">Data Processing Addendum</a>.</p>
 
       <h2 id="google">Google Workspace and Google Cloud.</h2>
@@ -70,17 +67,17 @@ path: /integrations/
       <p><strong>What we never do with Google data:</strong> we never sell it, never use it for ads, never use it to train AI or machine learning models, and never use Google APIs to create, generate or share any images or media, including AI-generated non-consensual intimate imagery. YellowForce’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes">Limited Use requirements</a>.</p>
 
       <h2 id="microsoft">Microsoft (Entra ID, Microsoft&nbsp;365, Defender, Azure).</h2>
-      <p><strong>What the YellowForce app does:</strong> it reads your directory, sign-in and audit logs, security policies, Defender alerts and Azure settings to detect threats and weak configurations.</p>
-      <p><strong>How you connect it:</strong> a Global Administrator approves the “YellowForce” app once for your tenant. Azure access is delegated through Azure Lighthouse with Reader and Security Reader roles.</p>
+      <p><strong>What the YellowForce app does.</strong> It reads your directory, sign-in and audit logs, security policies, Defender alerts and Azure settings to assess access controls and configuration risks.</p>
+      <p><strong>How you connect it.</strong> A Global Administrator approves the “YellowForce” app once for your tenant. Azure access is delegated through Azure Lighthouse with Reader and Security Reader roles.</p>
 
       <h2 id="aws">AWS.</h2>
-      <p><strong>How you connect it:</strong> you deploy our public CloudFormation template. It creates a read-only role that only YellowForce can use, protected by an external ID unique to you. Delete the stack and our access is gone.</p>
+      <p><strong>How you connect it.</strong> You deploy our public CloudFormation template. It creates a read-only role that only YellowForce can use, protected by an external ID unique to you. Delete the stack and our access is gone.</p>
 
       <h2 id="github">GitHub.</h2>
       <p><strong>The YellowForce GitHub App</strong> (<a href="https://github.com/apps/yellowforce">github.com/apps/yellowforce</a>) is read-only. It looks for leaked secrets, vulnerable dependencies, risky workflows and weak organization settings. It can’t change your code or settings.</p>
 
       <h2 id="cloudflare">Cloudflare.</h2>
-      <p><strong>How you connect it:</strong> a read-only API token from your Cloudflare account, so we can review DNS, firewall, WAF and Zero Trust settings and security events.</p>
+      <p><strong>How you connect it.</strong> A read-only API token from your Cloudflare account lets us review DNS, firewall, WAF and Zero Trust settings and security events.</p>
 
       <h2 id="questions">Questions.</h2>
       <p>Security: <button class="mail" type="button" data-copy-email data-email="security@yellow-force.com" aria-label="Copy email address security@yellow-force.com"><span data-email-text>security@yellow-force.com</span></button>. Privacy: <button class="mail" type="button" data-copy-email data-email="privacy@yellow-force.com" aria-label="Copy email address privacy@yellow-force.com"><span data-email-text>privacy@yellow-force.com</span></button>.</p>

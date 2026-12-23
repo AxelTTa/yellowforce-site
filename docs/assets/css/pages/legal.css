@@ -82,21 +82,25 @@
 
 .page-legal .lg-meta__sep { flex: none; width: 1px; height: .9em; background: currentColor; opacity: .35; }
 
-.page-legal .lg-rail--long { max-height: calc(100vh - 8em); max-height: calc(100dvh - 8em); }
+.page-legal .lg-rail--long {
+  top: max(6em, 5.75rem);
+  max-height: calc(100vh - max(8em, 7rem));
+  max-height: calc(100dvh - max(8em, 7rem));
+}
 .page-legal .lg-rail--long > * { flex: none; }
 .page-legal .lg-rail--long .lg-rail__nav {
   flex: 0 1 auto;
   min-height: 0;
   margin-right: -.75em;
   padding-right: .75em;
-  overflow-y: auto;
+  overflow: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--navy-16) transparent;
 }
 
 .page-legal .lg-rail--long .lg-rail__nav {
-  margin-bottom: -1.5em;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), transparent);
 }
@@ -182,6 +186,7 @@
 
 .page-legal .lg-table { margin-top: 1.5em; }
 .page-legal .lg-table table {
+  table-layout: fixed;
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-sm);
@@ -302,4 +307,21 @@
 @media (max-width: 479px) {
   .page-404 .nf__title { max-width: none; }
   .page-404 .nf__text { max-width: none; }
+}
+
+.page-legal .lg-article > * { min-width: 0; }
+.page-legal .lg-prose { overflow-wrap: anywhere; }
+.page-legal .lg-toc a { font-size: max(.875rem, var(--fs-sm)); }
+.page-legal .lg-prose .mail { max-width: 100%; overflow-wrap: anywhere; }
+.page-legal .lg-meta { flex-wrap: wrap; }
+.page-legal .lg-title { width: 100%; line-height: 1.05; }
+.page-legal .lg-table td, .page-legal .lg-table th { overflow-wrap: anywhere; }
+.page-404 .nf { height: auto; }
+.page-404 .nf__inner { position: relative; min-height: calc(100svh - 2 * var(--inset)); padding-top: 8rem; }
+.page-404 .nf__title { width: 100%; line-height: 1; }
+.page-404 .nf__text { font-size: var(--reading); color: var(--paper); }
+@media (max-width: 767px) {
+  .page-404 .nf__actions { gap: .75rem; }
+  .page-legal .lg-prose code { white-space: normal; overflow-wrap: anywhere; }
+  .page-legal .lg-meta { row-gap: .5rem; }
 }

@@ -1,5 +1,7 @@
 # Generated visuals (YellowForce)
 
+The current site uses the `hero`, `cta` and `threat-breach` families for the home page, closing section and 404. The remaining compositions and notes below document the source library. Only referenced WebPs are published. Scope and process diagrams live in `src/partials/diagrams/`.
+
 Made by `tools/gen_all.py` (engine `tools/gen_core.py`, compositions `tools/gen_scenes.py`).
 Our own work, rendered from code: no third-party images, no licence limits. Seeded, so a re-run gives the same files.
 
@@ -88,7 +90,7 @@ Most compositions keep the left and bottom-left calm for overlaid text; the hero
 | `domain-ot-iot` | 16:9 | 2400x1350 | 297 | Coverage: OT and IoT security | Long-exposure arcs of rotating machinery around a glowing axis inside the frame, dense and layered in depth, some blinking like sensors. |
 | `domain-governance` | 16:9 | 2400x1350 | 168 | Coverage: Governance, risk and compliance (high-key card) | A ruled floor falling away to the horizon, flooded by one wide, warm beam that lights the rules it crosses and the haze above them. |
 | `service-1` | 4:3 | 2400x1800 | 227 | Services 001 Deploy and connect | One beam enters from the left and branches into a delta of fine filaments reaching every corner; two more deltas glow out of focus behind it, so the whole frame is wired. |
-| `service-2` | 4:3 | 2400x1800 | 297 | Services 002 Detect 24/7 (high-key card) | A broad river of soft-focus light drifts through the whole frame in every focus plane; one sharp trail moves against the grain and lights up. |
+| `service-2` | 4:3 | 2400x1800 | 297 | Light trails (high-key card) | A broad river of soft-focus light drifts through the whole frame in every focus plane; one sharp trail moves against the grain and lights up. |
 | `service-3` | 4:3 | 2400x1800 | 295 | Services 003 Respond (high-key card) | A hard line of light cuts across the frame and blows the light around it into two wide fans of sparks flying away from the cut, the air between them lit. |
 | `service-4` | 4:3 | 2400x1800 | 294 | Services 004 Attack (red team) | Hundreds of curving trails sweep in from every side and converge on one ringed target, which glows in the haze. |
 | `service-5` | 4:3 | 2400x1800 | 259 | Services 005 Harden | Streams of light run into an unseen curved wall and slide along it: the wall shows only as the bright seam where they pile up, the space behind it stays calm. |
@@ -98,7 +100,7 @@ Most compositions keep the left and bottom-left calm for overlaid text; the hero
 | `reel-poster` | 16:9 | 2400x1350 | 173 | Reel frame poster (pill control sits bottom centre) | A light-painted orb: hundreds of orbits traced by a spinning light, sparks flying off, centred. |
 | `about-1` | 4:3 | 2400x1800 | 142 | About: AI plus experts, one team | Seen from a bridge in a long exposure: a warm-white stream and an amber stream of light run in from either side of a night road and merge into one lane towards a glowing horizon. |
 | `about-2` | 4:3 | 2400x1800 | 186 | About: we go inside your company | A long exposure from inside a moving tunnel: ceiling, wall and floor lights stretch into streaks that rush towards a bright opening. |
-| `about-3` | 4:3 | 2400x1800 | 154 | About: 24/7, always on | A beacon sweeps through night haze over dark water; the long exposure turns its beam into a soft fan of light with glints on the sea. |
+| `about-3` | 4:3 | 2400x1800 | 154 | Beacon over water | A beacon sweeps through night haze over dark water; the long exposure turns its beam into a soft fan of light with glints on the sea. |
 | `contact` | 4:5 | 1600x2000 | 129 | Contact page image (4:5) | A single calm ribbon of light rises through the frame in an S curve, trailing fine sparks. |
 
 Regenerate: `/path/to/.venv/bin/python tools/gen_all.py [names] [--ss 2]` (numpy, scipy, opencv, pillow).
