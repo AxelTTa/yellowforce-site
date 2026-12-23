@@ -8,7 +8,8 @@ Visitors should recognize the service immediately, understand what a penetration
 
 - YellowForce Inc. is based in San Francisco, CA. The website is yellow-force.com. General inquiries go to info@yellow-force.com.
 - YellowForce performs penetration testing for websites, web applications, APIs, cloud environments and networks. Testing can cover authentication, access controls, business logic and infrastructure.
-- The team consists of four engineers, all certified penetration testers. Together they hold OSCP, OSCP+, eJPT, CRTA, PT1 and CNSP certifications. They test for financial institutions and other high-stakes teams worldwide.
+- YellowForce operates in stealth with early clients and partners. Client names and findings are confidential.
+- Our certified penetration testers hold OSCP, OSCP+, eJPT, CRTA, PT1 and CNSP certifications. They test for financial institutions and other high-stakes teams worldwide.
 - The engineers combine their own offensive frameworks, Artex and CyberStrike, with frontier models from OpenAI, Anthropic and DeepMind. The engineers verify findings themselves.
 - The process is Attack, Explain, Fix together and Retest. Explain real business impact, practical fixes and how the team checks the patch. Refer to fast turnaround without promising deadlines.
 
@@ -19,7 +20,7 @@ Visitors should recognize the service immediately, understand what a penetration
 - Label hypothetical examples clearly. Keep real client data out of copy and illustrations. Never invent results, totals, customer logos, endorsements, guarantees, deadlines or awards.
 - Omit commercial offers, prices and engagement schedules. Do not promise continuous monitoring, emergency response or complete protection.
 - Use concise US English and short sentence-case headings. Use ordinary hyphens only. The copy review file lives in `src/content/copy.md`. Update it with the page sources and shared partials.
-- Keep the email address visible and selectable. Use the site copy button and toast. The contact page asks for a brief description without secrets or private customer data.
+- Keep the email address visible and selectable. Use the site copy button and toast. On the contact page, offer a 30-minute Calendly call and a direct email link. Remind visitors to leave secrets and private customer data out of email.
 - Preserve the existing privacy and security contacts for formal requests, app connections and vulnerability reports. The machine-readable security contact belongs in `static/.well-known/security.txt`.
 
 ## Pages and routes

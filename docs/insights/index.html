@@ -94,6 +94,7 @@
 <link rel="stylesheet" href="/assets/css/components.css">
 
 <script src="/assets/js/boot.js"></script>
+<link rel="preload" as="image" imagesrcset="/assets/img/photo/photo-spare-3-800.webp 800w, /assets/img/photo/photo-spare-3-1200.webp 1200w, /assets/img/photo/photo-spare-3-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <script src="/assets/js/vendor/gsap.min.js" defer></script>
 <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/vendor/SplitText.min.js" defer></script>
@@ -172,13 +173,18 @@
 </header>
 
 <main id="main" class="main" tabindex="-1">
-<section class="page-head gutter" aria-labelledby="page-title">
-  <p class="t-label" data-intro data-reveal="fade" style="--in-d: 0.075s">(    Insights    )</p>
-  <h1 class="page-head__title" id="page-title" data-intro data-reveal="lines" style="--in-d: 0.075s">Pentesting guides.</h1>
-  <p class="page-head__text" data-intro data-reveal="fade" data-delay=".3" style="--in-d: 0.15s">How to decide what needs testing, ask better questions and turn findings into fixes.</p>
+<section class="cover cover--intro on-dark" aria-labelledby="page-title">
+  <div class="cover__media media" aria-hidden="true">
+    <img src="/assets/img/photo/photo-spare-3-1600.webp" srcset="/assets/img/photo/photo-spare-3-800.webp 800w, /assets/img/photo/photo-spare-3-1200.webp 1200w, /assets/img/photo/photo-spare-3-1600.webp 1600w" decoding="async" sizes="100vw" alt="" loading="eager" fetchpriority="high">
+  </div>
+  <div class="cover__inner cover__inner--bottom">
+    <p class="t-label cover__label" data-intro data-reveal="fade" style="--in-d: 0.075s">(    Insights    )</p>
+    <h1 class="cover__title" id="page-title" data-intro data-reveal="lines" style="--in-d: 0.075s">Pentesting guides.</h1>
+    <p class="cover__text" data-intro data-reveal="fade" data-delay=".3" style="--in-d: 0.15s">Decide what to test, compare a scan with a pentest, and turn a report into a plan for fixing the issues.</p>
+  </div>
 </section>
 
-<section class="block block--top-0 gutter" aria-label="All guides">
+<section class="block gutter" aria-label="All guides">
   <div class="frame"><div class="notes notes--3" data-reveal="stagger">
   <a class="note" href="/insights/scoping-a-pentest/">
     <span class="note__media media" aria-hidden="true"><img decoding="async" loading="lazy" src="/assets/img/photo/insight-3-1600.webp" srcset="/assets/img/photo/insight-3-800.webp 800w, /assets/img/photo/insight-3-1200.webp 1200w, /assets/img/photo/insight-3-1600.webp 1600w, /assets/img/photo/insight-3.webp 2000w" sizes="(max-width: 940px) 100vw, 33vw" alt=""></span>

@@ -47,11 +47,13 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import filecmp
 import html
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -419,6 +421,9 @@ def page_head(doc: str, ctx: dict, name: str) -> str:
 
 
 def lint(text: str, name: str) -> None:
+    # Contact pairs one direct email link with the standard copy action.
+    if name == "contact.html":
+        text = text.replace(f'href="mailto:{EMAIL}"', "", 1)
     for pat, label in BANNED:
         for m in re.finditer(pat, text, flags=re.I if label != "'SaaS'" else 0):
             s = max(0, m.start() - 40)
@@ -596,6 +601,43 @@ def main() -> int:
     dev = args.dev
     if args.out:
         OUT = Path(args.out).resolve()
+    if OUT != ROOT / "docs":
+        return build(dev, OUT)
+
+    # Stage a full build before publishing. Do not remove and rewrite unchanged
+    # files such as the custom domain or the Microsoft callback on every run.
+    destination = OUT
+    with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+        OUT = Path(temp) / "docs"
+        try:
+            result = build(dev, destination)
+            if result == 0:
+                sync_output(OUT, destination)
+            return result
+        finally:
+            OUT = destination
+
+
+def sync_output(source: Path, destination: Path) -> None:
+    """Mirror the staged site, leaving identical files and directories in place."""
+    destination.mkdir(parents=True, exist_ok=True)
+    for existing in destination.iterdir():
+        staged = source / existing.name
+        if existing.is_symlink():
+            existing.unlink()
+        elif existing.is_dir() and not staged.is_dir():
+            shutil.rmtree(existing)
+        elif existing.is_file() and not staged.is_file():
+            existing.unlink()
+    for staged in source.iterdir():
+        target = destination / staged.name
+        if staged.is_dir():
+            sync_output(staged, target)
+        elif not target.exists() or not filecmp.cmp(staged, target, shallow=False):
+            staged.replace(target)
+
+
+def build(dev: bool, destination: Path) -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
@@ -631,7 +673,8 @@ def main() -> int:
     write_redirects(built)
     check_links(built)
 
-    destination = OUT.relative_to(ROOT) if OUT.is_relative_to(ROOT) else OUT
+    if destination.is_relative_to(ROOT):
+        destination = destination.relative_to(ROOT)
     print(f"built {len(built)} page(s) into {destination}/" + (" [dev CSP]" if dev else ""))
     for u in sorted(built):
         print(f"  {u}")

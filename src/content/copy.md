@@ -94,7 +94,7 @@ See our approach
 
 **Attack.**
 
-Our four engineers combine Artex, CyberStrike, and frontier AI models with hands-on exploitation to find real attack paths into your systems.
+Our engineers combine Artex, CyberStrike, and frontier AI models with hands-on exploitation to find real attack paths into your systems.
 
 **Explain.**
 
@@ -120,9 +120,9 @@ Artex + CyberStrike
 
 About our team
 
-**Four engineers**
+**Certified pentesters**
 
-All four are certified penetration testers. Together, we hold OSCP, OSCP+, eJPT, CRTA, PT1, and CNSP certifications.
+Our penetration testers hold OSCP, OSCP+, eJPT, CRTA, PT1, and CNSP certifications.
 
 San Francisco, CA
 
@@ -156,7 +156,7 @@ We look at the harm a weakness could cause. Reading another customer’s files, 
 
 **Who performs the test?**
 
-Our four engineers are certified penetration testers. They use Artex and CyberStrike, the offensive testing frameworks we built in-house, and verify findings by hand.
+Our certified penetration testers use Artex and CyberStrike, the offensive testing frameworks we built in-house. They verify each finding by hand.
 
 **What happens after the report?**
 
@@ -165,6 +165,10 @@ We work with your engineers on the patch. After it ships, we repeat the attack a
 **What should I send to get started?**
 
 Tell us about the system, who uses it, and your biggest concern. Please leave out passwords, access keys, and private customer data.
+
+**Why can’t we find much about YellowForce online?**
+
+We’re operating in stealth while we work with early clients and partners. We keep client names and findings strictly confidential.
 
 ### Pentesting guides.
 
@@ -180,17 +184,17 @@ All insights
 
 **Title** Our penetration testing approach | YellowForce
 
-**Description** How four certified penetration testers find high-impact vulnerabilities, explain the business risk, work with your engineers on fixes, and retest.
+**Description** How our certified penetration testers find high-impact vulnerabilities, explain the business risk, work with your engineers on fixes, and retest.
 
 ( Our approach )
 
-**How we run a penetration test.**
+**How we test.**
 
-We follow an attack from the first weakness to its business impact. Then we help your team fix the cause and retest the same path.
+A penetration test shows what an attacker could reach. We document the impact, help your team fix the cause, and test the same path again.
 
 **Attack.**
 
-Our four engineers combine Artex, CyberStrike, and frontier AI models with hands-on exploitation to find real attack paths into your systems.
+Our engineers combine Artex, CyberStrike, and frontier AI models with hands-on exploitation to find real attack paths into your systems.
 
 **Explain.**
 
@@ -208,11 +212,11 @@ Once you ship the fix, we repeat the original attack to confirm the path is clos
 
 ### Artex and CyberStrike.
 
-We built both offensive testing frameworks in-house. Our four engineers pair them with frontier models from OpenAI, Anthropic, and DeepMind to analyze how weaknesses connect.
+Our engineers built Artex and CyberStrike to trace how weaknesses connect. We use both frameworks alongside frontier models from OpenAI, Anthropic, and DeepMind.
 
 Our certified testers verify the result themselves. For a payment workflow, that means checking whether someone can change the amount or recipient after approval.
 
-Meet the team behind the tools
+About our engineers
 
 ### Beyond a scan.
 
@@ -292,7 +296,7 @@ Network testing
 
 ### Where systems meet.
 
-Our four certified engineers use Artex and CyberStrike alongside frontier models from OpenAI, Anthropic, and DeepMind. We verify by hand whether a chain of small gaps gives one customer access to another’s invoices.
+Our certified testers use Artex and CyberStrike alongside frontier models from OpenAI, Anthropic, and DeepMind. We check by hand whether a chain of small flaws lets one customer read another’s invoices.
 
 How we test and retest
 
@@ -310,7 +314,7 @@ Does the service check who owns the invoice before returning it?
 
 **Cloud**
 
-Does the storage policy keep private documents private?
+Who can open the stored document directly?
 
 **Network**
 
@@ -484,21 +488,21 @@ Web application testing
 
 ( About YellowForce )
 
-**Penetration testers and engineers.**
+**Certified pentesters.**
 
 YellowForce Inc. is a penetration testing company based in San Francisco, CA.
 
 ### Our team.
 
-We’re four engineers, all certified penetration testers. We work with financial institutions and other high-stakes teams worldwide to find flaws that could expose customer data or put funds at risk.
+Our certified penetration testers work with financial institutions and other teams worldwide that handle sensitive data or move money.
 
-Together, we hold six certifications.
+We test the business rules your customers rely on, from who can see a balance to who can approve a transfer.
 
 OSCP / OSCP+ / eJPT / CRTA / PT1 / CNSP
 
 ( Artex and CyberStrike )
 
-### Built by our engineers.
+### Our testing tools.
 
 We built Artex and CyberStrike to follow attack paths across web applications, APIs, cloud environments, and networks. Frontier models from OpenAI, Anthropic, and DeepMind help us analyze what we find.
 
@@ -516,7 +520,7 @@ How we test
 
 **Pentesting guides.**
 
-How to decide what needs testing, ask better questions and turn findings into fixes.
+Decide what to test, compare a scan with a pentest, and turn a report into a plan for fixing the issues.
 
 **Planning** How to scope a penetration test.
 
@@ -648,37 +652,35 @@ See an illustrative finding with remediation guidance.
 
 **Title** Contact YellowForce | Plan a penetration test
 
-**Description** Email info@yellow-force.com to discuss penetration testing for your website, web application, API, cloud environment or network.
+**Description** Book a 30-minute call or email info@yellow-force.com to discuss penetration testing for your website, web application, API, cloud environment or network.
 
-( Contact YellowForce )
+Contact YellowForce
 
-**Plan a penetration test.**
+**Talk to us.**
 
-Tell us which system you’re concerned about and what could go wrong. A risk like unauthorized access to customer invoices is a good starting point.
+Tell us what’s at risk and we’ll help you decide where a penetration test will be most useful.
+
+Book a 30-minute call
 
 info@yellow-force.com
 
-Copy email address
+### What happens next.
 
-### What to include.
+**Talk through the risk.**
 
-Please leave passwords, access keys and private customer data out of your email.
+On a short call, we’ll ask who uses your system and what could go wrong for them.
 
-See an example brief
+**Choose what to test.**
 
-**The system**
+We’ll help you pick the systems, user roles, and actions that matter most, like approving a payment.
 
-Which websites, applications, APIs, cloud environments or networks are you considering?
+**Test, report, and retest.**
 
-**The people**
+We verify the impact, show your engineers how to reproduce and fix each issue, then check the patch.
 
-Who uses these systems? What should each role be able to see or change?
+We keep client names and findings confidential. Please leave passwords, keys, and customer data out of email.
 
-**The risk**
-
-What would cause the most harm if something went wrong?
-
-Found a problem on yellow-force.com? Report a vulnerability
+Report a site vulnerability
 
 ## `/404.html`
 
@@ -690,7 +692,7 @@ Found a problem on yellow-force.com? Report a vulnerability
 
 **Page not found.**
 
-This link may be out of date. Explore our penetration testing services or return to the homepage.
+This link may be out of date. Head home or see what we cover in a penetration test.
 
 Home
 

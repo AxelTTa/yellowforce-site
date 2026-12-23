@@ -12,9 +12,15 @@ title: Our penetration testing approach
 description: How YellowForce verifies high-impact findings, helps engineers fix them and retests.
 bodyclass: page-services
 ---
-<section class="page-head gutter" aria-labelledby="page-title">
-  <p class="t-label" data-reveal="fade">( Our approach )</p>
-  <h1 class="page-head__title" id="page-title" data-reveal="lines">How we run a<br>penetration test.</h1>
+<section class="cover cover--intro on-dark" aria-labelledby="page-title">
+  <div class="cover__media media" aria-hidden="true">
+    <img src="/assets/img/photo/about-team.webp" data-variants sizes="100vw" alt="" loading="eager" fetchpriority="high">
+  </div>
+  <div class="cover__inner cover__inner--bottom">
+    <p class="t-label cover__label" data-reveal="fade">( Our approach )</p>
+    <h1 class="cover__title" id="page-title" data-reveal="lines">How we test.</h1>
+    <p class="cover__text" data-reveal="fade" data-delay=".3">A penetration test shows what an attacker could reach. We document the impact, help your team fix the cause, and test the same path again.</p>
+  </div>
 </section>
 <!-- include:workflow -->
 <!-- include:cta -->
@@ -34,7 +40,7 @@ Use `assets/css/tokens.css` for colors, sizes and spacing, `base.css` for fonts,
 | `.block.gutter > .frame` | Section spacing, page gutters and a centered content width |
 | `.stack`, `.section-top` | Vertical group, or section heading with a related link |
 | `.split`, `.summary` | Introductory copy beside detail, stacked on phones |
-| `.page-head`, `.domain`, `.cover` | Centered text, scope illustration or inset image hero |
+| `.cover--intro`, `.domain`, `.lg-top` | Inset editorial, scope illustration or document header |
 | `.on-dark` | Paper text, reversed wordmark and amber focus on a dark surface |
 | `.feature`, `.example`, `.details-list` | Photo and text pairing, labeled example and definition list |
 | `.article`, `.article__rail`, `.prose` | Guide or policy with related reading or contents |
@@ -58,7 +64,7 @@ Use `assets/css/tokens.css` for colors, sizes and spacing, `base.css` for fonts,
 </button>
 ```
 
-The default is info@yellow-force.com. For established disclosure and privacy inboxes, supply the matching `data-email` attribute. Keep the displayed address and accessible name consistent. The script tries the clipboard API, a legacy copy action and finally manual selection.
+The default is info@yellow-force.com. Only the contact page pairs the copy button with a direct email link and a Calendly link. For established disclosure and privacy inboxes, supply the matching `data-email` attribute. Keep the displayed address and accessible name consistent. The script tries the clipboard API, a legacy copy action and finally manual selection.
 
 The first section uses CSS intro animations. Later `data-reveal` values are `lines`, `statement`, `fade`, `frame`, `status` and `stagger`. The latter animates direct children. `boot.js` starts the first screen and has a timeout fallback. `main.js` manages menus, disclosure panels, copying, lazy reveals and optional smooth scrolling. The homepage also uses the ticker, pause button and draggable reason cards.
 

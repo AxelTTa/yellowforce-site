@@ -1,18 +1,2 @@
-.page-about .cover { height: auto; max-height: none; }
-.page-about .cover__inner {
-  position: relative;
-  min-height: min(85svh, 64rem);
-  padding: 10rem max(1.25rem, var(--page-x)) max(2rem, var(--page-x));
-}
-.page-about .cover__media::after {
-  background: linear-gradient(45deg, rgba(3, 11, 28, .98), rgba(3, 11, 28, .63) 45%, transparent), var(--scrim-hero);
-}
-.page-about .cover__title {
-  line-height: 1.02;
-  font-size: min(7.5vw, 9.5rem);
-  letter-spacing: var(--tr-display);
-}
-.page-about .cover__text { color: var(--paper); max-width: 28em; font-size: var(--reading); }
-@media (max-width: 767px) {
-  .page-about .cover__title { font-size: 13vw; }
-}
+.page-about .cover__inner { min-height: min(80svh, 64rem); }
+.page-about .cover__text { max-width: 26em; }

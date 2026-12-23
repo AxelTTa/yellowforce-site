@@ -94,6 +94,7 @@
 <link rel="stylesheet" href="/assets/css/components.css">
 
 <script src="/assets/js/boot.js"></script>
+<link rel="preload" as="image" imagesrcset="/assets/img/photo/coverage-hero-800.webp 800w, /assets/img/photo/coverage-hero-1200.webp 1200w, /assets/img/photo/coverage-hero-1600.webp 1600w, /assets/img/photo/coverage-hero.webp 2400w" imagesizes="100vw" fetchpriority="high">
 <script src="/assets/js/vendor/gsap.min.js" defer></script>
 <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/vendor/SplitText.min.js" defer></script>
@@ -172,13 +173,18 @@
 </header>
 
 <main id="main" class="main" tabindex="-1">
-<section class="page-head gutter" aria-labelledby="page-title">
-  <p class="t-label" data-intro data-reveal="fade" style="--in-d: 0.075s">(    Penetration testing    )</p>
-  <h1 class="page-head__title" id="page-title" data-intro data-reveal="lines" style="--in-d: 0.075s">What we test.</h1>
-  <p class="page-head__text" data-intro data-reveal="fade" data-delay=".3" style="--in-d: 0.15s">An attack can start in a web app and end in cloud storage. We trace the connections that put your customers, payments, and infrastructure at risk.</p>
+<section class="cover cover--intro on-dark" aria-labelledby="page-title">
+  <div class="cover__media media" aria-hidden="true">
+    <img decoding="async" src="/assets/img/photo/coverage-hero-1600.webp" srcset="/assets/img/photo/coverage-hero-800.webp 800w, /assets/img/photo/coverage-hero-1200.webp 1200w, /assets/img/photo/coverage-hero-1600.webp 1600w, /assets/img/photo/coverage-hero.webp 2400w" sizes="100vw" alt="" loading="eager" fetchpriority="high">
+  </div>
+  <div class="cover__inner cover__inner--bottom">
+    <p class="t-label cover__label" data-intro data-reveal="fade" style="--in-d: 0.075s">(    Penetration testing    )</p>
+    <h1 class="cover__title" id="page-title" data-intro data-reveal="lines" style="--in-d: 0.075s">What we test.</h1>
+    <p class="cover__text" data-intro data-reveal="fade" data-delay=".3" style="--in-d: 0.15s">An attack can start in a web app and end in cloud storage. We trace the connections that put your customers, payments, and infrastructure at risk.</p>
+  </div>
 </section>
 
-<section class="block block--top-0 gutter" aria-label="Testing areas">
+<section class="block gutter" aria-label="Testing areas">
   <div class="frame"><ul class="scope-grid" data-reveal="stagger">
   <li class="scope-card on-dark">
     <h3>Web &amp; APIs</h3>
@@ -228,7 +234,7 @@
   <div class="frame split">
     <div class="summary">
       <h2 id="boundaries">Where systems meet.</h2>
-      <p>Our four certified engineers use Artex and CyberStrike alongside frontier models from OpenAI, Anthropic, and DeepMind. We verify by hand whether a chain of small gaps gives one customer access to another’s invoices.</p>
+      <p>Our certified testers use Artex and CyberStrike alongside frontier models from OpenAI, Anthropic, and DeepMind. We check by hand whether a chain of small flaws lets one customer read another’s invoices.</p>
       <a class="text-link" href="/services/">How we test and retest</a>
     </div>
     <div class="example">
@@ -237,7 +243,7 @@
       <dl class="details-list">
         <div><dt>Web app</dt><dd>Which invoices should a signed-in customer see?</dd></div>
         <div><dt>API</dt><dd>Does the service check who owns the invoice before returning it?</dd></div>
-        <div><dt>Cloud</dt><dd>Does the storage policy keep private documents private?</dd></div>
+        <div><dt>Cloud</dt><dd>Who can open the stored document directly?</dd></div>
         <div><dt>Network</dt><dd>Which systems can reach the document service?</dd></div>
       </dl>
     </div>

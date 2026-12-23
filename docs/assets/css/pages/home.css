@@ -306,12 +306,12 @@
 .reason__icon .icon { width: 24px; height: 24px; }
 .reason--feature { justify-content: flex-start; }
 .reason .reason__figure {
-  font-size: clamp(3.75rem, 5vw, 6rem);
+  font-size: clamp(2.5rem, 4vw, 4.875rem);
   font-weight: 500;
   letter-spacing: var(--tr-3);
   line-height: .96;
 }
-.reason__figure small { font-size: .39em; letter-spacing: var(--tr-2); color: var(--amber); }
+.reason__figure small { display: block; margin-top: .2em; font-size: .55em; letter-spacing: var(--tr-2); color: var(--amber); }
 .reason__crew {
   margin-top: auto;
   padding-top: 1.25rem;
@@ -366,7 +366,7 @@
 }
 @media (max-width: 680px) {
   .carousel__slide { flex-basis: calc(100% - 2rem); }
-  .reason .reason__figure { font-size: clamp(3rem, 15vw, 4.5rem); }
+  .reason .reason__figure { font-size: clamp(2rem, 11vw, 3.75rem); }
   .reason__crew { gap: .75rem; }
   .carousel__track { gap: .75rem; }
   .carousel.is-ready .carousel__controls { margin-top: 1rem; }

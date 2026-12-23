@@ -1,7 +1,7 @@
-.art-top { padding-top: max(8rem, var(--sp-12)); }
-.art-top h1 { margin-block: .45em .8em; max-width: 17ch; font-size: min(7vw, 8rem); line-height: 1.04; letter-spacing: var(--tr-display); }
-.art-back { text-decoration: underline; text-underline-offset: .25em; }
-.art-hero { aspect-ratio: 2.8; border-radius: var(--r-ml); }
+.page-article .cover__title { max-width: 14ch; font-size: min(6.6vw, 8rem); }
+.page-article .cover__label { display: flex; align-items: center; gap: .5em; white-space: nowrap; }
+.art-back { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .3em; }
+.art-back:hover, .art-back:focus-visible { color: var(--amber); }
 .page-article .article__rail { gap: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; align-items: flex-start; }
 .page-article .prose { font-size: var(--reading); line-height: 1.6; }
 .page-article .prose > p:first-child { font-size: 1.25em; line-height: 1.45; color: var(--navy); }
@@ -9,7 +9,6 @@
 .page-article .prose blockquote { font-size: 1.2em; }
 .page-article .prose a:hover { text-decoration-color: var(--amber); }
 @media (max-width: 991px) {
-  .page-article .article__rail { grid-row: 2; margin-top: 2rem; }
-  .art-top h1 { font-size: min(11vw, 4.5rem); }
-  .art-hero { aspect-ratio: 1.55; }
+  .page-article .article { display: flex; flex-direction: column-reverse; gap: var(--sp-3); align-items: stretch; }
+  .page-article .cover__title { font-size: min(10.75vw, 4.5rem); }
 }

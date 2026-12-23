@@ -1,9 +1,9 @@
 .domain {
   margin: var(--inset);
-  padding-top: clamp(9rem, 14vw, 18rem);
-  padding-bottom: clamp(4rem, 8vw, 10rem);
+  padding-top: clamp(9rem, 12vw, 16rem);
+  padding-bottom: clamp(4rem, 6vw, 8rem);
   border-radius: var(--r-hero);
-  background: radial-gradient(ellipse at 75% 55%, #133368, transparent 62%), var(--navy-deep);
+  background: radial-gradient(ellipse at 75% 55%, var(--navy-3), transparent 62%), var(--navy-deep);
 }
 .domain__grid {
   display: grid;
@@ -13,10 +13,10 @@
 }
 .domain h1 { width: 100%; font-size: min(5.85vw, 6.25rem); letter-spacing: var(--tr-display); line-height: 1.04; }
 .domain .summary { max-width: 41rem; }
-.domain .t-label { color: var(--paper-82); }
+.domain .t-label { color: var(--paper-82); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .35em; }
 .domain .t-label:hover { color: var(--amber); }
 .domain__map { width: min(100%, 46rem); margin-inline: auto; }
-.domain__map .field { mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
+.domain__map .field { mask-image: radial-gradient(ellipse, black 54%, transparent 75%); }
 @media (max-width: 900px) {
   .domain { padding: 8rem 1.25rem 3rem; }
   .domain__grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }

@@ -3,20 +3,25 @@ title: What we test | Web, API, cloud and network penetration testing
 description: Explore what YellowForce tests across websites, web applications, APIs, cloud environments and networks, from sign-in to infrastructure access.
 bodyclass: page-coverage
 ---
-<section class="page-head gutter" aria-labelledby="page-title">
-  <p class="t-label" data-reveal="fade">( Penetration testing )</p>
-  <h1 class="page-head__title" id="page-title" data-reveal="lines">What we test.</h1>
-  <p class="page-head__text" data-reveal="fade" data-delay=".3">An attack can start in a web app and end in cloud storage. We trace the connections that put your customers, payments, and infrastructure at risk.</p>
+<section class="cover cover--intro on-dark" aria-labelledby="page-title">
+  <div class="cover__media media" aria-hidden="true">
+    <img src="/assets/img/photo/coverage-hero.webp" data-variants sizes="100vw" alt="" loading="eager" fetchpriority="high">
+  </div>
+  <div class="cover__inner cover__inner--bottom">
+    <p class="t-label cover__label" data-reveal="fade">( Penetration testing )</p>
+    <h1 class="cover__title" id="page-title" data-reveal="lines">What we test.</h1>
+    <p class="cover__text" data-reveal="fade" data-delay=".3">An attack can start in a web app and end in cloud storage. We trace the connections that put your customers, payments, and infrastructure at risk.</p>
+  </div>
 </section>
 
-<section class="block block--top-0 gutter" aria-label="Testing areas">
+<section class="block gutter" aria-label="Testing areas">
   <div class="frame"><!-- include:scope-grid --></div>
 </section>
 <section class="block gutter" aria-labelledby="boundaries">
   <div class="frame split">
     <div class="summary">
       <h2 id="boundaries">Where systems meet.</h2>
-      <p>Our four certified engineers use Artex and CyberStrike alongside frontier models from OpenAI, Anthropic, and DeepMind. We verify by hand whether a chain of small gaps gives one customer access to another’s invoices.</p>
+      <p>Our certified testers use Artex and CyberStrike alongside frontier models from OpenAI, Anthropic, and DeepMind. We check by hand whether a chain of small flaws lets one customer read another’s invoices.</p>
       <a class="text-link" href="/services/">How we test and retest</a>
     </div>
     <div class="example">
@@ -25,7 +30,7 @@ bodyclass: page-coverage
       <dl class="details-list">
         <div><dt>Web app</dt><dd>Which invoices should a signed-in customer see?</dd></div>
         <div><dt>API</dt><dd>Does the service check who owns the invoice before returning it?</dd></div>
-        <div><dt>Cloud</dt><dd>Does the storage policy keep private documents private?</dd></div>
+        <div><dt>Cloud</dt><dd>Who can open the stored document directly?</dd></div>
         <div><dt>Network</dt><dd>Which systems can reach the document service?</dd></div>
       </dl>
     </div>

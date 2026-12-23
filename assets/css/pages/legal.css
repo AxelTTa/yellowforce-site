@@ -1,9 +1,17 @@
 /* Legal pages (/privacy/, /security/) and the 404.
-   .page-legal: article-like head (12em top), then a sticky rail (contents + email) beside the prose.
+   .page-legal: inset document header, then a sticky rail (contents + email) beside the prose.
    .page-404: the full-height inset dark card, left-aligned, no footer (reference 404). */
 
 /* ===================== Legal ===================== */
-.page-legal .lg-top { padding-top: var(--sp-12); }
+.page-legal .lg-top {
+  margin: var(--inset);
+  padding: clamp(9rem, 11vw, 14rem) max(var(--page-x), 1.25rem) clamp(2.5rem, 4vw, 5rem);
+  border-radius: var(--r-hero);
+  background: linear-gradient(90deg, var(--navy-deep) 10%, rgba(4, 16, 41, .94) 47%, rgba(4, 16, 41, .32)),
+              var(--navy-deep) url("/assets/img/gen/domain-email-1200.webp") right center / cover no-repeat;
+}
+.page-legal .lg-top .t-label { color: var(--paper-82); }
+.page-legal .lg-top .text-link { font-size: inherit; text-decoration-color: var(--amber); }
 .page-legal .lg-top__wrap {
   display: flex;
   flex-direction: column;
@@ -11,13 +19,13 @@
   gap: var(--sp-25);
 }
 .page-legal .lg-title { max-width: var(--col-8); font-size: var(--fs-10xl); line-height: var(--lh-100); }
-.page-legal .lg-meta { display: inline-flex; align-items: center; gap: .75em; }
-.page-legal .lg-meta .dot { background: var(--navy); box-shadow: none; }
+.page-legal .lg-meta { width: 100%; display: flex; align-items: center; gap: .75em; }
+.page-legal .lg-meta .dot { box-shadow: none; }
 .page-legal .lg-intro {
   max-width: 36em;
-  font-size: var(--fs-l);
   line-height: var(--lh-150);
-  color: var(--text-2);
+  color: var(--paper);
+  font-size: var(--reading);
   text-wrap: pretty;
 }
 
@@ -80,8 +88,8 @@
   .page-legal .lg-rail { display: none; }
 }
 @media (max-width: 767px) {
-  .page-legal .lg-top { padding-top: 10em; }
-  .page-legal .lg-title { font-size: 4.125em; max-width: none; }
+  .page-legal .lg-top { padding-top: 8rem; background-image: linear-gradient(125deg, var(--navy-3), var(--navy-deep) 75%); }
+  .page-legal .lg-title { font-size: min(11vw, 4.5rem); max-width: none; }
   .page-legal .lg-body { padding-bottom: var(--sp-8); }
   .page-legal .lg-prose h2 { font-size: var(--fs-3xl); padding-top: .75em; }
 }
@@ -167,16 +175,16 @@
   max-width: 36em;
   margin-top: 1.25em;
   font-family: var(--font-text);
-  font-size: var(--fs-l);
   font-weight: 400;
   letter-spacing: normal;
   line-height: var(--lh-150);
-  color: var(--text-2);
+  color: var(--paper);
+  font-size: var(--reading);
   text-wrap: pretty;
 }
 @media (max-width: 767px) {
   .page-legal .lg-title--lead { font-size: var(--fs-m); }
-  .page-legal .lg-title--lead .lg-title__main { font-size: 44px; }
+  .page-legal .lg-title--lead .lg-title__main { font-size: min(11vw, 4.5rem); }
 }
 
 /* Privacy part headings: a navy band opens each part, the first section under it drops its own rule */
@@ -289,7 +297,7 @@
 .page-404 .nf__media img { opacity: .95; transform: scaleX(-1); }
 .page-404 .nf__media::after {
   background:
-    linear-gradient(90deg, rgba(3, 11, 28, .66) 0%, rgba(3, 11, 28, .34) 34%, rgba(3, 11, 28, 0) 58%),
+    linear-gradient(90deg, rgba(3, 11, 28, .66) 0%, rgba(3, 11, 28, .72) 34%, rgba(3, 11, 28, 0) 58%),
     radial-gradient(60% 70% at 56% 50%, rgba(3, 11, 28, 0) 40%, rgba(3, 11, 28, .45) 100%),
     var(--scrim-hero);
 }
@@ -297,7 +305,7 @@
   align-items: flex-start;
   justify-content: center;
   gap: var(--sp-25);
-  padding: 4.5em 6em;
+  padding: 4.5em var(--page-x);
   text-align: left;
 }
 .page-404 .nf__title { max-width: var(--col-6); font-size: var(--h1); line-height: var(--lh-90); }
@@ -313,7 +321,7 @@
 @media (max-width: 767px) {
   /* phones: same title size as the About cover (the h1 token), text inset like the reference card */
   .page-404 .nf__inner { padding-inline: 2em; }
-  .page-404 .nf__media::after { background: linear-gradient(rgba(3, 11, 28, .12), rgba(3, 11, 28, .42)), var(--scrim-hero); }
+  .page-404 .nf__media::after { background: linear-gradient(rgba(3, 11, 28, .45), rgba(3, 11, 28, .74)), var(--scrim-hero); }
   /* phones: the square image fills a portrait frame by its height, so object-position cannot move it down.
      Grow it from the top edge instead: the burst core drops from the title to behind the buttons and its
      lower flare fills the bottom of the card (no empty navy under the buttons) */
@@ -338,7 +346,7 @@
 .page-legal .lg-meta { flex-wrap: wrap; }
 .page-legal .lg-title { width: 100%; line-height: 1.05; }
 .page-legal .lg-table td, .page-legal .lg-table th { overflow-wrap: anywhere; }
-.page-404 .nf { height: auto; }
+.page-404 .nf { height: auto; max-height: none; }
 .page-404 .nf__inner { position: relative; min-height: calc(100svh - 2 * var(--inset)); padding-top: 8rem; }
 .page-404 .nf__title { width: 100%; line-height: 1; }
 .page-404 .nf__text { font-size: var(--reading); color: var(--paper); }

@@ -568,17 +568,20 @@
 /* the button stays at the body size so its 2em padding is 2em of the base (30px at 1440, row ~85px);
    only the question text gets the 1.375em display size */
 .faq__q {
-  display: flex;
-  font: inherit;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5em;
+  position: relative;
+  display: block;
+  appearance: none;
   width: 100%;
-  padding: 2em 0;
+  height: auto;
+  padding: 2em calc(22px + 1.5em) 2em 0;
+  font: inherit;
   color: var(--text);
   text-align: left;
+  white-space: normal;
 }
 .faq__q > span:first-child {
+  display: block;
+  text-wrap: pretty;
   font-family: var(--font-display);
   font-size: var(--fs-xl);
   font-weight: 600;
@@ -586,8 +589,9 @@
   letter-spacing: var(--tr-2);
 }
 .faq__icon {
-  position: relative;
-  flex: none;
+  position: absolute;
+  right: 0;
+  top: calc(50% - 11px);
   width: 22px;
   height: 22px;
   transition: transform var(--t) var(--ease);
@@ -846,19 +850,6 @@
 .toast__value { font-size: var(--fs-ml); font-weight: 500; letter-spacing: var(--tr-1); line-height: 1.2; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
 
 /* ===== Inner page heroes ===== */
-.page-head {
-  padding-top: var(--sp-12);
-  padding-bottom: var(--sp-8);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-25);
-  text-align: center;
-}
-.page-head__title { width: 100%; line-height: 1.02; letter-spacing: var(--tr-display); }
-.page-head__text { max-width: 36em; font-size: var(--fs-l); line-height: var(--lh-150); color: var(--text-2); text-wrap: pretty; }
-@media (max-width: 767px) { .page-head { padding-top: 10em; padding-bottom: var(--sp-5); } }
-
 .cover {
   position: relative;
   margin: var(--inset);
@@ -873,7 +864,6 @@
   isolation: isolate;
 }
 .cover--full { max-height: none; border-radius: var(--r-hero); }
-.cover--short { height: 80vh; height: 80svh; }
 .cover__media { position: absolute; inset: 0; z-index: -2; }
 .cover__media img { opacity: .85; }
 .cover__media::after { content: ""; position: absolute; inset: 0; background: var(--scrim-hero); }
@@ -893,6 +883,42 @@
 .cover__label { color: var(--paper-82); }
 .cover__title { color: var(--paper); max-width: 100%; }
 .cover__text { max-width: 34em; font-size: var(--fs-l); line-height: var(--lh-150); color: var(--paper-82); text-wrap: pretty; }
+
+/* Keep the title and supporting text in flow, including at large text sizes. */
+.cover--intro {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  border-radius: var(--r-hero);
+  background: var(--navy-deep);
+}
+.cover--intro .cover__inner {
+  position: relative;
+  min-height: clamp(30rem, 61svh, 50rem);
+  gap: clamp(1.25rem, 1.8vw, 2rem);
+  padding: 9rem max(1.25rem, var(--page-x)) clamp(2.5rem, 4vw, 5rem);
+}
+.cover--intro .cover__media::after {
+  background:
+    linear-gradient(90deg, rgba(3, 11, 28, .96), rgba(3, 11, 28, .68) 44%, transparent 85%),
+    linear-gradient(0deg, rgba(3, 11, 28, .6), transparent 70%);
+}
+.cover--intro .cover__title {
+  width: 100%;
+  font-size: min(7.5vw, 9.5rem);
+  line-height: 1.02;
+  letter-spacing: var(--tr-display);
+  text-wrap: balance;
+}
+.cover--intro .cover__text { color: var(--paper); max-width: 32em; font-size: var(--reading); }
+@media (max-width: 767px) {
+  .cover--intro .cover__inner { min-height: 58svh; padding-block: 8rem 2rem; }
+  .cover--intro .cover__title { font-size: min(12vw, 5rem); }
+  .cover--intro .cover__media::after {
+    background: linear-gradient(0deg, var(--navy-abyss), rgba(3, 11, 28, .76) 54%, rgba(3, 11, 28, .12));
+  }
+}
+:is(.page-services, .page-coverage, .page-about) .block + .block { padding-top: 0; }
 
 /* ===== Prose (legal, insight posts) ===== */
 .prose { max-width: 42em; font-size: var(--fs-ml); line-height: 1.6; color: var(--text-2); }
@@ -1011,11 +1037,6 @@ html.nav-open body { overflow: hidden; }
 h1, h2, h3 { overflow-wrap: anywhere; }
 h2 { line-height: 1.06; }
 .t-label { font-weight: 500; letter-spacing: .035em; font-family: var(--font-text); }
-.page-head { gap: clamp(1.25rem, 2vw, 2.5rem); padding-top: max(8rem, var(--sp-12)); }
-.page-head__text { font-size: var(--reading); text-wrap: balance; }
-@media (max-width: 479px) {
-  .page-services .page-head__title { font-size: 11.5vw; }
-}
 .t-lead { line-height: 1.3; }
 .split {
   display: grid;
@@ -1314,7 +1335,6 @@ h2 { line-height: 1.06; }
   }
   .feature .summary { padding: 1.5rem; }
   .finale { margin-top: 2rem; }
-  .faq__q { gap: 1rem; }
   .faq__a-inner { padding-right: .875rem; }
 }
 @media (max-width: 374px) {
